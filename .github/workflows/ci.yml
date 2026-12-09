@@ -6,9 +6,14 @@ on:
   pull_request:
     branches: [ main ]
 
+permissions:
+  contents: read
+
 jobs:
   test:
+    name: Foundation Quality, FFI & Security Gates
     runs-on: ubuntu-latest
+    timeout-minutes: 20
 
     services:
       postgres:
@@ -32,38 +37,88 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Install system dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y libclang-dev libpq-dev
+          sudo apt-get install -y --no-install-recommends libclang-dev libpq-dev postgresql-client
+
+      - name: Verify PostgreSQL service readiness
+        run: pg_isready -h localhost -p 5432 -U postgres
 
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
         with:
           bundler-cache: true
 
+      - name: Verify locked Ruby dependencies
+        run: |
+          ruby --version
+          bundle --version
+          bundle config set --local frozen true
+          bundle check
+
       - name: Set up Rust toolchain
         uses: dtolnay/rust-toolchain@stable
         with:
+          toolchain: "1.100.1"
           components: rustfmt, clippy
+
+      - name: Verify Rust toolchain versions
+        run: |
+          rustc --version
+          cargo --version
 
       - name: Cache Cargo dependencies
         uses: Swatinem/rust-cache@v2
         with:
           workspaces: ext/rust_core
 
-      - name: Rust format, lint, and unit tests
-        working-directory: ext/rust_core
-        run: |
-          cargo fmt -- --check
-          cargo clippy -- -D warnings
-          cargo test
+      - name: Check Rust formatting
+        run: cargo fmt --manifest-path ext/rust_core/Cargo.toml -- --check
 
-      - name: Compile Rust extension for Ruby
-        run: bundle exec rake compile
+      - name: Run Clippy lints
+        run: cargo clippy --manifest-path ext/rust_core/Cargo.toml --locked --all-targets -- -D warnings
 
-      - name: Prepare database and run RSpec
+      - name: Run Rust unit tests (debug)
+        run: cargo test --manifest-path ext/rust_core/Cargo.toml --locked
+
+      - name: Run Rust unit tests (release)
+        run: cargo test --manifest-path ext/rust_core/Cargo.toml --locked --release
+
+      - name: Clean and compile native Rust extension
         run: |
-          bundle exec rails db:prepare
-          bundle exec rspec
+          bundle exec rake clobber compile
+          test -f lib/rust_core/rust_core.so
+
+      - name: Prepare Rails test database
+        run: bundle exec rails db:prepare
+
+      - name: Validate Rails Zeitwerk autoloading
+        run: bundle exec rails zeitwerk:check
+
+      - name: Run RSpec integration suite
+        run: bundle exec rspec --format documentation
+
+      - name: Run Bundler vulnerability audit
+        run: bundle exec bundler-audit check --update
+
+      - name: Run Brakeman static security analysis
+        run: bundle exec brakeman --no-pager --exit-on-warn --exit-on-error
+
+      - name: Run RuboCop style and lint checks
+        run: bundle exec rubocop
+
+      - name: Verify lockfile stability (no drift)
+        run: git diff --exit-code Gemfile.lock ext/rust_core/Cargo.lock
+
+      - name: Validate Git diff whitespace
+        run: |
+          git diff --check
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            git diff --check "${{ github.event.pull_request.base.sha }}...HEAD"
+          else
+            git diff-tree --check HEAD
+          fi
