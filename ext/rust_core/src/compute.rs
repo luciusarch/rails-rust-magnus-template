@@ -199,4 +199,35 @@ mod tests {
 
         assert_eq!(parallel_sum_of_squares(&[1, 2, 3, 4]), Ok(30));
     }
+
+    #[test]
+    fn deterministic_public_overflow_message_across_thread_counts() {
+        let mut multi_mul = vec![1_i64; 4_096];
+        multi_mul[17] = 3_037_000_500;
+        multi_mul[1_024] = i64::MAX;
+        multi_mul[2_500] = i64::MIN;
+        multi_mul[3_900] = -3_037_000_500;
+
+        let mut mixed_overflow = vec![2_147_483_648_i64; 4_096];
+        mixed_overflow[333] = 3_037_000_500;
+        mixed_overflow[2_777] = i64::MIN;
+
+        let multi_acc = vec![2_147_483_648_i64; 4_096];
+
+        for threads in [1_usize, 2, 4, 8] {
+            let pool = rayon::ThreadPoolBuilder::new()
+                .num_threads(threads)
+                .build()
+                .expect("failed to construct Rayon test thread pool");
+
+            for _ in 0..16 {
+                for slice in [&multi_mul, &mixed_overflow, &multi_acc] {
+                    let err = pool
+                        .install(|| parallel_sum_of_squares(slice))
+                        .expect_err("overflowing dataset must fail");
+                    assert_eq!(err.public_message(), crate::error::OVERFLOW_PUBLIC_MESSAGE);
+                }
+            }
+        }
+    }
 }

@@ -1,6 +1,9 @@
 use std::error::Error;
 use std::fmt;
 
+/// Deterministic externally visible message for all signed 64-bit overflow failures.
+pub const OVERFLOW_PUBLIC_MESSAGE: &str = "sum of squares exceeds the signed 64-bit integer range";
+
 /// Typed errors produced by pure Rust computation routines.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum ComputeError {
@@ -8,6 +11,17 @@ pub enum ComputeError {
     MultiplicationOverflow { value: i64 },
     /// Summing squared terms overflowed signed 64-bit bounds.
     AccumulationOverflow { acc: i64, term: i64 },
+}
+
+impl ComputeError {
+    /// Returns a deterministic, worker-independent message safe to surface across FFI.
+    pub const fn public_message(&self) -> &'static str {
+        match self {
+            Self::MultiplicationOverflow { .. } | Self::AccumulationOverflow { .. } => {
+                OVERFLOW_PUBLIC_MESSAGE
+            }
+        }
+    }
 }
 
 impl fmt::Display for ComputeError {
@@ -56,5 +70,19 @@ mod tests {
                 i64::MAX - 1
             )
         );
+    }
+
+    #[test]
+    fn returns_deterministic_public_message_for_all_variants() {
+        let mul_err = ComputeError::MultiplicationOverflow {
+            value: 3_037_000_500,
+        };
+        let acc_err = ComputeError::AccumulationOverflow {
+            acc: i64::MAX - 1,
+            term: 10,
+        };
+
+        assert_eq!(mul_err.public_message(), OVERFLOW_PUBLIC_MESSAGE);
+        assert_eq!(acc_err.public_message(), OVERFLOW_PUBLIC_MESSAGE);
     }
 }

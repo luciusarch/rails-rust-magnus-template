@@ -42,5 +42,5 @@ pub fn parallel_sum_of_squares(ruby: &Ruby, input: Value) -> Result<i64, Error> 
 }
 
 fn map_compute_error(ruby: &Ruby, err: &ComputeError) -> Error {
-    Error::new(ruby.exception_range_error(), err.to_string())
+    Error::new(ruby.exception_range_error(), err.public_message())
 }
