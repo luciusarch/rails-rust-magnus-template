@@ -40,8 +40,9 @@ The first production-isolation assertion attempted `require "rust_core"` althoug
 
 ## 3. Corrective Pull Request CI
 
-- **Draft PR:** Pending creation; requested title: `RR-002: Harden concurrency test reliability and interrupt verification`.
-- **Final PR HEAD SHA:** Pending push and CI.
-- **GitHub Actions URL/conclusion:** Pending final PR HEAD validation.
+- **Draft PR:** [#7](https://github.com/luciusarch/rails-rust-magnus-template/pull/7), title `RR-002: Harden concurrency test reliability and interrupt verification`.
+- **Verified source/evidence HEAD:** `ed0f45c1a00bc2679b97ecb4dc02895269991d4d`.
+- **GitHub Actions:** [Run 48383581994](https://github.com/luciusarch/rails-rust-magnus-template/actions/runs/48383581994) — `success`; all 26 mandatory workflow steps completed successfully.
+- **`RR2-AC-29`:** `PASS`.
 
-The final CI evidence will be recorded after the corrective draft PR is created and its final HEAD run completes. No merge is authorized.
+The CI run above validates all corrective code/tests and the first evidence commit. A final PR-head run is required after this CI evidence update is pushed. No merge is authorized.

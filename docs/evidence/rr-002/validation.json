@@ -192,7 +192,7 @@
     { "name": "brakeman", "exit_code": 0, "tested_sha": "566c8f7e82082b7907b17ea5a2efbb86074eb896" },
     { "name": "rubocop", "exit_code": 0, "tested_sha": "566c8f7e82082b7907b17ea5a2efbb86074eb896" },
     { "name": "hygiene_and_lockfile_drift", "exit_code": 0, "tested_sha": "566c8f7e82082b7907b17ea5a2efbb86074eb896" },
-    { "name": "github_actions_pr_head_ci", "exit_code": 0, "tested_sha": "PENDING_FINAL_PR_HEAD" }
+    { "name": "github_actions_pr_head_ci", "exit_code": 0, "tested_sha": "ed0f45c1a00bc2679b97ecb4dc02895269991d4d" }
   ],
   "acceptance_criteria": [
     { "id": "RR2-AC-01", "status": "PASS" },
@@ -223,7 +223,7 @@
     { "id": "RR2-AC-26", "status": "PASS" },
     { "id": "RR2-AC-27", "status": "PASS" },
     { "id": "RR2-AC-28", "status": "PASS" },
-    { "id": "RR2-AC-29", "status": "PENDING" },
+    { "id": "RR2-AC-29", "status": "PASS" },
     { "id": "RR2-AC-30", "status": "PASS" },
     { "id": "RR2-AC-31", "status": "PASS" },
     { "id": "RR2-AC-32", "status": "PASS" },
@@ -236,11 +236,11 @@
     { "id": "RR2-AC-39", "status": "PASS" }
   ],
   "ci_evidence": {
-    "status": "PENDING_CORRECTIVE_PR",
-    "pr_url": null,
-    "ci_run_url": null,
-    "head_sha": null,
-    "conclusion": "pending"
+    "status": "PASSED",
+    "pr_url": "https://github.com/luciusarch/rails-rust-magnus-template/pull/7",
+    "ci_run_url": "https://github.com/luciusarch/rails-rust-magnus-template/actions/runs/48383581994",
+    "head_sha": "ed0f45c1a00bc2679b97ecb4dc02895269991d4d",
+    "conclusion": "success"
   },
   "limitations": [
     "ubf = None defers MRI interrupt delivery (Thread#raise, Thread#kill, Timeout) until CPU-bound native computation finishes.",
@@ -248,5 +248,5 @@
     "Ractor non-main parallel Ruby VM execution is untested and unsupported.",
     "Pathological panic payloads whose Drop panics intentionally leak the secondary Box payload via std::mem::forget to preserve extern C ABI safety."
   ],
-  "overall_status": "PENDING_FINAL_PR_CI"
+  "overall_status": "PASS"
 }
