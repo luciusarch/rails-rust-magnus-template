@@ -80,18 +80,33 @@ jobs:
         run: cargo fmt --manifest-path ext/rust_core/Cargo.toml -- --check
 
       - name: Run Clippy lints
-        run: cargo clippy --manifest-path ext/rust_core/Cargo.toml --locked --all-targets -- -D warnings
+        run: |
+          cargo clippy --manifest-path ext/rust_core/Cargo.toml --locked --all-targets -- -D warnings
+          cargo clippy --manifest-path ext/rust_core/Cargo.toml --locked --all-targets --features rr002-test-hooks -- -D warnings
 
       - name: Run Rust unit tests (debug)
-        run: cargo test --manifest-path ext/rust_core/Cargo.toml --locked
+        run: |
+          cargo test --manifest-path ext/rust_core/Cargo.toml --locked
+          cargo test --manifest-path ext/rust_core/Cargo.toml --locked --features rr002-test-hooks
 
       - name: Run Rust unit tests (release)
-        run: cargo test --manifest-path ext/rust_core/Cargo.toml --locked --release
+        run: |
+          cargo test --manifest-path ext/rust_core/Cargo.toml --locked --release
+          cargo test --manifest-path ext/rust_core/Cargo.toml --locked --release --features rr002-test-hooks
 
       - name: Clean and compile native Rust extension
         run: |
           bundle exec rake clobber compile
           test -f lib/rust_core/rust_core.so
+
+      - name: Verify production build excludes test hooks
+        run: |
+          bundle exec ruby -Ilib -rrust_core/rust_core -e 'raise "TestHooks leaked" if RustCore.const_defined?(:TestHooks)'
+
+      - name: Build isolated RR-002 test-hooks extension
+        run: |
+          bundle exec ruby script/build_rr002_test_hooks.rb
+          test -f tmp/rr002_test_hooks/rust_core.so
 
       - name: Prepare Rails test database
         run: bundle exec rails db:prepare
@@ -99,7 +114,7 @@ jobs:
       - name: Validate Rails Zeitwerk autoloading
         run: bundle exec rails zeitwerk:check
 
-      - name: Run RSpec integration suite
+      - name: Run RSpec integration and concurrency suite
         run: bundle exec rspec --format documentation
 
       - name: Run Bundler vulnerability audit
@@ -113,6 +128,13 @@ jobs:
 
       - name: Verify lockfile stability (no drift)
         run: git diff --exit-code Gemfile.lock ext/rust_core/Cargo.lock
+
+      - name: Audit tracked files for secrets and binaries
+        run: |
+          if git ls-files | grep -E '\.env|\.key|\.so|\.dll|\.bundle|target/|tmp/|lib/rust_core'; then
+            echo "Forbidden sensitive or generated file tracked in Git"
+            exit 1
+          fi
 
       - name: Validate Git diff whitespace
         run: |

@@ -55,6 +55,9 @@ sudo service postgresql start
 ```bash
 bundle check || bundle install
 bundle exec rake clobber compile
+bundle exec ruby script/build_rr002_test_hooks.rb
 RAILS_ENV=test bundle exec rails db:prepare
 RAILS_ENV=test bundle exec rspec
 ```
+
+`bundle exec rake clobber compile` builds the ordinary production extension (`lib/rust_core/rust_core.so`, without `RustCore::TestHooks`), while `script/build_rr002_test_hooks.rb` builds the isolated `rr002-test-hooks` binary into gitignored `tmp/rr002_test_hooks/rust_core.so` required by the GVL probe and panic/interrupt subprocess specs.

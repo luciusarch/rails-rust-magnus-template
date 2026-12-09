@@ -1,7 +1,7 @@
 use magnus::{Error, Integer, RArray, RString, Ruby, Value};
 
 use crate::compute;
-use crate::error::ComputeError;
+use crate::gvl;
 
 /// Validates a Ruby String input and formats the native health-check greeting.
 pub fn health_check(ruby: &Ruby, input: Value) -> Result<String, Error> {
@@ -11,7 +11,8 @@ pub fn health_check(ruby: &Ruby, input: Value) -> Result<String, Error> {
     Ok(compute::format_health_check(&name))
 }
 
-/// Validates a Ruby Array of signed 64-bit Integers and computes their sum of squares.
+/// Validates a Ruby Array of signed 64-bit Integers under the GVL, copies them into an
+/// owned Rust `Vec<i64>`, and releases the Ruby GVL for parallel computation.
 ///
 /// Uses strict `RArray::from_value` and `Integer::from_value` checks so implicit Ruby
 /// coercion methods (`#to_ary`, `#to_int`, including `Float#to_int`) are never invoked.
@@ -38,9 +39,5 @@ pub fn parallel_sum_of_squares(ruby: &Ruby, input: Value) -> Result<i64, Error> 
         numbers.push(value);
     }
 
-    compute::parallel_sum_of_squares(&numbers).map_err(|err| map_compute_error(ruby, &err))
-}
-
-fn map_compute_error(ruby: &Ruby, err: &ComputeError) -> Error {
-    Error::new(ruby.exception_range_error(), err.public_message())
+    gvl::run_parallel_sum_of_squares(ruby, numbers)
 }

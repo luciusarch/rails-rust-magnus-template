@@ -207,4 +207,65 @@ RSpec.describe RustCore do
 
     expect(described_class.parallel_sum_of_squares([ 1, 2, 3, 4 ])).to eq(30)
   end
+
+  it "RR2-IT-015: excludes TestHooks from ordinary production build and executes concurrently with Ruby threads" do
+    expect(described_class.const_defined?(:TestHooks)).to be(false)
+    expect($LOADED_FEATURES.any? { |path| path.end_with?("/lib/rust_core/rust_core.so") }).to be(true)
+    expect($LOADED_FEATURES.any? { |path| path.include?("rr002_test_hooks") }).to be(false)
+
+    payload = Array.new(250_000, 3).freeze
+    allocations = []
+    observer = Thread.new do
+      50.times do |i|
+        allocations << "alloc-#{i}-#{i * i}"
+        GC.start if (i % 25).zero?
+      end
+      allocations.size
+    end
+
+    worker_results = Array.new(4) do
+      Thread.new { described_class.parallel_sum_of_squares(payload) }
+    end.map(&:value)
+
+    expect(observer.value).to eq(50)
+    expect(worker_results).to all(eq(2_250_000))
+  end
+
+  it "RR2-REG-003: preserves nested Ruby rescue/ensure and $! exception state across protected native calls" do
+    outer_error_class = Class.new(StandardError)
+    ensure_ran = false
+    rescued_message = nil
+    inner_sum = nil
+    inner_overflow_caught = false
+
+    begin
+      begin
+        raise outer_error_class, "outer failure state"
+      rescue outer_error_class => e
+        rescued_message = e.message
+        expect($!).to eq(e)
+
+        inner_sum = described_class.parallel_sum_of_squares([ 2, 3, 4 ])
+
+        begin
+          described_class.parallel_sum_of_squares([ 3_037_000_500 ])
+        rescue RangeError => range_err
+          inner_overflow_caught = range_err.message == "sum of squares exceeds the signed 64-bit integer range"
+        end
+
+        expect($!).to eq(e)
+        raise
+      ensure
+        ensure_ran = true
+        expect(described_class.parallel_sum_of_squares([ 1, 2, 3, 4 ])).to eq(30)
+      end
+    rescue outer_error_class => final_err
+      expect(final_err.message).to eq("outer failure state")
+    end
+
+    expect(rescued_message).to eq("outer failure state")
+    expect(inner_sum).to eq(29)
+    expect(inner_overflow_caught).to be(true)
+    expect(ensure_ran).to be(true)
+  end
 end

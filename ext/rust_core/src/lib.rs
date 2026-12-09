@@ -1,8 +1,13 @@
+#![deny(unsafe_op_in_unsafe_fn)]
+
 use magnus::{function, prelude::*, Error, Ruby};
 
 pub mod compute;
 pub mod error;
 mod ffi;
+mod gvl;
+#[cfg(feature = "rr002-test-hooks")]
+mod test_hooks;
 
 #[magnus::init]
 fn init(ruby: &Ruby) -> Result<(), Error> {
@@ -12,5 +17,7 @@ fn init(ruby: &Ruby) -> Result<(), Error> {
         "parallel_sum_of_squares",
         function!(ffi::parallel_sum_of_squares, 1),
     )?;
+    #[cfg(feature = "rr002-test-hooks")]
+    test_hooks::init(ruby, &module)?;
     Ok(())
 }
