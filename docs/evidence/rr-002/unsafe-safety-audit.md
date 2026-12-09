@@ -4,7 +4,7 @@
 - **Zero `unsafe` in domain computation & error modules:** `ext/rust_core/src/compute.rs` and `ext/rust_core/src/error.rs` contain zero `unsafe` blocks and zero `magnus` or `rb-sys` imports.
 - **Production `unsafe` confinement:** All production `unsafe` code is isolated in `ext/rust_core/src/gvl.rs`. No `std::mem::transmute` calls exist anywhere in the crate.
 
-## Complete `unsafe` Inventory (corrective code commit SHA recorded after commit)
+## Complete `unsafe` Inventory (corrective code commit `566c8f7e82082b7907b17ea5a2efbb86074eb896`)
 
 ### Production Build (`default` features)
 

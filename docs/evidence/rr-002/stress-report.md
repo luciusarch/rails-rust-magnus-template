@@ -1,6 +1,6 @@
 # RR-002 Bounded Concurrency & Stress Report
 
-- **Validated Corrective Source Revision:** Recorded in `validation.json` after the corrective source commit.
+- **Validated Corrective Source Revision:** `566c8f7e82082b7907b17ea5a2efbb86074eb896`
 - **Production Extension Under Test:** `lib/rust_core/rust_core.so` (`613,776` bytes, verified `TestHooks` absent in stress subprocesses)
 - **Watchdog:** `spec/support/subprocess_watchdog.rb` (`Process.spawn` + new process group + monotonic deadline + `TERM`/`KILL` reaping)
 

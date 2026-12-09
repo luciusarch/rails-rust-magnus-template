@@ -2,7 +2,7 @@
 
 - **Corrective branch:** `fix/rr-002-concurrency-test-reliability`
 - **Corrective base (`main`):** `9330697f649b49d49f96b8f0c825c5e3d6a146b1`
-- **Validated source revision:** `validated_source_sha` in `validation.json` (corrective source commit)
+- **Validated source revision:** `566c8f7e82082b7907b17ea5a2efbb86074eb896` (`validated_source_sha` in `validation.json`)
 - **Historical RR-001 baseline:** `50efd8c0fced13eadd1c0b9f44504c3e51949ea7`; its evidence remains unchanged.
 
 ## 1. Local Validation

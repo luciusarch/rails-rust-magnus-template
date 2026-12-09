@@ -3,7 +3,7 @@
 - **Task:** RR-002 — GVL Release, Concurrency & Thread Safety
 - **Baseline `main` SHA:** `50efd8c0fced13eadd1c0b9f44504c3e51949ea7`
 - **Corrective branch base SHA:** `9330697f649b49d49f96b8f0c825c5e3d6a146b1` (current `main`, containing merged PR `#6`)
-- **Validated Code/Docs SHA (`validated_source_sha`):** Recorded in `validation.json` after the corrective source commit.
+- **Validated Code/Docs SHA (`validated_source_sha`):** `566c8f7e82082b7907b17ea5a2efbb86074eb896`
 - **Historical RR-001 Evidence (`docs/evidence/rr-001/`):** Preserved byte-for-byte unchanged (`git diff origin/main -- docs/evidence/rr-001` empty).
 
 | # | Evidence Artifact | Purpose |

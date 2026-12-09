@@ -1,6 +1,6 @@
 # RR-002 Exact-Version Source Audit
 
-Audited against exact pinned runtime and crate revisions present in Ubuntu 24.04 WSL; corrective source revision is recorded in `validation.json`.
+Audited against exact pinned runtime and crate revisions present in Ubuntu 24.04 WSL; corrective source revision `566c8f7e82082b7907b17ea5a2efbb86074eb896` is recorded in `validation.json`.
 
 ## 1. Ruby 3.4.13 (`revision 48857d6f2e`, commit `48857d6f2eaab8fb6dc64d15fc6ff44bf2bd995a`)
 
