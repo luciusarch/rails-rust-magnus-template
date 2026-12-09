@@ -1,8 +1,11 @@
+#![deny(unsafe_op_in_unsafe_fn)]
+
 use magnus::{function, prelude::*, Error, Ruby};
 
 pub mod compute;
 pub mod error;
 mod ffi;
+mod gvl;
 
 #[magnus::init]
 fn init(ruby: &Ruby) -> Result<(), Error> {
