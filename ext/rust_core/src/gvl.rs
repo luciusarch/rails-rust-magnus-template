@@ -255,8 +255,13 @@ pub(crate) fn run_parallel_sum_of_squares(ruby: &Ruby, numbers: Vec<i64>) -> Res
     // SAFETY: Called directly from `ffi::parallel_sum_of_squares` on a GVL-held MRI thread;
     // `numbers` is an owned Rust `Vec<i64>` copied prior to GVL release; `compute::parallel_sum_of_squares`
     // is pure Rust with zero Magnus, `rb-sys`, or Ruby VM dependencies.
-    let execution =
-        unsafe { call_without_gvl(ruby, move || compute::parallel_sum_of_squares(&numbers)) };
+    let execution = unsafe {
+        call_without_gvl(ruby, move || {
+            #[cfg(feature = "rr002-test-hooks")]
+            crate::test_hooks::maybe_pause_at_armed_barrier();
+            compute::parallel_sum_of_squares(&numbers)
+        })
+    };
 
     match execution {
         GvlExecution::Completed(Ok(sum)) => Ok(sum),
