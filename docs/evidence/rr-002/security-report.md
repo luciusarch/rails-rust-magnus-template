@@ -1,6 +1,6 @@
 # RR-002 Security & Dependency Audit Report
 
-- **Validated Source Revision:** `1cb3c8ac592ffdda30839c8ca06f2116149cf4dc`
+- **Validated Corrective Source Revision:** `566c8f7e82082b7907b17ea5a2efbb86074eb896`
 
 ## 1. Ruby Dependency Vulnerability Audit (`bundler-audit`)
 

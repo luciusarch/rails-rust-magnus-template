@@ -8,9 +8,9 @@
    - Exercise ordinary production `lib/rust_core/rust_core.so` (`IT-001`–`IT-031`, `RR2-IT-001`–`012`, `RR2-IT-015`, `RR2-IT-024`, `RR2-REG-003`, `RR2-ST-001`–`008`, `RR2-ST-010`) including separate `RAYON_NUM_THREADS` subprocesses and OS-level `Process.waitpid2` watchdogs (`spec/support/subprocess_watchdog.rb`).
 3. **Isolated Test-Hooks Subprocess Tests (`spec/concurrency_hooks_spec.rb`, `spec/panic_interrupt_spec.rb`):**
    - Build `tmp/rr002_test_hooks/rust_core.so` via `bundle exec ruby script/build_rr002_test_hooks.rb` (`--features rr002-test-hooks`), never modifying `lib/rust_core/rust_core.so`.
-   - Exercise deterministic GVL-free progress (`RR2-IT-013`, `RR2-REG-004`–`006`), GVL-held negative control (`RR2-IT-014`), armed production barrier snapshot/GC isolation (`RR2-IT-016`–`019`), Ruby interrupts (`RR2-IT-020`–`022`, `RR2-ST-009`), live subprocess panic containment (`RR2-IT-023`), simultaneous panic+interrupt arbitration (`RR2-REG-001`), and adversarial destructor panic (`RR2-REG-002`).
+   - Exercise deterministic GVL-free progress and protocol event ordering (`RR2-IT-013`, `RR2-REG-004`–`008`), GVL-held negative control (`RR2-IT-014`), armed production barrier snapshot/GC isolation (`RR2-IT-016`–`019`), pre-method/pre-callback/in-flight Ruby interrupts (`RR2-IT-020`–`022`, `RR2-REG-009`, `RR2-ST-009`), live subprocess panic containment (`RR2-IT-023`), simultaneous panic+interrupt arbitration (`RR2-REG-001`), and adversarial destructor panic (`RR2-REG-002`).
 
-Scenario counts (`45` RR-001 + `56` RR-002 = `101` combined named scenarios) are tracked separately from executed Rust test functions, RSpec examples, and subprocess executions.
+Scenario counts (`45` RR-001 + `59` RR-002 = `104` combined named scenarios) are tracked separately from executed Rust test functions, RSpec examples, and subprocess executions.
 
 ## 2. Rust Unit Test Coverage (`UT-001`–`UT-014` + Helper/Determinism Tests)
 
@@ -49,7 +49,7 @@ bundle exec rake clobber compile
 bundle exec ruby -Ilib -rrust_core/rust_core -e 'raise "TestHooks leaked" if RustCore.const_defined?(:TestHooks)'
 bundle exec ruby script/build_rr002_test_hooks.rb
 
-# Rails & RSpec validation (all 55 examples including subprocess/stress suites)
+# Rails & RSpec validation (all 58 examples including subprocess/stress suites)
 RAILS_ENV=test bundle exec rails db:prepare
 RAILS_ENV=test bundle exec rails zeitwerk:check
 RAILS_ENV=test bundle exec rspec --format documentation

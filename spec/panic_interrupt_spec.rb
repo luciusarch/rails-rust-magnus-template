@@ -7,11 +7,22 @@ require_relative "support/subprocess_watchdog"
 RSpec.describe "RR-002 Native Callback Panic Containment & Ruby Interrupt Policy" do
   let(:test_hooks_so) { Rails.root.join("tmp/rr002_test_hooks/rust_core.so").to_s }
 
+  def expect_ruby_fatal_subprocess(result, panic_message:, method_name:)
+    expect(result.timed_out).to be(false)
+    expect(result.termsig).to be_nil
+    expect(result.exitstatus).to be > 0
+
+    expect(result.stderr).to include("panicked at")
+    expect(result.stderr).to include(panic_message)
+    ruby_fatal_lines = result.stderr.lines.select { |line| line.include?("fatal") }
+    expect(ruby_fatal_lines.join).to include(method_name)
+  end
+
   before do
     expect(File.exist?(test_hooks_so)).to be(true), "Missing isolated build #{test_hooks_so}; run script/build_rr002_test_hooks.rb"
   end
 
-  it "RR2-IT-020: skips callback safely when deliverable pending interrupt exists before entry" do
+  it "RR2-IT-020: distinguishes an interrupt delivered before native method entry" do
     script = <<~RUBY
       require "json"
       require #{test_hooks_so.inspect}
@@ -21,20 +32,21 @@ RSpec.describe "RR-002 Native Callback Panic Containment & Ruby Interrupt Policy
       RustCore::TestHooks.reset_counters
       gen = RustCore::TestHooks.begin_probe
       raised_class = nil
+      raised_message = nil
       ready = Queue.new
       proceed = Queue.new
 
       worker = Thread.new do
-        Thread.handle_interrupt(PendingInterruptError => :never) do
-          ready << true
-          proceed.pop
-          begin
-            Thread.handle_interrupt(PendingInterruptError => :immediate) do
-              RustCore::TestHooks.probe_without_gvl(gen, 2000)
-            end
-          rescue PendingInterruptError => e
-            raised_class = e.class.name
+        begin
+          Thread.handle_interrupt(PendingInterruptError => :never) do
+            ready << true
+            proceed.pop
           end
+
+          RustCore::TestHooks.probe_without_gvl(gen, 2000)
+        rescue PendingInterruptError => e
+          raised_class = e.class.name
+          raised_message = e.message
         end
       end
 
@@ -45,7 +57,9 @@ RSpec.describe "RR-002 Native Callback Panic Containment & Ruby Interrupt Policy
 
       puts JSON.generate(
         raised_class: raised_class,
+        raised_message: raised_message,
         entered: RustCore::TestHooks.entered?(gen),
+        callback_state_counts: RustCore::TestHooks.callback_state_counts,
         drop_count: RustCore::TestHooks.drop_count,
         recovery_sum: RustCore.parallel_sum_of_squares([ 1, 2, 3, 4 ])
       )
@@ -56,9 +70,93 @@ RSpec.describe "RR-002 Native Callback Panic Containment & Ruby Interrupt Policy
 
     data = JSON.parse(res.stdout)
     expect(data["raised_class"]).to eq("PendingInterruptError")
+    expect(data["raised_message"]).to eq("queued before GVL release")
     expect(data["entered"]).to be(false)
-    expect(data["drop_count"]).to eq(1)
+    expect(data["callback_state_counts"]).to eq([ 0, 0, 0, 0 ])
+    expect(data["drop_count"]).to eq(0)
     expect(data["recovery_sum"]).to eq(30)
+  end
+
+  it "RR2-REG-009: repeatedly cleans initialized native state when a pending interrupt skips the callback" do
+    script = <<~RUBY
+      require "json"
+      require #{test_hooks_so.inspect}
+
+      class PendingNativeInterruptError < StandardError; end
+
+      RustCore::TestHooks.reset_counters
+      repetitions = 24
+      evidence = []
+      failures = []
+
+      repetitions.times do
+        RustCore::TestHooks.reset_counters
+        gen = RustCore::TestHooks.begin_probe
+        raised_class = nil
+        raised_message = nil
+        ready = Queue.new
+        proceed = Queue.new
+
+        worker = Thread.new do
+          Thread.handle_interrupt(PendingNativeInterruptError => :never) do
+            ready << true
+            proceed.pop
+            begin
+              Thread.handle_interrupt(PendingNativeInterruptError => :immediate) do
+                RustCore::TestHooks.probe_without_gvl(gen, 2000)
+              end
+            rescue PendingNativeInterruptError => error
+              raised_class = error.class.name
+              raised_message = error.message
+            end
+          end
+        end
+
+        ready.pop
+        worker.raise(PendingNativeInterruptError, "queued for protected native call")
+        proceed << true
+        worker.join(5) || raise("worker hung")
+
+        callback_state_counts = RustCore::TestHooks.callback_state_counts
+        dropped = RustCore::TestHooks.drop_count
+        result = {
+          generation: gen,
+          raised_class: raised_class,
+          raised_message: raised_message,
+          entered: RustCore::TestHooks.entered?(gen),
+          callback_state_counts: callback_state_counts,
+          drop_count: dropped
+        }
+        expected = {
+          raised_class: "PendingNativeInterruptError",
+          raised_message: "queued for protected native call",
+          entered: false,
+          callback_state_counts: [ 1, 1, 1, 0 ],
+          drop_count: 1
+        }
+        failures << result unless result.reject { |key, _| key == :generation } == expected
+        evidence << result
+      end
+
+      recovery_sum = RustCore.parallel_sum_of_squares([ 1, 2, 3, 4 ])
+      puts JSON.generate(
+        repetitions: repetitions,
+        evidence: evidence,
+        failures: failures,
+        recovery_sum: recovery_sum
+      )
+    RUBY
+
+    res = SubprocessWatchdog.run_ruby_subprocess(script, timeout_seconds: 15)
+    expect(res.success?).to be(true), "stderr: #{res.stderr}"
+
+    data = JSON.parse(res.stdout)
+    expect(data["repetitions"]).to eq(24)
+    expect(data["evidence"].length).to eq(24)
+    expect(data["failures"]).to eq([])
+    expect(data["recovery_sum"]).to eq(30)
+    expect(data["evidence"].map { |cycle| cycle["callback_state_counts"] }.uniq).to eq([ [ 1, 1, 1, 0 ] ])
+    expect(data["evidence"].map { |cycle| cycle["drop_count"] }).to all(eq(1))
   end
 
   it "RR2-IT-021: delivers Thread#raise after native completion and GVL reacquisition with clean cleanup" do
@@ -174,10 +272,11 @@ RSpec.describe "RR-002 Native Callback Panic Containment & Ruby Interrupt Policy
     RUBY
 
     res = SubprocessWatchdog.run_ruby_subprocess(script, timeout_seconds: 15)
-    expect(res.timed_out).to be(false)
-    expect(res.termsig).to be_nil
-    expect(res.exitstatus).not_to eq(0)
-    expect(res.stderr).to include("rr002 isolated callback panic")
+    expect_ruby_fatal_subprocess(
+      res,
+      panic_message: "rr002 isolated callback panic",
+      method_name: "trigger_callback_panic"
+    )
   end
 
   it "RR2-REG-001: preserves original Ruby interrupt when native callback simultaneously panics" do
@@ -234,10 +333,11 @@ RSpec.describe "RR-002 Native Callback Panic Containment & Ruby Interrupt Policy
     RUBY
 
     res = SubprocessWatchdog.run_ruby_subprocess(script, timeout_seconds: 15)
-    expect(res.timed_out).to be(false)
-    expect(res.termsig).to be_nil
-    expect(res.exitstatus).not_to eq(0)
-    expect(res.stderr).to include("fatal")
+    expect_ruby_fatal_subprocess(
+      res,
+      panic_message: "rr002 adversarial payload drop panic",
+      method_name: "trigger_callback_panic"
+    )
   end
 
   it "RR2-ST-009: completes repeated interrupt and recovery cycles cleanly under watchdog" do

@@ -8,20 +8,25 @@ RSpec.describe "RR-002 GVL Concurrency Hooks & Isolation" do
   let(:test_hooks_so) { Rails.root.join("tmp/rr002_test_hooks/rust_core.so").to_s }
   let(:production_so) { Rails.root.join("lib/rust_core/rust_core.so").to_s }
 
+  def event_sequence(trace)
+    trace.split(",").to_h do |event|
+      sequence, name = event.split(":", 2)
+      [ name, sequence.to_i ]
+    end
+  end
+
   before do
     expect(File.exist?(test_hooks_so)).to be(true), "Missing isolated build #{test_hooks_so}; run script/build_rr002_test_hooks.rb"
     expect(File.exist?(production_so)).to be(true), "Missing production build #{production_so}; run rake compile"
   end
 
-  it "RR2-IT-013 & RR2-REG-004: observer starts first and progresses deterministically while GVL is released" do
+  it "RR2-IT-013 & RR2-REG-004: observer Ruby work and native acknowledgement are ordered inside the synchronization protocol" do
     script = <<~RUBY
       require "json"
       require #{test_hooks_so.inspect}
 
       RustCore::TestHooks.reset_counters
       gen = RustCore::TestHooks.begin_probe
-      events = []
-      event_lock = Mutex.new
       observer_ready = Queue.new
       start_producer = Queue.new
 
@@ -35,25 +40,22 @@ RSpec.describe "RR-002 GVL Concurrency Hooks & Isolation" do
           Thread.pass
         end
 
-        event_lock.synchronize { events << "native_entered" }
         allocated = Array.new(250) { |i| "ruby-work-\#{i}-\#{i * i}" }
         raise "unexpected Ruby work failure" unless allocated.size == 250
-        event_lock.synchronize { events << "ruby_work_done" }
+        raise "observer work event rejected" unless RustCore::TestHooks.record_observer_ruby_work_completed(gen)
 
         acked = RustCore::TestHooks.acknowledge_progress(gen)
         raise "expected fresh acknowledgement to succeed" unless acked
-        event_lock.synchronize { events << "ruby_acknowledged" }
       end
 
       observer_ready.pop
       start_producer << true
       probe_result = RustCore::TestHooks.probe_without_gvl(gen, 3000)
-      event_lock.synchronize { events << "native_observed_ack_and_returned" }
       observer.join(5) || raise("observer thread hung")
 
       puts JSON.generate(
         probe_result: probe_result,
-        events: events,
+        event_trace: RustCore::TestHooks.event_trace(gen),
         drop_count: RustCore::TestHooks.drop_count
       )
     RUBY
@@ -64,24 +66,26 @@ RSpec.describe "RR-002 GVL Concurrency Hooks & Isolation" do
     data = JSON.parse(res.stdout)
     expect(data["probe_result"]).to eq("ok")
     expect(data["drop_count"]).to eq(1)
-    expect(data["events"]).to eq(
+    trace = event_sequence(data["event_trace"])
+    expect(trace.keys).to eq(
       %w[
-        native_entered
-        ruby_work_done
-        ruby_acknowledged
-        native_observed_ack_and_returned
+        native_interval_entered
+        observer_ruby_work_completed
+        acknowledgement_accepted
+        native_acknowledgement_observed
+        native_interval_completed
       ]
     )
+    expect(trace.values).to eq(trace.values.sort)
   end
 
-  it "RR2-IT-014: GVL-held negative control times out safely without in-interval observer acknowledgement" do
+  it "RR2-IT-014: GVL-held negative control records timeout before rejecting the observer acknowledgement" do
     script = <<~RUBY
       require "json"
       require #{test_hooks_so.inspect}
 
       RustCore::TestHooks.reset_counters
       gen = RustCore::TestHooks.begin_probe
-      events = []
       observer_ready = Queue.new
       acked_inside_interval = nil
 
@@ -92,21 +96,17 @@ RSpec.describe "RR-002 GVL Concurrency Hooks & Isolation" do
           raise "observer timed out" if Process.clock_gettime(Process::CLOCK_MONOTONIC) >= deadline
           Thread.pass
         end
-        events << "observer_saw_entry_after_gvl_released"
         acked_inside_interval = RustCore::TestHooks.acknowledge_progress(gen)
-        events << "observer_ran_after_probe_returned"
       end
 
       observer_ready.pop
-      Thread.pass
       probe_result = RustCore::TestHooks.probe_with_gvl_held(gen, 250)
-      events << "gvl_held_probe_returned"
       observer.join(5) || raise("observer did not run after GVL-held probe returned")
 
       puts JSON.generate(
         probe_result: probe_result,
         acked_inside_interval: acked_inside_interval,
-        events: events,
+        event_trace: RustCore::TestHooks.event_trace(gen),
         drop_count: RustCore::TestHooks.drop_count
       )
     RUBY
@@ -118,8 +118,15 @@ RSpec.describe "RR-002 GVL Concurrency Hooks & Isolation" do
     expect(data["probe_result"]).to eq("timed_out")
     expect(data["acked_inside_interval"]).to be(false)
     expect(data["drop_count"]).to eq(1)
-    expect(data["events"].first).to eq("gvl_held_probe_returned")
-    expect(data["events"]).to include("observer_ran_after_probe_returned")
+    trace = event_sequence(data["event_trace"])
+    expect(trace.keys).to eq(
+      %w[
+        native_interval_entered
+        native_interval_timed_out
+        acknowledgement_rejected
+      ]
+    )
+    expect(trace.fetch("native_interval_timed_out")).to be < trace.fetch("acknowledgement_rejected")
   end
 
   it "RR2-IT-016..019: real production parallel_sum_of_squares snapshot survives post-snapshot mutation, allocation, GC.start, and GC.compact" do
@@ -149,6 +156,7 @@ RSpec.describe "RR-002 GVL Concurrency Hooks & Isolation" do
         GC.start
         GC.compact if compact_supported
 
+        raise "observer work event rejected" unless RustCore::TestHooks.record_observer_ruby_work_completed(gen)
         raise "barrier ack failed" unless RustCore::TestHooks.acknowledge_progress(gen)
         observer_done = true
       end
@@ -161,7 +169,8 @@ RSpec.describe "RR-002 GVL Concurrency Hooks & Isolation" do
         mutated_input: input,
         observer_done: observer_done,
         barrier_acknowledged: RustCore::TestHooks.last_barrier_acknowledged?,
-        compact_supported: compact_supported
+        compact_supported: compact_supported,
+        event_trace: RustCore::TestHooks.event_trace(gen)
       )
     RUBY
 
@@ -173,6 +182,169 @@ RSpec.describe "RR-002 GVL Concurrency Hooks & Isolation" do
     expect(data["mutated_input"]).to eq([ 999, 999, 999 ])
     expect(data["observer_done"]).to be(true)
     expect(data["barrier_acknowledged"]).to be(true)
+    trace = event_sequence(data["event_trace"])
+    expect(trace.fetch("observer_ruby_work_completed")).to be < trace.fetch("acknowledgement_accepted")
+    expect(trace.fetch("acknowledgement_accepted")).to be < trace.fetch("native_acknowledgement_observed")
+    expect(trace.fetch("native_acknowledgement_observed")).to be < trace.fetch("native_interval_completed")
+  end
+
+  it "RR2-REG-007: publishes fresh probe generations coherently across 128 observer/producer interleavings" do
+    script = <<~RUBY
+      require "json"
+      require #{test_hooks_so.inspect}
+
+      RustCore::TestHooks.reset_counters
+      repetitions = 128
+      successes = 0
+      post_completion_rejections = 0
+      failures = []
+
+      repetitions.times do |index|
+        gen = RustCore::TestHooks.begin_probe
+        ready = Queue.new
+        observer = Thread.new do
+          ready << true
+          deadline = Process.clock_gettime(Process::CLOCK_MONOTONIC) + 2.0
+          until RustCore::TestHooks.entered?(gen)
+            if Process.clock_gettime(Process::CLOCK_MONOTONIC) >= deadline
+              failures << { generation: gen, failure: "entry_timeout" }
+              break
+            end
+            Thread.pass
+          end
+          next unless RustCore::TestHooks.entered?(gen)
+
+          accepted = RustCore::TestHooks.acknowledge_progress(gen)
+          accepted ? successes += 1 : failures << { generation: gen, failure: "ack_rejected" }
+        end
+
+        ready.pop
+        Thread.pass if index.even?
+        result = RustCore::TestHooks.probe_without_gvl(gen, 100)
+        observer.join(3) || raise("observer hung for generation \#{gen}")
+        failures << { generation: gen, failure: "probe_\#{result}" } unless result == "ok"
+        if RustCore::TestHooks.acknowledge_progress(gen)
+          failures << { generation: gen, failure: "post_completion_ack_accepted" }
+        else
+          post_completion_rejections += 1
+        end
+      end
+
+      puts JSON.generate(
+        repetitions: repetitions,
+        successes: successes,
+        post_completion_rejections: post_completion_rejections,
+        failures: failures,
+        drop_count: RustCore::TestHooks.drop_count
+      )
+    RUBY
+
+    res = SubprocessWatchdog.run_ruby_subprocess(script, timeout_seconds: 25)
+    expect(res.success?).to be(true), "stderr: #{res.stderr}"
+
+    data = JSON.parse(res.stdout)
+    expect(data["repetitions"]).to eq(128)
+    expect(data["successes"]).to eq(128)
+    expect(data["post_completion_rejections"]).to eq(128)
+    expect(data["failures"]).to eq([])
+    expect(data["drop_count"]).to eq(128)
+  end
+
+  it "RR2-REG-008: orders positive acknowledgements and negative-control timeout independent of Ruby scheduling" do
+    script = <<~RUBY
+      require "json"
+      require #{test_hooks_so.inspect}
+
+      RustCore::TestHooks.reset_counters
+      repetitions = 24
+      positive_traces = []
+      negative_traces = []
+      failures = []
+
+      repetitions.times do |index|
+        gen = RustCore::TestHooks.begin_probe
+        ready = Queue.new
+        observer = Thread.new do
+          ready << true
+          deadline = Process.clock_gettime(Process::CLOCK_MONOTONIC) + 2.0
+          until RustCore::TestHooks.entered?(gen)
+            raise "positive entry timeout" if Process.clock_gettime(Process::CLOCK_MONOTONIC) >= deadline
+            Thread.pass
+          end
+          work = Array.new(80) { |i| "work-\#{index}-\#{i}" }
+          raise "observer work missing" unless work.length == 80
+          raise "observer event rejected" unless RustCore::TestHooks.record_observer_ruby_work_completed(gen)
+          raise "positive acknowledgement rejected" unless RustCore::TestHooks.acknowledge_progress(gen)
+        end
+        ready.pop
+        Thread.pass if index.odd?
+        positive_result = RustCore::TestHooks.probe_without_gvl(gen, 1000)
+        observer.join(3) || raise("positive observer hung")
+        positive_traces << RustCore::TestHooks.event_trace(gen)
+        failures << { generation: gen, failure: "positive_\#{positive_result}" } unless positive_result == "ok"
+
+        gen = RustCore::TestHooks.begin_probe
+        ready = Queue.new
+        ack_result = nil
+        observer = Thread.new do
+          ready << true
+          deadline = Process.clock_gettime(Process::CLOCK_MONOTONIC) + 2.0
+          until RustCore::TestHooks.entered?(gen)
+            raise "negative entry timeout" if Process.clock_gettime(Process::CLOCK_MONOTONIC) >= deadline
+            Thread.pass
+          end
+          ack_result = RustCore::TestHooks.acknowledge_progress(gen)
+        end
+        ready.pop
+        negative_result = RustCore::TestHooks.probe_with_gvl_held(gen, 10)
+        observer.join(3) || raise("negative observer hung")
+        negative_traces << RustCore::TestHooks.event_trace(gen)
+        failures << { generation: gen, failure: "negative_result_\#{negative_result}" } unless negative_result == "timed_out"
+        failures << { generation: gen, failure: "negative_ack_accepted" } unless ack_result == false
+      end
+
+      puts JSON.generate(
+        repetitions_per_control: repetitions,
+        positive_trace: positive_traces.first,
+        negative_trace: negative_traces.first,
+        positive_traces: positive_traces,
+        negative_traces: negative_traces,
+        failures: failures,
+        drop_count: RustCore::TestHooks.drop_count
+      )
+    RUBY
+
+    res = SubprocessWatchdog.run_ruby_subprocess(script, timeout_seconds: 25)
+    expect(res.success?).to be(true), "stderr: #{res.stderr}"
+
+    data = JSON.parse(res.stdout)
+    expect(data["repetitions_per_control"]).to eq(24)
+    expect(data["failures"]).to eq([])
+    expect(data["positive_traces"].length).to eq(24)
+    expect(data["negative_traces"].length).to eq(24)
+    expect(data["drop_count"]).to eq(48)
+    data["positive_traces"].each do |event_trace|
+      positive = event_sequence(event_trace)
+      expect(positive.keys).to eq(
+        %w[
+          native_interval_entered
+          observer_ruby_work_completed
+          acknowledgement_accepted
+          native_acknowledgement_observed
+          native_interval_completed
+        ]
+      )
+      expect(positive.fetch("observer_ruby_work_completed")).to be < positive.fetch("acknowledgement_accepted")
+      expect(positive.fetch("acknowledgement_accepted")).to be < positive.fetch("native_acknowledgement_observed")
+      expect(positive.fetch("native_acknowledgement_observed")).to be < positive.fetch("native_interval_completed")
+    end
+    data["negative_traces"].each do |event_trace|
+      negative = event_sequence(event_trace)
+      expect(negative.keys).to eq(
+        %w[native_interval_entered native_interval_timed_out acknowledgement_rejected]
+      )
+      expect(negative.fetch("native_interval_timed_out")).to be < negative.fetch("acknowledgement_rejected")
+    end
   end
 
   it "RR2-REG-005: enforces fresh generation IDs and rejects stale or premature acknowledgements" do

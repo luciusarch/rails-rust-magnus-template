@@ -75,6 +75,23 @@ GVL Reacquired (checks post-exit interrupts via rb_protect)
 ## 6. Deterministic Positive & Negative Concurrency Proofs
 
 - **Production Exclusion:** `rr002-test-hooks` is disabled by default; `lib/rust_core/rust_core.so` does not define `RustCore::TestHooks`.
-- **Positive Proof (`RR2-IT-013`, `RR2-REG-004`, `RR2-REG-005`):** An isolated subprocess loads `tmp/rr002_test_hooks/rust_core.so`, starts the observer thread before the producer, uses a fresh monotonic `gen_id` and non-blocking `entered?(gen_id)`, verifies Ruby allocations execute *inside* the GVL-free interval, and verifies exact ordering: `native_entered` → `ruby_work_done` → `ruby_acknowledged` → `native_observed_ack_and_returned`.
-- **Negative Control (`RR2-IT-014`):** `TestHooks.probe_with_gvl_held(gen_id, 250)` holds the GVL under the same barrier protocol, hits its bounded `250 ms` timeout (`"timed_out"`), prevents in-interval acknowledgement (`acknowledge_progress(gen_id) == false`), and allows the observer thread to run normally after returning.
+- **Positive Proof (`RR2-IT-013`, `RR2-REG-004`, `RR2-REG-007`, `RR2-REG-008`):** An isolated subprocess loads `tmp/rr002_test_hooks/rust_core.so`, starts the observer before the producer, uses fresh generation IDs, and runs meaningful Ruby allocation work inside the GVL-free interval. The synchronized trace records `native_interval_entered` → `observer_ruby_work_completed` → `acknowledgement_accepted` → `native_acknowledgement_observed` → `native_interval_completed`; no Ruby-side append after the acknowledgement call is used as ordering evidence.
+- **Negative Control (`RR2-IT-014`, `RR2-REG-008`):** `TestHooks.probe_with_gvl_held` keeps the GVL while waiting to a finite deadline. The synchronized trace records `native_interval_entered` → `native_interval_timed_out` → `acknowledgement_rejected`, proving no acknowledgement was accepted before completion even if another Ruby thread runs immediately after GVL release.
 - **Production Barrier (`RR2-IT-016`–`019`):** `TestHooks.arm_production_barrier` pauses the real `RustCore.parallel_sum_of_squares` GVL-free callback after snapshot creation so concurrent Ruby `Array` mutation, allocations, `GC.start`, and `GC.compact` verify snapshot isolation.
+
+## 7. Probe Synchronization Happens-Before & Locking
+
+`SyncGate.state` is the single publication and arbitration point for test probes:
+
+- The native callback publishes `active_gen` and `entered_gen` together under the mutex before recording entry and waiting. Unlocking that critical section synchronizes with an observer's subsequent lock, so it cannot observe entry without acknowledgement eligibility.
+- The observer validates the exact generation and deadline under that same mutex, writes the acknowledgement, records its sequence, and notifies the condition variable. The native waiter checks the predicate while holding the same mutex; `Condvar::wait_timeout` releases the mutex atomically, so a notify cannot be lost between predicate check and sleep.
+- Timeout and acknowledgement compete under the same mutex. Acknowledgement is accepted only before the monotonic deadline; otherwise timeout finalizes the state. On success, the native waiter records acknowledgement observation and completion, clears the active generation, then unlocks. Thus completion is visible before the synchronization interval is released, and late/post-completion acknowledgements are rejected.
+- Lock order is limited to `SyncGate.state` (with the condition variable paired to that mutex); no Ruby API, GVL reacquisition, or second mutex is entered while it is held. The negative control's GVL-held wait is deadline-bounded, while ordinary native waits release the mutex through the condition variable.
+
+`RR2-REG-007` repeats fresh-generation publication and acknowledgement 128 times under a process watchdog. `RR2-REG-008` repeats the positive and negative event-order proof 24 times per control.
+
+## 8. Exact-Version Pending Interrupt Evidence
+
+Ruby 3.4.13 `Thread.handle_interrupt` documents `:on_blocking` as delivery while a `BlockingOperation` runs; CRuby defines that as an operation executed without the GVL. In the probe, `:on_blocking` allowed the no-GVL callback-entry marker to become true before delivery, so it is not used to claim callback skipping.
+
+The verified `RR2-REG-009` test instead queues `Thread#raise` under `:never` and wraps the native probe in a nested `:immediate` block. In 24 fresh-generation repetitions, the test-only counters report native method entry `1`, owned callback state initialization `1`, protected native call attempt `1`, and trampoline execution `0`; the original exception class/message is preserved, `DropTracker` drops once per iteration, and a subsequent calculation returns `30`. `RR2-IT-020` separately proves delivery before native method entry with all four counters and cleanup count at zero.
