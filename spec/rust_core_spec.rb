@@ -81,11 +81,13 @@ RSpec.describe RustCore do
   end
 
   it "IT-019: rejects multiplication overflow with RangeError" do
-    expect { described_class.parallel_sum_of_squares([ 3_037_000_500 ]) }.to raise_error(RangeError)
+    expect { described_class.parallel_sum_of_squares([ 3_037_000_500 ]) }
+      .to raise_error(RangeError, "sum of squares exceeds the signed 64-bit integer range")
   end
 
   it "IT-020: rejects accumulation overflow with RangeError" do
-    expect { described_class.parallel_sum_of_squares([ 2_147_483_648, 2_147_483_648 ]) }.to raise_error(RangeError)
+    expect { described_class.parallel_sum_of_squares([ 2_147_483_648, 2_147_483_648 ]) }
+      .to raise_error(RangeError, "sum of squares exceeds the signed 64-bit integer range")
   end
 
   it "IT-021: computes exact result for frozen Array" do
@@ -121,5 +123,88 @@ RSpec.describe RustCore do
     expect(Rails.application).to be_initialized
     expect(Rails.root.join("config/initializers/rust_core.rb")).to exist
     expect($LOADED_FEATURES.any? { |path| path.end_with?("/lib/rust_core/rust_core.so") }).to be(true)
+  end
+
+  it "IT-026: rejects custom object implementing #to_ary without invoking coercion" do
+    coercible = Class.new do
+      attr_reader :to_ary_calls
+
+      def initialize
+        @to_ary_calls = 0
+      end
+
+      def to_ary
+        @to_ary_calls += 1
+        [ 1, 2, 3 ]
+      end
+    end.new
+
+    expect { described_class.parallel_sum_of_squares(coercible) }.to raise_error(TypeError)
+    expect(coercible.to_ary_calls).to eq(0)
+    expect(described_class.parallel_sum_of_squares([ 1, 2, 3, 4 ])).to eq(30)
+  end
+
+  it "IT-027: rejects custom object implementing #to_int without invoking coercion" do
+    coercible = Class.new do
+      attr_reader :to_int_calls
+
+      def initialize
+        @to_int_calls = 0
+      end
+
+      def to_int
+        @to_int_calls += 1
+        42
+      end
+    end.new
+
+    expect { described_class.parallel_sum_of_squares([ 1, coercible ]) }.to raise_error(TypeError)
+    expect(coercible.to_int_calls).to eq(0)
+    expect(described_class.parallel_sum_of_squares([ 1, 2, 3, 4 ])).to eq(30)
+  end
+
+  it "IT-028: rejects custom object implementing both #to_ary and #to_int without invoking either" do
+    coercible = Class.new do
+      attr_reader :to_ary_calls, :to_int_calls
+
+      def initialize
+        @to_ary_calls = 0
+        @to_int_calls = 0
+      end
+
+      def to_ary
+        @to_ary_calls += 1
+        [ 1, 2, 3 ]
+      end
+
+      def to_int
+        @to_int_calls += 1
+        7
+      end
+    end.new
+
+    expect { described_class.parallel_sum_of_squares(coercible) }.to raise_error(TypeError)
+    expect { described_class.parallel_sum_of_squares([ coercible ]) }.to raise_error(TypeError)
+    expect(coercible.to_ary_calls).to eq(0)
+    expect(coercible.to_int_calls).to eq(0)
+    expect(described_class.parallel_sum_of_squares([ 1, 2, 3, 4 ])).to eq(30)
+  end
+
+  it "raises a deterministic RangeError message across repeated parallel multi-overflow inputs" do
+    dataset = Array.new(4_096, 1)
+    dataset[25] = 3_037_000_500
+    dataset[512] = 2**63 - 1
+    dataset[1_024] = -(2**63)
+    dataset[2_048] = -3_037_000_500
+    dataset[3_000] = 2_147_483_648
+    dataset[3_001] = 2_147_483_648
+    dataset.freeze
+
+    25.times do
+      expect { described_class.parallel_sum_of_squares(dataset) }
+        .to raise_error(RangeError, "sum of squares exceeds the signed 64-bit integer range")
+    end
+
+    expect(described_class.parallel_sum_of_squares([ 1, 2, 3, 4 ])).to eq(30)
   end
 end
