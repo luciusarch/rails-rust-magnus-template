@@ -25,28 +25,25 @@ To preserve a clean separation between shared infrastructure and domain products
 The native extension follows a strict unidirectional boundary model:
 
 ```text
-Ruby/Rails Application
+Ruby/Rails Application (GVL Held)
         |
         v
-Magnus FFI Boundary
+Magnus FFI Boundary (Strict Validation -> Owned Vec<i64>)
         |
         v
-Owned Rust Data
+Audited GVL Bridge (gvl.rs: rb_protect + rb_thread_call_without_gvl)
         |
         v
-Pure Rust Computation
+[GVL Released] Pure Rust / Rayon Parallel Computation
         |
         v
-Rayon Parallel Workers
+Checked Result / Typed Error / Contained Panic
         |
         v
-Checked Result / Typed Error
-        |
-        v
-Ruby Return Value / Exception
+GVL Reacquired -> MRI Interrupt Arbitration -> Ruby Value / Exception
 ```
 
-Ruby `Value` handles never cross into Rayon worker threads. All Ruby inputs are validated and copied into owned Rust types (`Vec<i64>`, `String`) on the calling Ruby thread before Rayon parallel execution begins. See [docs/architecture.md](docs/architecture.md) and [docs/ffi-safety.md](docs/ffi-safety.md) for full details.
+Ruby `Value` handles and Magnus APIs are strictly confined to GVL-held frames. All Ruby inputs are validated and copied into owned Rust types (`Vec<i64>`, `String`) before GVL release or Rayon parallel execution begins. See [docs/architecture.md](docs/architecture.md), [docs/ffi-safety.md](docs/ffi-safety.md), [docs/gvl-release.md](docs/gvl-release.md), and [docs/concurrency.md](docs/concurrency.md) for full details.
 
 ## 4. Technology Stack
 
@@ -77,23 +74,35 @@ rails-rust-magnus-template/
 │   └── initializers/rust_core.rb     # Loads compiled RustCore extension at Rails boot
 ├── docs/
 │   ├── architecture.md               # Layered design and thread-safety boundaries
+│   ├── concurrency.md                # Rayon shared pool, Puma, GC, and interrupt policy
 │   ├── development-setup.md          # Ubuntu WSL setup guide
 │   ├── ffi-safety.md                 # Input validation, overflow, and panic boundary policy
-│   ├── testing.md                    # Rust & Ruby test methodology
-│   ├── adr/                          # Architecture Decision Records (0001–0004)
-│   └── evidence/rr-001/              # Verification audit trail & test traceability
+│   ├── gvl-release.md                # Audited rb_thread_call_without_gvl contract & invariants
+│   ├── testing.md                    # Rust, Ruby, subprocess & stress test methodology
+│   ├── adr/                          # Architecture Decision Records (0001–0007)
+│   └── evidence/
+│       ├── rr-001/                   # Historical RR-001 verification audit trail
+│       └── rr-002/                   # RR-002 GVL release & concurrency verification trail
 ├── ext/rust_core/
 │   ├── Cargo.lock                    # Locked Rust dependency graph
-│   ├── Cargo.toml                    # Rust crate manifest
+│   ├── Cargo.toml                    # Rust crate manifest (default-off rr002-test-hooks feature)
 │   ├── extconf.rb                    # rb_sys/mkmf Makefile generator
 │   └── src/
-│       ├── lib.rs                    # Magnus #[magnus::init] & Ruby module registration
-│       ├── ffi.rs                    # Strict Ruby Value validation & exception mapping
+│       ├── lib.rs                    # Magnus #[magnus::init] & #![deny(unsafe_op_in_unsafe_fn)]
+│       ├── ffi.rs                    # Strict Ruby Value validation & GVL-held snapshot
+│       ├── gvl.rs                    # Audited GVL release bridge, panic containment & arbitration
 │       ├── compute.rs                # Pure Rust checked parallel computation & UT-001..014
-│       └── error.rs                  # Typed ComputeError variants & deterministic public message
+│       ├── error.rs                  # Typed ComputeError variants & deterministic public message
+│       └── test_hooks.rs             # Feature-gated test hooks (excluded from production builds)
+├── script/
+│   └── build_rr002_test_hooks.rb     # Isolated rr002-test-hooks build script
 ├── spec/
 │   ├── active_storage_spec.rb        # Active Storage :vips & dependency smoke tests (IT-029..031)
-│   └── rust_core_spec.rb             # Real native extension integration tests (IT-001..028)
+│   ├── concurrency_hooks_spec.rb     # Subprocess GVL progress, negative control & isolation specs
+│   ├── concurrency_stress_spec.rb    # Bounded multi-caller, RAYON_NUM_THREADS & GC stress specs
+│   ├── panic_interrupt_spec.rb       # Subprocess panic containment & MRI interrupt arbitration
+│   ├── rust_core_spec.rb             # Real production native extension integration tests
+│   └── support/subprocess_watchdog.rb # OS-level Process.waitpid2 watchdog helper
 ├── .ruby-version                     # Pinned Ruby 3.4.13
 ├── Dockerfile                        # Production container build (Ruby 3.4.13 + libvips)
 ├── Gemfile / Gemfile.lock            # Pinned Ruby dependencies
@@ -209,14 +218,16 @@ RustCore.parallel_sum_of_squares([-3, 4])
 Run the full validation suite in Ubuntu WSL:
 
 ```bash
-# Rust formatting, lints, debug tests, and release tests
+# Rust formatting, lints, debug tests, and release tests (default & rr002-test-hooks)
 cargo fmt --manifest-path ext/rust_core/Cargo.toml -- --check
 cargo clippy --manifest-path ext/rust_core/Cargo.toml --locked --all-targets -- -D warnings
+cargo clippy --manifest-path ext/rust_core/Cargo.toml --locked --all-targets --features rr002-test-hooks -- -D warnings
 cargo test --manifest-path ext/rust_core/Cargo.toml --locked
 cargo test --manifest-path ext/rust_core/Cargo.toml --locked --release
 
-# Clean native rebuild and Rails/RSpec integration tests
+# Clean native production rebuild + isolated test-hooks build + Rails/RSpec suite
 bundle exec rake clobber compile
+bundle exec ruby script/build_rr002_test_hooks.rb
 RAILS_ENV=test bundle exec rails db:prepare
 RAILS_ENV=test bundle exec rails zeitwerk:check
 RAILS_ENV=test bundle exec rspec
@@ -228,17 +239,17 @@ bundle exec rubocop
 git diff --check
 ```
 
-See [docs/testing.md](docs/testing.md) for the complete 45-scenario test matrix (`14` Rust + `31` Ruby integration scenarios, plus regression tests).
+See [docs/testing.md](docs/testing.md) for the complete combined scenario matrix (`45` RR-001 scenarios + `56` RR-002 scenarios = `101` named scenarios, reported separately from executed Rust and RSpec counts).
 
 ## 16. CI Pipeline
 
-GitHub Actions (`.github/workflows/ci.yml`) enforces 20 mandatory quality gates on pushes and pull requests to `main`, including least-privilege `contents: read` permissions, PostgreSQL 16 health verification, pinned Ruby `3.4.13` and Rust `1.100.1` setup, `cargo fmt`, `cargo clippy -D warnings`, debug and release `cargo test --locked`, clean `rake clobber compile`, `rails db:prepare`, `rails zeitwerk:check`, `rspec`, `bundler-audit`, `brakeman`, `rubocop`, lockfile drift prevention, and `git diff --check`.
+GitHub Actions (`.github/workflows/ci.yml`) enforces all mandatory quality, security, and concurrency gates on pushes and pull requests to `main`, including least-privilege `contents: read` permissions, PostgreSQL 16 health verification, pinned Ruby `3.4.13` and Rust `1.100.1`, `cargo fmt`, `cargo clippy -D warnings` (default and `rr002-test-hooks`), debug and release `cargo test --locked`, clean `rake clobber compile`, production `TestHooks` exclusion verification, isolated `script/build_rr002_test_hooks.rb` build, `rails db:prepare`, `rails zeitwerk:check`, `rspec` (including subprocess GVL proofs, panic/interrupt arbitration, and bounded concurrency stress), `bundler-audit`, `brakeman`, `rubocop`, lockfile drift prevention, tracked file audit, and `git diff --check`.
 
 ## 17. Security Considerations
 
-- **Memory & FFI Safety:** `ext/rust_core/src/` contains zero `unsafe` blocks. Ruby objects are validated and extracted into owned Rust memory before Rayon worker threads run.
+- **Memory, GVL & `unsafe` Isolation:** Crate-level `#![deny(unsafe_op_in_unsafe_fn)]` is enforced in `ext/rust_core/src/lib.rs`. `compute.rs`, `error.rs`, `ffi.rs`, and `lib.rs` contain zero `unsafe` blocks; all production `unsafe` code is confined to the audited GVL bridge in `ext/rust_core/src/gvl.rs` (`rb_thread_call_without_gvl` inside `magnus::rb_sys::protect` with `Copy`-only captures). Ruby `Value`s and Magnus APIs (`Ruby::get()`) are strictly forbidden while the GVL is released.
 - **Arithmetic Integrity:** Checked multiplication (`checked_mul`) and checked addition (`checked_add`) behave identically across debug and release builds, eliminating silent wraparound.
-- **Panic Boundary:** Magnus `0.8.5` wraps registered callbacks in `std::panic::catch_unwind` and translates unexpected panics into Ruby `fatal` exceptions (`rb_exc_fatal`). Crate profiles keep `panic = "unwind"`.
+- **Panic Boundary:** Inner `extern "C"` callbacks catch all Rust panics via `std::panic::catch_unwind` with guarded panic-payload disposal (preventing destructor double-panics) and preserve MRI errors/jumps over simultaneous Rust panics via `resolve_execution`. Uninterrupted panics resume unwinding after GVL reacquisition and RAII cleanup so Magnus `0.8.5` raises Ruby `fatal` (`rb_exc_fatal`). Crate profiles keep `panic = "unwind"`.
 - **Repository Hygiene:** `.gitignore` excludes `.env*`, `config/*.key`, `ext/*/target/`, `tmp/`, and compiled native artifacts (`lib/*/*.so`, `*.dll`, `*.bundle`). Never commit credentials or binaries.
 
 ## 18. Troubleshooting
@@ -261,13 +272,15 @@ GitHub Actions (`.github/workflows/ci.yml`) enforces 20 mandatory quality gates 
 ### Foundation Roadmap
 
 - `RR-000`: Initial Setup — Completed.
-- `RR-001`: Foundation Hardening & FFI Safety — Current milestone.
-- `RR-002`: GVL and Concurrency Management — Planned.
+- `RR-001`: Foundation Hardening & FFI Safety — Completed (`PR #4` merged).
+- `RR-002`: GVL Release, Concurrency & Thread Safety — Current milestone.
 - `RR-003`: Benchmark and Profiling Infrastructure — Planned.
 - `RR-004`: Docker, Documentation and Template Release — Planned.
 
-### Current Limitations (RR-001)
+### Current Limitations (RR-002)
 
-- **No explicit GVL release:** Ruby's Global VM Lock is held for the duration of `RustCore.parallel_sum_of_squares` (`rb_thread_call_without_gvl` is out of scope until `RR-002`).
+- **Deferred Ruby interruption:** `rb_thread_call_without_gvl` uses `ubf = None` for finite CPU-bound reductions; `Thread#raise` / `Thread#kill` / `Timeout` during GVL-free execution are deferred until computation completes and the GVL is reacquired (no immediate native cancellation SLA).
+- **No Ractor support claims:** Multi-Ractor execution is untested and unsupported in `RR-002`.
+- **Pathological panic-payload disposal:** If a custom panic payload's `Drop` itself panics inside `extern "C"`, the secondary payload is intentionally leaked via `std::mem::forget` to prevent a double-panic unwind across C ABI.
 - **No benchmark suite or performance claims:** Throughput/latency comparisons between Ruby and Rust are intentionally omitted until `RR-003` builds reproducible benchmarks.
 - **No production container/deployment hardening:** Docker/Kamal production orchestration belongs to `RR-004`.

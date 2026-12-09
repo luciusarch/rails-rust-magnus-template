@@ -1,14 +1,16 @@
-# Testing Strategy & Commands (`RR-001`)
+# Testing Strategy & Commands (`RR-002`)
 
-## 1. Two-Layer Test Architecture
+## 1. Multi-Layer Test Architecture
 
-1. **Pure Rust Unit Tests (`ext/rust_core/src/compute.rs`, `error.rs`):**
-   - Test `parallel_sum_of_squares`, `format_health_check`, and `ComputeError` directly in both **debug** and **release** profiles (`UT-001`–`UT-014`).
-   - Run with `--locked` to enforce `Cargo.lock` fidelity.
-2. **Real Native RSpec Integration Tests (`spec/rust_core_spec.rb`, `spec/active_storage_spec.rb`):**
-   - Exercise the real compiled `lib/rust_core/rust_core.so` extension inside the booted Rails test environment (`IT-001`–`IT-028` plus deterministic parallel overflow regression).
-   - Verify Active Storage `:vips` initialization, real synthetic PNG image variant processing, and `image_processing`/`ruby-vips` dependency constraints (`IT-029`–`IT-031`) without mocks.
-   - Never mock away native FFI calls or image processing for acceptance-critical scenarios.
+1. **Pure Rust & Bridge Unit Tests (`ext/rust_core/src/compute.rs`, `error.rs`, `gvl.rs`):**
+   - Verify pure checked arithmetic (`UT-001`–`UT-014`), `CallbackState` lifecycle, 7-row arbitration, panic payload disposal (`RR2-UT-001`–`RR2-UT-016`, `RR2-REG-001`–`002` unit coverage) in both **debug** and **release** profiles with `--locked`.
+2. **Production Native RSpec Integration & Stress Tests (`spec/rust_core_spec.rb`, `spec/active_storage_spec.rb`, `spec/concurrency_stress_spec.rb`):**
+   - Exercise ordinary production `lib/rust_core/rust_core.so` (`IT-001`–`IT-031`, `RR2-IT-001`–`012`, `RR2-IT-015`, `RR2-IT-024`, `RR2-REG-003`, `RR2-ST-001`–`008`, `RR2-ST-010`) including separate `RAYON_NUM_THREADS` subprocesses and OS-level `Process.waitpid2` watchdogs (`spec/support/subprocess_watchdog.rb`).
+3. **Isolated Test-Hooks Subprocess Tests (`spec/concurrency_hooks_spec.rb`, `spec/panic_interrupt_spec.rb`):**
+   - Build `tmp/rr002_test_hooks/rust_core.so` via `bundle exec ruby script/build_rr002_test_hooks.rb` (`--features rr002-test-hooks`), never modifying `lib/rust_core/rust_core.so`.
+   - Exercise deterministic GVL-free progress (`RR2-IT-013`, `RR2-REG-004`–`006`), GVL-held negative control (`RR2-IT-014`), armed production barrier snapshot/GC isolation (`RR2-IT-016`–`019`), Ruby interrupts (`RR2-IT-020`–`022`, `RR2-ST-009`), live subprocess panic containment (`RR2-IT-023`), simultaneous panic+interrupt arbitration (`RR2-REG-001`), and adversarial destructor panic (`RR2-REG-002`).
+
+Scenario counts (`45` RR-001 + `56` RR-002 = `101` combined named scenarios) are tracked separately from executed Rust test functions, RSpec examples, and subprocess executions.
 
 ## 2. Rust Unit Test Coverage (`UT-001`–`UT-014` + Helper/Determinism Tests)
 
@@ -33,23 +35,28 @@
 ## 4. Standard Validation Commands (Ubuntu WSL)
 
 ```bash
-# Rust formatting, Clippy, debug tests, and release tests
+# Rust formatting, Clippy, debug tests, and release tests (both feature sets)
 cargo fmt --manifest-path ext/rust_core/Cargo.toml -- --check
 cargo clippy --manifest-path ext/rust_core/Cargo.toml --locked --all-targets -- -D warnings
+cargo clippy --manifest-path ext/rust_core/Cargo.toml --locked --all-targets --features rr002-test-hooks -- -D warnings
 cargo test --manifest-path ext/rust_core/Cargo.toml --locked
+cargo test --manifest-path ext/rust_core/Cargo.toml --locked --features rr002-test-hooks
 cargo test --manifest-path ext/rust_core/Cargo.toml --locked --release
+cargo test --manifest-path ext/rust_core/Cargo.toml --locked --release --features rr002-test-hooks
 
-# Always clobber and recompile to avoid testing stale .so binaries
+# Clean production native build, test-hook exclusion check, and isolated test-hooks build
 bundle exec rake clobber compile
+bundle exec ruby -Ilib -rrust_core/rust_core -e 'raise "TestHooks leaked" if RustCore.const_defined?(:TestHooks)'
+bundle exec ruby script/build_rr002_test_hooks.rb
 
-# Rails & RSpec validation
+# Rails & RSpec validation (all 55 examples including subprocess/stress suites)
 RAILS_ENV=test bundle exec rails db:prepare
 RAILS_ENV=test bundle exec rails zeitwerk:check
 RAILS_ENV=test bundle exec rspec --format documentation
 
 # Security & lint gates
 bundle exec bundler-audit check --update
-bundle exec brakeman --no-pager
+bundle exec brakeman --no-pager --exit-on-warn --exit-on-error
 bundle exec rubocop
 git diff --check
 ```
