@@ -52,7 +52,7 @@ Ruby `Value` handles never cross into Rayon worker threads. All Ruby inputs are 
 
 | Component | Verified Version | Purpose |
 |---|---|---|
-| Ruby | `3.4.9` | Host runtime (`.ruby-version`, `mise.toml`, `Gemfile`) |
+| Ruby | `3.4.13` | Host runtime (`.ruby-version`, `mise.toml`, `Gemfile`; upgraded from baseline `3.4.9` for `CVE-2026-132825`) |
 | Bundler | `4.0.6` | Ruby dependency resolution and lockfile management |
 | Rails | `8.1.4.1` | Web application framework & Zeitwerk autoloading |
 | Rust / Cargo | `1.100.1` | Native extension compiler and toolchain (`rust-toolchain.toml`) |
@@ -92,9 +92,9 @@ rails-rust-magnus-template/
 │       └── error.rs                  # Typed ComputeError variants & Display formatting
 ├── spec/
 │   └── rust_core_spec.rb             # Real native extension integration tests (IT-001..025)
-├── .ruby-version                     # Pinned Ruby 3.4.9
+├── .ruby-version                     # Pinned Ruby 3.4.13
 ├── Gemfile / Gemfile.lock            # Pinned Ruby dependencies
-├── mise.toml                         # mise tool pin (Ruby 3.4.9)
+├── mise.toml                         # mise tool pin (Ruby 3.4.13)
 ├── Rakefile                          # rake-compiler ExtensionTask for rust_core
 └── rust-toolchain.toml               # Pinned Rust 1.100.1 (rustfmt, clippy)
 ```
@@ -119,11 +119,11 @@ For full step-by-step WSL setup instructions, see [docs/development-setup.md](do
 
 ## 8. Ruby Installation
 
-Ruby `3.4.9` is pinned in `.ruby-version`, `mise.toml`, and `Gemfile`. Using [`mise`](https://mise.jdx.dev/):
+Ruby `3.4.13` is pinned in `.ruby-version`, `mise.toml`, and `Gemfile` (upgraded from initial `3.4.9` to remediate `CVE-2026-132825`). Using [`mise`](https://mise.jdx.dev/):
 
 ```bash
 mise install
-ruby --version   # ruby 3.4.9 ...
+ruby --version   # ruby 3.4.13 ...
 bundle --version # 4.0.6
 ```
 
@@ -229,7 +229,7 @@ See [docs/testing.md](docs/testing.md) for the complete 39-scenario test matrix.
 
 ## 16. CI Pipeline
 
-GitHub Actions (`.github/workflows/ci.yml`) enforces 20 mandatory quality gates on pushes and pull requests to `main`, including least-privilege `contents: read` permissions, PostgreSQL 16 health verification, pinned Ruby `3.4.9` and Rust `1.100.1` setup, `cargo fmt`, `cargo clippy -D warnings`, debug and release `cargo test --locked`, clean `rake clobber compile`, `rails db:prepare`, `rails zeitwerk:check`, `rspec`, `bundler-audit`, `brakeman`, `rubocop`, lockfile drift prevention, and `git diff --check`.
+GitHub Actions (`.github/workflows/ci.yml`) enforces 20 mandatory quality gates on pushes and pull requests to `main`, including least-privilege `contents: read` permissions, PostgreSQL 16 health verification, pinned Ruby `3.4.13` and Rust `1.100.1` setup, `cargo fmt`, `cargo clippy -D warnings`, debug and release `cargo test --locked`, clean `rake clobber compile`, `rails db:prepare`, `rails zeitwerk:check`, `rspec`, `bundler-audit`, `brakeman`, `rubocop`, lockfile drift prevention, and `git diff --check`.
 
 ## 17. Security Considerations
 

@@ -23,7 +23,7 @@ sudo apt-get install -y build-essential libclang-dev libpq-dev postgresql postgr
 
 ## 3. Pinned Ruby & Rust Toolchains
 
-- **Ruby `3.4.9`** (pinned in `.ruby-version`, `mise.toml`, and `Gemfile`):
+- **Ruby `3.4.13`** (pinned in `.ruby-version`, `mise.toml`, and `Gemfile`):
   ```bash
   mise install
   ruby --version
