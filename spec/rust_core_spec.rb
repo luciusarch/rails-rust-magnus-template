@@ -1,11 +1,125 @@
 require "rails_helper"
 
 RSpec.describe RustCore do
-  it "responds to health_check from Rust" do
+  it "IT-001: loads the native RustCore module and singleton methods" do
+    expect(defined?(::RustCore)).to eq("constant")
+    expect(described_class).to be_a(Module)
+    expect(described_class).to respond_to(:health_check)
+    expect(described_class).to respond_to(:parallel_sum_of_squares)
+    expect(described_class.method(:health_check).arity).to eq(1)
+    expect(described_class.method(:parallel_sum_of_squares).arity).to eq(1)
+  end
+
+  it "IT-002: responds to health_check with the expected greeting" do
+    expect(described_class.health_check("Abdullah")).to eq("RustCore aktif! Merhaba, Abdullah.")
     expect(described_class.health_check("Rails")).to eq("RustCore aktif! Merhaba, Rails.")
   end
 
-  it "computes parallel sum of squares via Rayon" do
-    expect(described_class.parallel_sum_of_squares([1, 2, 3, 4])).to eq(30)
+  it "IT-003: computes parallel sum of squares for [ 1, 2, 3, 4 ]" do
+    expect(described_class.parallel_sum_of_squares([ 1, 2, 3, 4 ])).to eq(30)
+  end
+
+  it "IT-004: returns 0 for an empty array" do
+    expect(described_class.parallel_sum_of_squares([])).to eq(0)
+  end
+
+  it "IT-005: computes correct result for negative integers" do
+    expect(described_class.parallel_sum_of_squares([ -1, -2, -3 ])).to eq(14)
+  end
+
+  it "IT-006: computes correct result for mixed positive and negative integers" do
+    expect(described_class.parallel_sum_of_squares([ -3, 4, -5, 0 ])).to eq(50)
+  end
+
+  it "IT-007: rejects String instead of Array with TypeError" do
+    expect { described_class.parallel_sum_of_squares("123") }.to raise_error(TypeError)
+  end
+
+  it "IT-008: rejects nil instead of Array with TypeError" do
+    expect { described_class.parallel_sum_of_squares(nil) }.to raise_error(TypeError)
+  end
+
+  it "IT-009: rejects Integer instead of Array with TypeError" do
+    expect { described_class.parallel_sum_of_squares(123) }.to raise_error(TypeError)
+  end
+
+  it "IT-010: rejects String element inside Array with TypeError" do
+    expect { described_class.parallel_sum_of_squares([ 1, "2" ]) }.to raise_error(TypeError)
+  end
+
+  it "IT-011: rejects Float element inside Array with TypeError without truncation" do
+    expect { described_class.parallel_sum_of_squares([ 1, 2.5 ]) }.to raise_error(TypeError)
+  end
+
+  it "IT-012: rejects nil element inside Array with TypeError" do
+    expect { described_class.parallel_sum_of_squares([ nil ]) }.to raise_error(TypeError)
+  end
+
+  it "IT-013: rejects Boolean true and false elements with TypeError" do
+    expect { described_class.parallel_sum_of_squares([ true ]) }.to raise_error(TypeError)
+    expect { described_class.parallel_sum_of_squares([ false ]) }.to raise_error(TypeError)
+  end
+
+  it "IT-014: rejects nested Array element with TypeError" do
+    expect { described_class.parallel_sum_of_squares([ [ 1, 2 ] ]) }.to raise_error(TypeError)
+  end
+
+  it "IT-015: rejects Symbol element with TypeError" do
+    expect { described_class.parallel_sum_of_squares([ :symbol ]) }.to raise_error(TypeError)
+  end
+
+  it "IT-016: rejects integer above i64::MAX with RangeError" do
+    expect { described_class.parallel_sum_of_squares([ 2**63 ]) }.to raise_error(RangeError)
+  end
+
+  it "IT-017: rejects integer below i64::MIN with RangeError" do
+    expect { described_class.parallel_sum_of_squares([ -(2**63) - 1 ]) }.to raise_error(RangeError)
+  end
+
+  it "IT-018: computes exact result for maximum valid single-square input" do
+    expect(described_class.parallel_sum_of_squares([ 3_037_000_499 ])).to eq(9_223_372_030_926_249_001)
+  end
+
+  it "IT-019: rejects multiplication overflow with RangeError" do
+    expect { described_class.parallel_sum_of_squares([ 3_037_000_500 ]) }.to raise_error(RangeError)
+  end
+
+  it "IT-020: rejects accumulation overflow with RangeError" do
+    expect { described_class.parallel_sum_of_squares([ 2_147_483_648, 2_147_483_648 ]) }.to raise_error(RangeError)
+  end
+
+  it "IT-021: computes exact result for frozen Array" do
+    frozen_input = [ 1, 2, 3, 4 ].freeze
+    expect(described_class.parallel_sum_of_squares(frozen_input)).to eq(30)
+  end
+
+  it "IT-022: leaves the caller input Array unmutated" do
+    input = [ 5, -6, 7 ]
+    original_id = input.object_id
+
+    result = described_class.parallel_sum_of_squares(input)
+
+    expect(result).to eq(110)
+    expect(input).to eq([ 5, -6, 7 ])
+    expect(input.object_id).to eq(original_id)
+    expect(input).not_to be_frozen
+  end
+
+  it "IT-023: succeeds on valid calls immediately after TypeError and RangeError failures" do
+    expect { described_class.parallel_sum_of_squares([ 1, 2.5 ]) }.to raise_error(TypeError)
+    expect { described_class.parallel_sum_of_squares([ 3_037_000_500 ]) }.to raise_error(RangeError)
+    expect(described_class.parallel_sum_of_squares([ 1, 2, 3, 4 ])).to eq(30)
+  end
+
+  it "IT-024: produces identical results across repeated valid calls" do
+    dataset = (1..1000).to_a.freeze
+    results = Array.new(20) { described_class.parallel_sum_of_squares(dataset) }
+    expect(results).to all(eq(333_833_500))
+  end
+
+  it "IT-025: boots Rails and loads the native extension via initializer" do
+    expect(Rails.application).to be_initialized
+    expect(Rails.root.join("config/initializers/rust_core.rb")).to exist
+    expect($LOADED_FEATURES.any? { |path| path.end_with?("/lib/rust_core/rust_core.so") }).to be(true)
   end
 end

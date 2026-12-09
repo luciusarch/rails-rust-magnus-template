@@ -27,3 +27,34 @@ impl fmt::Display for ComputeError {
 }
 
 impl Error for ComputeError {}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn formats_multiplication_overflow_message() {
+        let err = ComputeError::MultiplicationOverflow {
+            value: 3_037_000_500,
+        };
+        assert_eq!(
+            err.to_string(),
+            "integer square overflow for input value 3037000500"
+        );
+    }
+
+    #[test]
+    fn formats_accumulation_overflow_message() {
+        let err = ComputeError::AccumulationOverflow {
+            acc: i64::MAX - 1,
+            term: 10,
+        };
+        assert_eq!(
+            err.to_string(),
+            format!(
+                "integer accumulation overflow adding 10 to partial sum {}",
+                i64::MAX - 1
+            )
+        );
+    }
+}
