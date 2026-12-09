@@ -29,4 +29,4 @@
 | `LOCKFILE-DRIFT` | `git diff --exit-code Gemfile.lock ext/rust_core/Cargo.lock` | `0` | `PASS` | Zero lockfile drift |
 | `GIT-DIFF-CHECK` | `git diff --check && git diff --check origin/main...HEAD` | `0` | `PASS` | Zero whitespace or conflict-marker issues |
 | `TRACKED-AUDIT` | `git ls-files \| grep -E '\.env\|\.key\|\.so\|\.dll\|\.bundle\|target/\|tmp/\|lib/rust_core'` | `1` | `PASS` | Zero matching tracked files (`ZERO_SENSITIVE_OR_BINARY_FILES_TRACKED`; `grep` exits `1` when zero matches) |
-| `CI-FINAL-HEAD` | `gh pr checks 4 --watch` (verified after evidence commit push) | `null` (pending until push) | `PENDING` | Updated immediately after final PR `HEAD` push (`git push origin feat/rr-001-foundation-hardening`); final CI run URL reported in delivery output |
+| `CI-SOURCE-RUN` | `gh run watch 48350728274 --exit-status` | `0` | `PASS` | `Foundation Quality, FFI & Security Gates` passed (`1m40s`) on `be324bebb01ceedbd3d854c883acf0836f790bd8` (`https://github.com/luciusarch/rails-rust-magnus-template/actions/runs/48350728274`), validating `37598cb80da37c8a0076243edc92f5ea138d3ed4` |

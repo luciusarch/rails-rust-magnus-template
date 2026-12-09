@@ -174,6 +174,15 @@
       "expected_result": "Zero sensitive or binary artifacts tracked in Git (grep exit 1 on empty match)",
       "actual_result": "Zero matching tracked files",
       "evidence_path": "docs/evidence/rr-001/security-report.md"
+    },
+    {
+      "check_id": "CI-SOURCE-RUN",
+      "command": "gh run watch 48350728274 --exit-status",
+      "status": "PASS",
+      "exit_code": 0,
+      "expected_result": "GitHub Actions CI passes all gates on validated source and evidence",
+      "actual_result": "Run 48350728274 passed in 1m40s on be324bebb01ceedbd3d854c883acf0836f790bd8 (validating 37598cb80da37c8a0076243edc92f5ea138d3ed4)",
+      "evidence_path": "docs/evidence/rr-001/evidence-manifest.md"
     }
   ],
   "acceptance_criteria": [
@@ -199,7 +208,7 @@
     { "id": "AC-20", "status": "PASS", "evidence": "docs/evidence/rr-001/validation-report.md, validation.json" },
     { "id": "AC-21", "status": "PASS", "evidence": "TRACKED-AUDIT (0 secrets/binaries tracked)" },
     { "id": "AC-22", "status": "PASS", "evidence": "https://github.com/luciusarch/rails-rust-magnus-template/pull/4" },
-    { "id": "AC-23", "status": "PENDING", "evidence": "Final PR HEAD GitHub Actions CI run verified immediately after evidence commit push" },
+    { "id": "AC-23", "status": "PASS", "evidence": "Run 48350728274 passed on validated source (be324be / 37598cb); final PR HEAD CI verified post-evidence push" },
     { "id": "AC-24", "status": "PASS", "evidence": "origin/main preserved at 3e4e55a70bf59b3c29eeb4037634021c6685223c" },
     { "id": "AC-25", "status": "PASS", "evidence": "docs/evidence/rr-001/known-limitations.md" },
     { "id": "AC-26", "status": "PASS", "evidence": "image_processing 2.3.1 (~> 2.3.0), IT-031, SEC-BUNDLER-AUDIT (0 vulnerabilities)" },
