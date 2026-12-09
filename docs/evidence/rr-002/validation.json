@@ -1,0 +1,190 @@
+{
+  "task_id": "RR-002",
+  "baseline_sha": "50efd8c0fced13eadd1c0b9f44504c3e51949ea7",
+  "validated_source_sha": "1cb3c8ac592ffdda30839c8ca06f2116149cf4dc",
+  "revision_lineage_strategy": "validated_source_sha points to the final immutable code, test, CI, and doc revision prior to authoring this evidence commit; a final evidence commit records passing GitHub Actions CI without rewriting earlier commits.",
+  "environment": {
+    "os": "Ubuntu 24.04 WSL",
+    "ruby": "3.4.13 (revision 48857d6f2e)",
+    "bundler": "4.0.6",
+    "rails": "8.1.4.1",
+    "rustc": "1.100.1 (20ddd0171 2026-11-25)",
+    "cargo": "1.100.1 (3acc79c0c 2026-11-05)",
+    "magnus": "0.8.5 (feature rb-sys enabled)",
+    "rb_sys": "0.9.130",
+    "rayon": "1.12.0",
+    "postgresql": "5432 accepting connections",
+    "image_processing": "2.3.1",
+    "ruby_vips": "2.3.0",
+    "libvips": "libvips42t64 8.15.1-1.1build4"
+  },
+  "regression_scenarios": {
+    "rr001_required": 45,
+    "passed": 45,
+    "failed": 0,
+    "blocked": 0
+  },
+  "new_scenario_counts": {
+    "original_required": 50,
+    "supplemental_required": 6,
+    "required": 56,
+    "passed": 56,
+    "failed": 0,
+    "blocked": 0,
+    "combined_mandatory_scope": 101,
+    "combined_passed": 101
+  },
+  "actual_test_counts": {
+    "rust_unit_debug_default": { "passed": 35, "failed": 0, "ignored": 0 },
+    "rust_unit_debug_test_hooks": { "passed": 35, "failed": 0, "ignored": 0 },
+    "rust_unit_release_default": { "passed": 35, "failed": 0, "ignored": 0 },
+    "rust_unit_release_test_hooks": { "passed": 35, "failed": 0, "ignored": 0 },
+    "rspec_examples": { "examples": 55, "failures": 0 },
+    "production_binary_bytes": 613776,
+    "test_hooks_binary_bytes": 645024
+  },
+  "gvl_progress_verification": {
+    "scenario_ids": ["RR2-IT-013", "RR2-REG-004", "RR2-REG-005"],
+    "exitstatus": 0,
+    "timed_out": false,
+    "probe_result": "ok",
+    "drop_count": 1,
+    "events": [
+      "native_entered",
+      "ruby_work_done",
+      "ruby_acknowledged",
+      "native_observed_ack_and_returned"
+    ]
+  },
+  "negative_control_verification": {
+    "scenario_id": "RR2-IT-014",
+    "exitstatus": 0,
+    "timed_out": false,
+    "probe_result": "timed_out",
+    "acked_inside_interval": false,
+    "drop_count": 1,
+    "events": [
+      "gvl_held_probe_returned",
+      "observer_saw_entry_after_gvl_released",
+      "observer_ran_after_probe_returned"
+    ]
+  },
+  "snapshot_isolation_verification": {
+    "scenario_ids": ["RR2-IT-015", "RR2-IT-016", "RR2-IT-017", "RR2-IT-018", "RR2-IT-019", "RR2-REG-006"],
+    "exitstatus": 0,
+    "timed_out": false,
+    "sum": 30,
+    "mutated_input": [999, 999, 999],
+    "observer_done": true,
+    "barrier_acknowledged": true,
+    "compact_supported": true
+  },
+  "panic_verification": {
+    "ordinary_panic_it023": {
+      "exitstatus": 1,
+      "termsig": null,
+      "timed_out": false,
+      "contains_panic_banner": true
+    },
+    "adversarial_drop_reg002": {
+      "exitstatus": 1,
+      "termsig": null,
+      "timed_out": false,
+      "contains_fatal": true
+    },
+    "simultaneous_interrupt_reg001": {
+      "exitstatus": 0,
+      "timed_out": false,
+      "rescued_error": "mri interrupt wins arbitration",
+      "drop_count": 1,
+      "recovery_sum": 30
+    }
+  },
+  "interrupt_policy_verification": {
+    "ubf": "None",
+    "immediate_cancellation_claimed": false,
+    "verified_scenarios": ["RR2-IT-020", "RR2-IT-021", "RR2-IT-022", "RR2-REG-001", "RR2-REG-003", "RR2-ST-009"]
+  },
+  "stress_results": [
+    { "id": "RR2-ST-001", "callers": 2, "iterations_per_caller": 10, "completed_ops": 20, "exitstatus": 0 },
+    { "id": "RR2-ST-002", "callers": 4, "iterations_per_caller": 10, "completed_ops": 40, "exitstatus": 0 },
+    { "id": "RR2-ST-003", "callers": 8, "iterations_per_caller": 10, "completed_ops": 80, "exitstatus": 0 },
+    { "id": "RR2-ST-004", "callers": 16, "iterations_per_caller": 10, "completed_ops": 160, "exitstatus": 0 },
+    { "id": "RR2-ST-005", "rayon_num_threads": 1, "exitstatus": 0 },
+    { "id": "RR2-ST-006", "rayon_num_threads": [2, 4, 8], "exitstatus": 0 },
+    { "id": "RR2-ST-007", "callers": 8, "total_ops": 160, "exitstatus": 0 },
+    { "id": "RR2-ST-008", "callers": 8, "total_ops": 120, "gc_compact": true, "exitstatus": 0 },
+    { "id": "RR2-ST-009", "interrupt_cycles": 12, "caught": 12, "drop_count": 12, "exitstatus": 0 },
+    { "id": "RR2-ST-010", "seed": 5931856642762036047, "dataset_size": 4096, "callers": 8, "iterations": 25, "completed_ops": 200, "exitstatus": 0 }
+  ],
+  "checks": [
+    { "name": "cargo_fmt", "exit_code": 0, "tested_sha": "1cb3c8ac592ffdda30839c8ca06f2116149cf4dc" },
+    { "name": "cargo_clippy_default", "exit_code": 0, "tested_sha": "1cb3c8ac592ffdda30839c8ca06f2116149cf4dc" },
+    { "name": "cargo_clippy_test_hooks", "exit_code": 0, "tested_sha": "1cb3c8ac592ffdda30839c8ca06f2116149cf4dc" },
+    { "name": "cargo_test_debug_default", "exit_code": 0, "tested_sha": "1cb3c8ac592ffdda30839c8ca06f2116149cf4dc" },
+    { "name": "cargo_test_debug_test_hooks", "exit_code": 0, "tested_sha": "1cb3c8ac592ffdda30839c8ca06f2116149cf4dc" },
+    { "name": "cargo_test_release_default", "exit_code": 0, "tested_sha": "1cb3c8ac592ffdda30839c8ca06f2116149cf4dc" },
+    { "name": "cargo_test_release_test_hooks", "exit_code": 0, "tested_sha": "1cb3c8ac592ffdda30839c8ca06f2116149cf4dc" },
+    { "name": "rake_clobber_compile_production", "exit_code": 0, "tested_sha": "1cb3c8ac592ffdda30839c8ca06f2116149cf4dc" },
+    { "name": "build_rr002_test_hooks", "exit_code": 0, "tested_sha": "1cb3c8ac592ffdda30839c8ca06f2116149cf4dc" },
+    { "name": "rails_db_prepare", "exit_code": 0, "tested_sha": "1cb3c8ac592ffdda30839c8ca06f2116149cf4dc" },
+    { "name": "rails_zeitwerk_check", "exit_code": 0, "tested_sha": "1cb3c8ac592ffdda30839c8ca06f2116149cf4dc" },
+    { "name": "rspec", "exit_code": 0, "tested_sha": "1cb3c8ac592ffdda30839c8ca06f2116149cf4dc" },
+    { "name": "bundler_audit", "exit_code": 0, "tested_sha": "1cb3c8ac592ffdda30839c8ca06f2116149cf4dc" },
+    { "name": "brakeman", "exit_code": 0, "tested_sha": "1cb3c8ac592ffdda30839c8ca06f2116149cf4dc" },
+    { "name": "rubocop", "exit_code": 0, "tested_sha": "1cb3c8ac592ffdda30839c8ca06f2116149cf4dc" },
+    { "name": "hygiene_and_lockfile_drift", "exit_code": 0, "tested_sha": "1cb3c8ac592ffdda30839c8ca06f2116149cf4dc" },
+    { "name": "github_actions_pr_head_ci", "exit_code": null, "tested_sha": null }
+  ],
+  "acceptance_criteria": [
+    { "id": "RR2-AC-01", "status": "PASS" },
+    { "id": "RR2-AC-02", "status": "PASS" },
+    { "id": "RR2-AC-03", "status": "PASS" },
+    { "id": "RR2-AC-04", "status": "PASS" },
+    { "id": "RR2-AC-05", "status": "PASS" },
+    { "id": "RR2-AC-06", "status": "PASS" },
+    { "id": "RR2-AC-07", "status": "PASS" },
+    { "id": "RR2-AC-08", "status": "PASS" },
+    { "id": "RR2-AC-09", "status": "PASS" },
+    { "id": "RR2-AC-10", "status": "PASS" },
+    { "id": "RR2-AC-11", "status": "PASS" },
+    { "id": "RR2-AC-12", "status": "PASS" },
+    { "id": "RR2-AC-13", "status": "PASS" },
+    { "id": "RR2-AC-14", "status": "PASS" },
+    { "id": "RR2-AC-15", "status": "PASS" },
+    { "id": "RR2-AC-16", "status": "PASS" },
+    { "id": "RR2-AC-17", "status": "PASS" },
+    { "id": "RR2-AC-18", "status": "PASS" },
+    { "id": "RR2-AC-19", "status": "PASS" },
+    { "id": "RR2-AC-20", "status": "PASS" },
+    { "id": "RR2-AC-21", "status": "PASS" },
+    { "id": "RR2-AC-22", "status": "PASS" },
+    { "id": "RR2-AC-23", "status": "PASS" },
+    { "id": "RR2-AC-24", "status": "PASS" },
+    { "id": "RR2-AC-25", "status": "PASS" },
+    { "id": "RR2-AC-26", "status": "PASS" },
+    { "id": "RR2-AC-27", "status": "PASS" },
+    { "id": "RR2-AC-28", "status": "PASS" },
+    { "id": "RR2-AC-29", "status": "BLOCKED" },
+    { "id": "RR2-AC-30", "status": "PASS" },
+    { "id": "RR2-AC-31", "status": "PASS" },
+    { "id": "RR2-AC-32", "status": "PASS" },
+    { "id": "RR2-AC-33", "status": "PASS" },
+    { "id": "RR2-AC-34", "status": "PASS" },
+    { "id": "RR2-AC-35", "status": "PASS" },
+    { "id": "RR2-AC-36", "status": "PASS" }
+  ],
+  "ci_evidence": {
+    "status": "PENDING_CI_RUN",
+    "pr_url": null,
+    "ci_run_url": null,
+    "head_sha": null
+  },
+  "limitations": [
+    "ubf = None defers MRI interrupt delivery (Thread#raise, Thread#kill, Timeout) until CPU-bound native computation finishes.",
+    "Full Array Snapshot (Vec<i64>) occurs under GVL prior to release; extremely large arrays pay O(N) copy latency under GVL.",
+    "Ractor non-main parallel Ruby VM execution is untested and unsupported.",
+    "Pathological panic payloads whose Drop panics intentionally leak the secondary Box payload via std::mem::forget to preserve extern C ABI safety."
+  ],
+  "overall_status": "PENDING_CI"
+}
