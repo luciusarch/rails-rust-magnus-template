@@ -8,10 +8,10 @@
 
 ## Decision
 
-1. Validate Ruby inputs in `ext/rust_core/src/ffi.rs` exclusively via `RArray::from_value`, `Integer::from_value`, and `RString::from_value`, raising `TypeError` for non-Arrays, non-Strings, and non-Integer elements (`Float`, `String`, `nil`, `true`, `false`, `Symbol`, nested `Array`).
+1. Validate Ruby inputs in `ext/rust_core/src/ffi.rs` exclusively via `RArray::from_value`, `Integer::from_value`, and `RString::from_value`, raising `TypeError` for non-Arrays, non-Strings, and non-Integer elements (`Float`, `String`, `nil`, `true`, `false`, `Symbol`, nested `Array`, or custom objects implementing `#to_ary`/`#to_int` without invoking coercion callbacks, verified by `IT-026`–`IT-028`).
 2. Enforce signed 64-bit bounds via `Integer::to_i64()`, raising `RangeError` for Ruby `Bignum` integers outside `i64::MIN..=i64::MAX`.
-3. Map pure Rust `ComputeError` values deterministically to `RangeError`.
-4. Keep `panic = "unwind"` (default), forbid `panic = "abort"`, write panic-free FFI and compute code with zero `unsafe` blocks, and rely on Magnus's built-in `catch_unwind` boundary without adding redundant wrappers or public panic endpoints.
+3. Map pure Rust `ComputeError` values deterministically to `RangeError` with the fixed, worker-independent message `"sum of squares exceeds the signed 64-bit integer range"`.
+4. Keep `panic = "unwind"` (default), forbid `panic = "abort"`, write panic-free FFI and compute code with zero `unsafe` blocks, and rely on Magnus's built-in `catch_unwind` boundary without adding redundant wrappers or public panic endpoints. Verify via Magnus `0.8.5` source inspection (`method.rs`, `error.rs`, `rb_sys.rs`), compile-time `cfg!(panic = "unwind")`, and isolated `#[cfg(test)]` Rayon unwind recovery (`UT-014`), without claiming a live Ruby `rb_exc_fatal` production crash test.
 
 ## Consequences
 

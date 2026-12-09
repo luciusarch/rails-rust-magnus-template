@@ -61,6 +61,7 @@ Ruby `Value` handles never cross into Rayon worker threads. All Ruby inputs are 
 | Rayon | `1.12.0` | Data-parallel worker pool over owned Rust slices |
 | PostgreSQL | `16` | Primary relational database |
 | RSpec Rails | `8.1.0` | Ruby and native extension integration test suite |
+| Active Storage Image Stack | `image_processing 2.3.1` (`~> 2.3.0`), `ruby-vips 2.3.0` (`~> 2.0`), `libvips42t64` | Rails Active Storage `:vips` variant processing (`GHSA-jm85-wxjw-3vv5` & `GHSA-v99p-m5vm-fqqc` remediated) |
 | Security & Lint Tools | `bundler-audit 0.9.3`, `brakeman 8.1.1`, `rubocop 1.93.0` (`rubocop-rails-omakase 1.1.0`), `clippy`, `rustfmt` | Automated vulnerability, static security, and style gates |
 
 ## 5. Repository Structure
@@ -79,7 +80,7 @@ rails-rust-magnus-template/
 │   ├── development-setup.md          # Ubuntu WSL setup guide
 │   ├── ffi-safety.md                 # Input validation, overflow, and panic boundary policy
 │   ├── testing.md                    # Rust & Ruby test methodology
-│   ├── adr/                          # Architecture Decision Records (0001–0003)
+│   ├── adr/                          # Architecture Decision Records (0001–0004)
 │   └── evidence/rr-001/              # Verification audit trail & test traceability
 ├── ext/rust_core/
 │   ├── Cargo.lock                    # Locked Rust dependency graph
@@ -89,10 +90,12 @@ rails-rust-magnus-template/
 │       ├── lib.rs                    # Magnus #[magnus::init] & Ruby module registration
 │       ├── ffi.rs                    # Strict Ruby Value validation & exception mapping
 │       ├── compute.rs                # Pure Rust checked parallel computation & UT-001..014
-│       └── error.rs                  # Typed ComputeError variants & Display formatting
+│       └── error.rs                  # Typed ComputeError variants & deterministic public message
 ├── spec/
-│   └── rust_core_spec.rb             # Real native extension integration tests (IT-001..025)
+│   ├── active_storage_spec.rb        # Active Storage :vips & dependency smoke tests (IT-029..031)
+│   └── rust_core_spec.rb             # Real native extension integration tests (IT-001..028)
 ├── .ruby-version                     # Pinned Ruby 3.4.13
+├── Dockerfile                        # Production container build (Ruby 3.4.13 + libvips)
 ├── Gemfile / Gemfile.lock            # Pinned Ruby dependencies
 ├── mise.toml                         # mise tool pin (Ruby 3.4.13)
 ├── Rakefile                          # rake-compiler ExtensionTask for rust_core
@@ -102,7 +105,7 @@ rails-rust-magnus-template/
 ## 6. Prerequisites
 
 - **Operating System:** Ubuntu 24.04 LTS (native Linux or Windows Subsystem for Linux 2 — Ubuntu WSL).
-- **System Packages:** `build-essential`, `libclang-dev` (required by `bindgen` inside `rb-sys-build`), `libpq-dev`, `postgresql-client`, `git`, and `curl`.
+- **System Packages:** `build-essential`, `libclang-dev` (required by `bindgen` inside `rb-sys-build`), `libpq-dev`, `libvips42t64` (required by `ruby-vips` / Active Storage `:vips`), `postgresql-client`, `git`, and `curl`.
 - **Database:** PostgreSQL 16 running and accepting local connections on port `5432`.
 
 ## 7. Ubuntu WSL Setup
@@ -196,8 +199,8 @@ RustCore.parallel_sum_of_squares([-3, 4])
 | Top-level input is not an `Array` | `nil`, `"123"`, `123` | `TypeError` |
 | Array element is not an `Integer` | `[1, "2"]`, `[1, 2.5]`, `[nil]`, `[true]`, `[false]`, `[:symbol]`, `[[1, 2]]` | `TypeError` |
 | Element outside signed 64-bit range (`i64::MIN..=i64::MAX`) | `[2**63]`, `[-(2**63) - 1]` | `RangeError` |
-| Squaring an element overflows `i64` | `[3_037_000_500]` | `RangeError` |
-| Summing squared terms overflows `i64` | `[2_147_483_648, 2_147_483_648]` | `RangeError` |
+| Squaring an element overflows `i64` | `[3_037_000_500]` | `RangeError` (`"sum of squares exceeds the signed 64-bit integer range"`) |
+| Summing squared terms overflows `i64` | `[2_147_483_648, 2_147_483_648]` | `RangeError` (`"sum of squares exceeds the signed 64-bit integer range"`) |
 
 `RustCore.health_check` accepts a Ruby `String` and raises `TypeError` for non-String inputs. Failed calls leave caller inputs unmutated and never corrupt subsequent calls.
 
@@ -225,7 +228,7 @@ bundle exec rubocop
 git diff --check
 ```
 
-See [docs/testing.md](docs/testing.md) for the complete 39-scenario test matrix.
+See [docs/testing.md](docs/testing.md) for the complete 45-scenario test matrix (`14` Rust + `31` Ruby integration scenarios, plus regression tests).
 
 ## 16. CI Pipeline
 

@@ -16,10 +16,11 @@ Inside Ubuntu WSL:
 
 ```bash
 sudo apt-get update
-sudo apt-get install -y build-essential libclang-dev libpq-dev postgresql postgresql-client git curl
+sudo apt-get install -y build-essential libclang-dev libpq-dev libvips42t64 postgresql postgresql-client git curl
 ```
 
-`libclang-dev` is required by `bindgen` inside `rb-sys-build` when compiling `magnus` / `rb-sys`.
+- `libclang-dev` is required by `bindgen` inside `rb-sys-build` when compiling `magnus` / `rb-sys`.
+- `libvips42t64` provides `libvips.so.42`, required by Rails Active Storage `:vips` variant processing via `ruby-vips` and `image_processing ~> 2.3.0`.
 
 ## 3. Pinned Ruby & Rust Toolchains
 
