@@ -1,0 +1,199 @@
+{
+  "task_id": "RR-001",
+  "baseline_sha": "3e4e55a70bf59b3c29eeb4037634021c6685223c",
+  "validated_source_sha": "5be11b16192c17efac745c145f5f5b638979ade4",
+  "environment": {
+    "os": "Ubuntu 24.04 WSL (x86_64-linux)",
+    "ruby": "3.4.13",
+    "bundler": "4.0.6",
+    "rust": "1.100.1",
+    "cargo": "1.100.1",
+    "postgresql": "16",
+    "rails": "8.1.4.1",
+    "magnus": "0.8.5",
+    "rb_sys": "0.9.130",
+    "rayon": "1.12.0",
+    "rspec_rails": "8.1.0"
+  },
+  "checks": [
+    {
+      "check_id": "ENV-01",
+      "command": "pwd && git status && ruby --version && bundle --version && rustc --version && cargo --version && pg_isready",
+      "status": "PASS",
+      "exit_code": 0,
+      "expected_result": "Clean git tree, Ruby 3.4.13, Bundler 4.0.6, Rust 1.100.1, PostgreSQL accepting connections",
+      "actual_result": "Verified Ruby 3.4.13, Bundler 4.0.6, rustc/cargo 1.100.1, /var/run/postgresql:5432 accepting connections",
+      "evidence_path": "docs/evidence/rr-001/validation-report.md"
+    },
+    {
+      "check_id": "DEP-01",
+      "command": "bundle check",
+      "status": "PASS",
+      "exit_code": 0,
+      "expected_result": "All Gemfile dependencies satisfied",
+      "actual_result": "The Gemfile's dependencies are satisfied",
+      "evidence_path": "docs/evidence/rr-001/validation-report.md"
+    },
+    {
+      "check_id": "RUST-FMT",
+      "command": "cargo fmt --manifest-path ext/rust_core/Cargo.toml -- --check",
+      "status": "PASS",
+      "exit_code": 0,
+      "expected_result": "Zero formatting violations",
+      "actual_result": "Exited 0 with zero diffs",
+      "evidence_path": "docs/evidence/rr-001/validation-report.md"
+    },
+    {
+      "check_id": "RUST-CLIPPY",
+      "command": "cargo clippy --manifest-path ext/rust_core/Cargo.toml --locked --all-targets -- -D warnings",
+      "status": "PASS",
+      "exit_code": 0,
+      "expected_result": "Zero Clippy warnings across all targets",
+      "actual_result": "Finished dev profile with 0 warnings",
+      "evidence_path": "docs/evidence/rr-001/validation-report.md"
+    },
+    {
+      "check_id": "RUST-TEST-DEBUG",
+      "command": "cargo test --manifest-path ext/rust_core/Cargo.toml --locked",
+      "status": "PASS",
+      "exit_code": 0,
+      "expected_result": "All Rust unit tests pass in debug mode",
+      "actual_result": "17 passed; 0 failed; 0 ignored",
+      "evidence_path": "docs/evidence/rr-001/test-matrix.md"
+    },
+    {
+      "check_id": "RUST-TEST-RELEASE",
+      "command": "cargo test --manifest-path ext/rust_core/Cargo.toml --locked --release",
+      "status": "PASS",
+      "exit_code": 0,
+      "expected_result": "All Rust unit tests pass in release mode",
+      "actual_result": "17 passed; 0 failed; 0 ignored",
+      "evidence_path": "docs/evidence/rr-001/test-matrix.md"
+    },
+    {
+      "check_id": "NATIVE-BUILD",
+      "command": "bundle exec rake clobber compile",
+      "status": "PASS",
+      "exit_code": 0,
+      "expected_result": "Clean native extension compilation produces lib/rust_core/rust_core.so",
+      "actual_result": "Built and installed lib/rust_core/rust_core.so (612568 bytes) for Ruby 3.4.13",
+      "evidence_path": "docs/evidence/rr-001/validation-report.md"
+    },
+    {
+      "check_id": "RAILS-DB",
+      "command": "RAILS_ENV=test bundle exec rails db:prepare",
+      "status": "PASS",
+      "exit_code": 0,
+      "expected_result": "Test database prepared cleanly",
+      "actual_result": "Exited 0 cleanly",
+      "evidence_path": "docs/evidence/rr-001/validation-report.md"
+    },
+    {
+      "check_id": "RAILS-ZEITWERK",
+      "command": "RAILS_ENV=test bundle exec rails zeitwerk:check",
+      "status": "PASS",
+      "exit_code": 0,
+      "expected_result": "Zeitwerk eager loading succeeds",
+      "actual_result": "All is good!",
+      "evidence_path": "docs/evidence/rr-001/validation-report.md"
+    },
+    {
+      "check_id": "RAILS-RSPEC",
+      "command": "RAILS_ENV=test bundle exec rspec --format documentation",
+      "status": "PASS",
+      "exit_code": 0,
+      "expected_result": "All 25 native RSpec integration examples pass",
+      "actual_result": "25 examples, 0 failures",
+      "evidence_path": "docs/evidence/rr-001/test-matrix.md"
+    },
+    {
+      "check_id": "SEC-BUNDLER-AUDIT",
+      "command": "bundle exec bundler-audit check --update",
+      "status": "PASS",
+      "exit_code": 0,
+      "expected_result": "Zero vulnerable Ruby gems",
+      "actual_result": "No vulnerabilities found (1443 advisories checked)",
+      "evidence_path": "docs/evidence/rr-001/security-report.md"
+    },
+    {
+      "check_id": "SEC-BRAKEMAN",
+      "command": "bundle exec brakeman --no-pager --exit-on-warn --exit-on-error",
+      "status": "PASS",
+      "exit_code": 0,
+      "expected_result": "Zero Brakeman security warnings or errors",
+      "actual_result": "Errors: 0, Security Warnings: 0",
+      "evidence_path": "docs/evidence/rr-001/security-report.md"
+    },
+    {
+      "check_id": "RUBY-RUBOCOP",
+      "command": "bundle exec rubocop",
+      "status": "PASS",
+      "exit_code": 0,
+      "expected_result": "Zero RuboCop offenses",
+      "actual_result": "28 files inspected, no offenses detected",
+      "evidence_path": "docs/evidence/rr-001/validation-report.md"
+    },
+    {
+      "check_id": "LOCKFILE-DRIFT",
+      "command": "git diff --exit-code Gemfile.lock ext/rust_core/Cargo.lock",
+      "status": "PASS",
+      "exit_code": 0,
+      "expected_result": "No uncommitted lockfile drift",
+      "actual_result": "Exited 0 with zero drift",
+      "evidence_path": "docs/evidence/rr-001/validation-report.md"
+    },
+    {
+      "check_id": "GIT-DIFF-CHECK",
+      "command": "git diff --check && git diff --check origin/main...HEAD",
+      "status": "PASS",
+      "exit_code": 0,
+      "expected_result": "Zero whitespace errors",
+      "actual_result": "Exited 0 with zero whitespace errors",
+      "evidence_path": "docs/evidence/rr-001/validation-report.md"
+    },
+    {
+      "check_id": "CI-SOURCE-RUN",
+      "command": "gh pr checks 4 --watch",
+      "status": "PASS",
+      "exit_code": 0,
+      "expected_result": "GitHub Actions CI passes all 20 gates on validated source SHA",
+      "actual_result": "Run 48342776748 passed in 2m9s",
+      "evidence_path": "docs/evidence/rr-001/evidence-manifest.md"
+    }
+  ],
+  "acceptance_criteria": [
+    { "id": "AC-01", "status": "PASS", "evidence": "docs/evidence/rr-001/baseline.md" },
+    { "id": "AC-02", "status": "PASS", "evidence": "IT-001, IT-002, IT-003 in spec/rust_core_spec.rb" },
+    { "id": "AC-03", "status": "PASS", "evidence": ".ruby-version (3.4.13), mise.toml, Gemfile, rust-toolchain.toml (1.100.1), ADR-0001" },
+    { "id": "AC-04", "status": "PASS", "evidence": "Gemfile.lock, ext/rust_core/Cargo.lock, DEP-01, LOCKFILE-DRIFT" },
+    { "id": "AC-05", "status": "PASS", "evidence": "ext/rust_core/src/{lib,compute,error,ffi}.rs" },
+    { "id": "AC-06", "status": "PASS", "evidence": "UT-007, UT-008, UT-009, IT-019" },
+    { "id": "AC-07", "status": "PASS", "evidence": "UT-010, IT-020" },
+    { "id": "AC-08", "status": "PASS", "evidence": "IT-007 through IT-020" },
+    { "id": "AC-09", "status": "PASS", "evidence": "Magnus 0.8.5 audit, UT-014, docs/ffi-safety.md" },
+    { "id": "AC-10", "status": "PASS", "evidence": "compute.rs pure &[i64], UT-012, UT-013, UT-014" },
+    { "id": "AC-11", "status": "PASS", "evidence": "RUST-TEST-DEBUG (17 passed, 0 failed)" },
+    { "id": "AC-12", "status": "PASS", "evidence": "RUST-TEST-RELEASE (17 passed, 0 failed)" },
+    { "id": "AC-13", "status": "PASS", "evidence": "RUST-FMT and RUST-CLIPPY" },
+    { "id": "AC-14", "status": "PASS", "evidence": "NATIVE-BUILD (rake clobber compile)" },
+    { "id": "AC-15", "status": "PASS", "evidence": "RAILS-DB, RAILS-ZEITWERK, IT-025" },
+    { "id": "AC-16", "status": "PASS", "evidence": "RAILS-RSPEC (25 examples, 0 failures)" },
+    { "id": "AC-17", "status": "PASS", "evidence": "SEC-BUNDLER-AUDIT, SEC-BRAKEMAN, RUBY-RUBOCOP, GIT-DIFF-CHECK" },
+    { "id": "AC-18", "status": "PASS", "evidence": "README.md, docs/*.md, docs/adr/0001..0003.md" },
+    { "id": "AC-19", "status": "PASS", "evidence": "docs/evidence/rr-001/requirements.md, test-matrix.md" },
+    { "id": "AC-20", "status": "PASS", "evidence": "docs/evidence/rr-001/validation-report.md, validation.json" },
+    { "id": "AC-21", "status": "PASS", "evidence": "TRACKED-AUDIT (0 secrets/binaries tracked)" },
+    { "id": "AC-22", "status": "PASS", "evidence": "https://github.com/luciusarch/rails-rust-magnus-template/pull/4" },
+    { "id": "AC-23", "status": "PASS", "evidence": "Run 48342776748 on validated_source_sha; final PR HEAD CI verified post-evidence push" },
+    { "id": "AC-24", "status": "PASS", "evidence": "origin/main preserved at 3e4e55a70bf59b3c29eeb4037634021c6685223c" },
+    { "id": "AC-25", "status": "PASS", "evidence": "docs/evidence/rr-001/known-limitations.md" }
+  ],
+  "overall_status": "PASS",
+  "limitations": [
+    "Ruby GVL release (rb_thread_call_without_gvl) is intentionally not implemented in RR-001 and belongs to RR-002.",
+    "No dedicated benchmark or profiling infrastructure exists in RR-001 (deferred to RR-003); no performance claims are made.",
+    "No production Docker/Kubernetes deployment hardening or v1.0.0 release is included (deferred to RR-004).",
+    "When multiple overflowing elements appear in a single parallel_sum_of_squares call, RangeError is deterministic while which overflowing element is reported first under Rayon work-stealing is unspecified.",
+    "Unexpected internal Rust panics are mapped by Magnus to Ruby fatal (rb_exc_fatal), which cannot be rescued via Ruby rescue StandardError."
+  ]
+}
