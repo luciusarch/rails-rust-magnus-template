@@ -15,8 +15,10 @@
    - `NotExecuted` with `ProtectOutcome::Ok` raises `RuntimeError` and never fabricates a numeric result.
 3. **Interrupt Policy (`ubf = None`):**
    - Use `ubf = None` for the bounded CPU-bound sum-of-squares workload. Deliverable pre-entry interrupts skip the callback; in-flight interrupts (`Thread#raise`, `Thread#kill`, `Timeout`) are deferred until the bounded native computation finishes and GVL is reacquired; masked interrupts (`Thread.handle_interrupt(... => :never)`) complete before delivery.
+   - Verify three distinct stages with Ruby 3.4.13 test-only counters: interruption before native method entry has no native state; a pending exception delivered at the protected `rb_thread_call_without_gvl` entry has initialized outer Rust state and an attempted call but does not invoke the trampoline; an in-flight interruption is delivered after callback completion and GVL reacquisition. Use a pending exception held under `:never` and made `:immediate` only around the native call for the pre-callback case. Do not treat `:on_blocking` as pre-callback evidence: CRuby documents it for operations executed without the GVL, which is too late to prove the callback was skipped.
 
 ## Consequences
 
 - No Rust unwind can cross `extern "C"`, and simultaneous MRI interrupts preserve exact Ruby exception/`ensure` semantics (`RR2-REG-001`–`003`, `RR2-IT-020`–`023`).
+- Test-only concurrency probes publish active/entered generation, acknowledgement, timeout, and completion under one mutex; protocol sequence numbers establish ordering independently of Ruby scheduling after GVL release (`RR2-REG-007`, `RR2-REG-008`).
 - Deferred interruption increases interrupt latency on large inputs; immediate mid-computation cancellation and production cancellation SLAs are explicitly out of scope for `RR-002`.

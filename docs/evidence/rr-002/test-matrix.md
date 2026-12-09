@@ -1,18 +1,19 @@
-# RR-002 Complete Scenario Traceability Matrix (101 Combined Scenarios)
+# RR-002 Complete Scenario Traceability Matrix (104 Combined Scenarios)
 
-- **Validated Source Revision:** `1cb3c8ac592ffdda30839c8ca06f2116149cf4dc`
+- **Corrective source revision:** Recorded in `validation.json` after the code/test commit.
 - **Combined Scenario Accounting:**
   - `RR-001` mandatory regression scenarios: `45` (`45 PASSED`, `0 FAILED`, `0 BLOCKED`)
   - Original `RR-002` named scenarios: `50` (`16` Rust/Bridge `RR2-UT-*` + `24` Integration `RR2-IT-*` + `10` Stress `RR2-ST-*`) -> `50 PASSED`, `0 FAILED`, `0 BLOCKED`
-  - Supplemental `RR-002` regression scenarios (`RR2-REG-001`..`006`): `6` -> `6 PASSED`, `0 FAILED`, `0 BLOCKED`
-  - **Total RR-002 named scenarios:** `56` (`56 PASSED`)
-  - **Combined mandatory scope:** `101` (`101 PASSED`)
-- **Separate Actual Executed Test & Example Counts on `1cb3c8ac`:**
+  - Existing supplemental `RR-002` scenarios (`RR2-REG-001`..`006`): `6` -> `6 PASSED`, `0 FAILED`, `0 BLOCKED`
+  - New corrective `RR-002` scenarios (`RR2-REG-007`..`009`): `3` -> `3 PASSED`, `0 FAILED`, `0 BLOCKED`
+  - **Total RR-002 named scenarios:** `59` (`59 PASSED`)
+  - **Combined mandatory scope:** `104` (`104 PASSED`)
+- **Separate Actual Executed Test & Example Counts (corrective revision):**
   - `cargo test --locked` (default features, debug): `35 passed; 0 failed; 0 ignored`
   - `cargo test --locked --features rr002-test-hooks` (debug): `35 passed; 0 failed; 0 ignored`
   - `cargo test --locked --release` (default features): `35 passed; 0 failed; 0 ignored`
   - `cargo test --locked --release --features rr002-test-hooks`: `35 passed; 0 failed; 0 ignored`
-  - `RAILS_ENV=test bundle exec rspec --format documentation`: `55 examples, 0 failures` (spawning isolated `SubprocessWatchdog` child Ruby processes per concurrency/panic/interrupt/RAYON_NUM_THREADS assertion)
+  - `RAILS_ENV=test bundle exec rspec --format documentation`: `58 examples, 0 failures` (spawning isolated `SubprocessWatchdog` child Ruby processes per concurrency/panic/interrupt/RAYON_NUM_THREADS assertion)
 
 ## 1. Retained RR-001 Regression Summary (45 / 45 PASS)
 
@@ -52,7 +53,7 @@
 | `RR2-IT-014` | GVL-held negative control times out without in-interval ack | `spec/concurrency_hooks_spec.rb` (`RR2-IT-014`) | `PASS` |
 | `RR2-IT-015` | Production path concurrency + no `TestHooks` in production build | `spec/rust_core_spec.rb` (`RR2-IT-015`) | `PASS` |
 | `RR2-IT-016`..`019` | Production post-snapshot mutation, Ruby allocation, `GC.start`, `GC.compact` | `spec/concurrency_hooks_spec.rb` (`RR2-IT-016..019`) | `PASS` |
-| `RR2-IT-020` | Deliverable pending interrupt skips callback & preserves cleanup | `spec/panic_interrupt_spec.rb` (`RR2-IT-020`) | `PASS` |
+| `RR2-IT-020` | Interrupt delivered before native method entry is distinguished from callback cleanup | `spec/panic_interrupt_spec.rb` (`RR2-IT-020`); `RR2-REG-009` proves post-state-init cleanup | `PASS` |
 | `RR2-IT-021` | `Thread#raise` deferred delivery after native exit & recovery | `spec/panic_interrupt_spec.rb` (`RR2-IT-021`) | `PASS` |
 | `RR2-IT-022` | `Thread#kill` cleanup & `Thread.handle_interrupt(:never)` masking | `spec/panic_interrupt_spec.rb` (`RR2-IT-022`) | `PASS` |
 | `RR2-IT-023` | Native panic containment in isolated subprocess -> Ruby `fatal` | `spec/panic_interrupt_spec.rb` (`RR2-IT-023`) | `PASS` |
@@ -70,13 +71,16 @@
 | `RR2-ST-009` | Repeated interrupt (`12` cycles) and recovery under watchdog | `spec/panic_interrupt_spec.rb` (`RR2-ST-009`) | `PASS` |
 | `RR2-ST-010` | Bounded seeded high-concurrency soak under OS watchdog (`200` ops) | `spec/concurrency_stress_spec.rb` (`RR2-ST-010`) | `PASS` |
 
-## 5. Supplemental Mandatory Scenarios (RR2-REG-001..006 — 6 / 6 PASS)
+## 5. Supplemental Mandatory Scenarios (RR2-REG-001..009 — 9 / 9 PASS)
 
 | Scenario | Description | Verification Location | Status |
 |---|---|---|---|
 | `RR2-REG-001` | Simultaneous contained native panic + MRI `Thread#raise` -> MRI wins | `gvl::tests::rr2_ut_007_and_rr2_reg_001...` + `spec/panic_interrupt_spec.rb` | `PASS` |
 | `RR2-REG-002` | Panic payload whose `Drop` panics (`AdversarialDropPayload`) | `gvl::tests::rr2_ut_010_and_rr2_reg_002...` + `spec/panic_interrupt_spec.rb` | `PASS` |
 | `RR2-REG-003` | Nested Ruby `rescue`/`ensure` and `$!` preservation | `spec/rust_core_spec.rb` (`RR2-REG-003`) | `PASS` |
-| `RR2-REG-004` | Observer starts first via `Queue` + non-blocking `entered?` | `spec/concurrency_hooks_spec.rb` (`RR2-IT-013 & RR2-REG-004`) | `PASS` |
+| `RR2-REG-004` | Observer Ruby work and acknowledgement are recorded in the synchronization protocol | `spec/concurrency_hooks_spec.rb` (`RR2-IT-013 & RR2-REG-004`) | `PASS` |
 | `RR2-REG-005` | Generation IDs reject premature and stale cross-generation acks | `spec/concurrency_hooks_spec.rb` (`RR2-REG-005`) | `PASS` |
-| `RR2-REG-006` | Isolated production (`613,776` B) vs test-hooks (`645,024` B) `.so` | `spec/concurrency_hooks_spec.rb` (`RR2-REG-006`) + build checks | `PASS` |
+| `RR2-REG-006` | Isolated production (`613,776` B) vs test-hooks (`679,952` B) `.so` | `spec/concurrency_hooks_spec.rb` (`RR2-REG-006`) + build checks | `PASS` |
+| `RR2-REG-007` | Coherent generation publication and fresh acknowledgement under 128 repeated observer/producer interleavings | `spec/concurrency_hooks_spec.rb` (`RR2-REG-007`), process watchdog `25s` | `PASS` |
+| `RR2-REG-008` | Scheduler-independent positive acknowledgement and negative-control timeout/completion ordering (24 repetitions each) | `spec/concurrency_hooks_spec.rb` (`RR2-REG-008`), protocol sequence traces | `PASS` |
+| `RR2-REG-009` | Pending Ruby interrupt skips the callback after native state/protected call initialization; exact cleanup and recovery (24 repetitions) | `spec/panic_interrupt_spec.rb` (`RR2-REG-009`), Ruby `3.4.13` event counters | `PASS` |

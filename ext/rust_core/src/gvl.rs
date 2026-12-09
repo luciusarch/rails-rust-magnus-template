@@ -177,6 +177,9 @@ unsafe extern "C" fn trampoline<F, T>(arg: *mut c_void) -> *mut c_void
 where
     F: FnOnce() -> T + Send,
 {
+    #[cfg(feature = "rr002-test-hooks")]
+    crate::test_hooks::record_callback_execution();
+
     if arg.is_null() {
         return ptr::null_mut();
     }
@@ -219,6 +222,9 @@ where
     T: Send,
 {
     let mut state = CallbackState::new(work);
+    #[cfg(feature = "rr002-test-hooks")]
+    crate::test_hooks::record_owned_state_initialized();
+
     let args = ProtectedCallArgs {
         state_ptr: (&mut state as *mut CallbackState<F, T>).cast::<c_void>(),
         qnil: ruby.qnil().as_raw(),
@@ -228,6 +234,9 @@ where
     // the closure passed to `rb_protect`. All owned state (`CallbackState`, `Vec<i64>`) lives
     // outside `rb_protect` and drops normally via RAII even if MRI raises or jumps.
     let protect_result = magnus::rb_sys::protect(move || {
+        #[cfg(feature = "rr002-test-hooks")]
+        crate::test_hooks::record_protected_call_attempt();
+
         let _ignored_ret = unsafe {
             // SAFETY: `args.state_ptr` points to `state` which remains pinned on this stack
             // frame outside `rb_protect`; `ubf` is `None` (no `RUBY_UBF_IO`); `trampoline`

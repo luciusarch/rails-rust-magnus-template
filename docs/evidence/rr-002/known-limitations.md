@@ -2,7 +2,8 @@
 
 1. **Deferred Interrupts (`ubf = None`):**
    - Because `rb_thread_call_without_gvl` is invoked with `ubf = None` (rather than blind `RUBY_UBF_IO` or a cooperative cancellation flag), `Thread#raise`, `Thread#kill`, and Ruby `Timeout.timeout` cannot preempt an active CPU-bound `parallel_sum_of_squares` call mid-computation; MRI delivers pending interrupts after the native computation finishes and reacquires the GVL.
-   - Deliverable interrupts already pending *before* `rb_thread_call_without_gvl` entry do skip the native callback safely (`RR2-IT-020`).
+   - `RR2-IT-020` verifies a pending interrupt delivered before native method entry; the native method, callback state, protected call, and callback are not entered.
+   - `RR2-REG-009` separately verifies Ruby 3.4.13 pending-interrupt delivery at protected `rb_thread_call_without_gvl` entry after native method entry and Rust callback-state initialization. The protected call is attempted, the trampoline does not execute, the original exception is preserved, and owned state drops exactly once. `:on_blocking` is not used as evidence for this case because the callback-entry marker was observed before delivery.
    - No production cancellation SLA is provided by RR-002.
 
 2. **Full Snapshot Materialization Under the GVL:**

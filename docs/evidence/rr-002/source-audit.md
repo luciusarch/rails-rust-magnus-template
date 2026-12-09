@@ -1,6 +1,6 @@
 # RR-002 Exact-Version Source Audit
 
-Audited against exact pinned runtime and crate revisions present in Ubuntu WSL on `1cb3c8ac592ffdda30839c8ca06f2116149cf4dc`:
+Audited against exact pinned runtime and crate revisions present in Ubuntu 24.04 WSL; corrective source revision is recorded in `validation.json`.
 
 ## 1. Ruby 3.4.13 (`revision 48857d6f2e`, commit `48857d6f2eaab8fb6dc64d15fc6ff44bf2bd995a`)
 
@@ -46,3 +46,12 @@ Audited in `/home/luciusarch/.cargo/registry/src/index.crates.io-1949cf8c6b5b557
   2. `rb_thread_call_without_gvl2`: weakens entry/exit interrupt handling semantics required for predictable MRI lifecycle behavior.
   3. Blind `RUBY_UBF_IO`: invalid for CPU-bound Rayon computations without cooperative cancellation flags.
   4. Releasing GVL inside `ffi.rs` prior to `Vec<i64>` snapshot: violates MRI rule that Ruby object access (`RArray`, `Integer`) requires the GVL.
+
+## 5. Ruby 3.4.13 Pending-Interrupt Entry Semantics
+
+- **Runtime:** `/home/luciusarch/.local/share/mise/installs/ruby/3.4.13/bin/ruby -v` reported `ruby 3.4.13 (2026-11-19 revision 48857d6f2e)`.
+- **Ruby API documentation:** `ri -T Thread.handle_interrupt` from this exact runtime says `:immediate` invokes interrupts immediately and `:on_blocking` invokes them while a `BlockingOperation` runs; on CRuby, that means an operation executed without the GVL.
+- **C API header:** Ruby 3.4.13 `ruby/thread.h` documents `rb_thread_call_without_gvl` in this order: check/handle pending interrupts, release the GVL, invoke the callback, reacquire the GVL, then check interrupts that arrived during the interval.
+- **Pre-method control (`RR2-IT-020`):** A queued exception is allowed to deliver when leaving `Thread.handle_interrupt(... => :never)`, before the next native method invocation. Observed counters: `native_method_entry=0`, `owned_state_initialized=0`, `protected_call_attempt=0`, `callback_execution=0`, `drop_count=0`.
+- **Pre-callback protected-call proof (`RR2-REG-009`):** With the pending exception queued under `:never` and `:immediate` applied around the native probe, the exact runtime repeatedly reported `native_method_entry=1`, `owned_state_initialized=1`, `protected_call_attempt=1`, `callback_execution=0`, and `drop_count=1` for each of 24 fresh generations. Each cycle preserved `PendingNativeInterruptError` and its original message; a subsequent valid calculation returned `30`.
+- **Rejected `:on_blocking` claim:** An exploratory exact-version run observed `entered=true`, which is set only when the no-GVL callback starts. Therefore `:on_blocking` was not retained as evidence that the callback is skipped.

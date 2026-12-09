@@ -1,6 +1,6 @@
 # RR-002 Bounded Concurrency & Stress Report
 
-- **Validated Source Revision:** `1cb3c8ac592ffdda30839c8ca06f2116149cf4dc`
+- **Validated Corrective Source Revision:** Recorded in `validation.json` after the corrective source commit.
 - **Production Extension Under Test:** `lib/rust_core/rust_core.so` (`613,776` bytes, verified `TestHooks` absent in stress subprocesses)
 - **Watchdog:** `spec/support/subprocess_watchdog.rb` (`Process.spawn` + new process group + monotonic deadline + `TERM`/`KILL` reaping)
 
@@ -28,3 +28,17 @@
   "completed_ops": 200
 }
 ```
+
+## Corrective Probe Repeatability (`RR2-REG-007`, `RR2-REG-008`)
+
+- `RR2-REG-007`: `128` fresh-generation producer/observer interleavings, `128` accepted acknowledgements, `0` observed failures, and `128` exact cleanup drops; each native probe is capped at `100ms`, with a `25s` subprocess watchdog.
+- `RR2-REG-008`: `24` positive and `24` GVL-held negative controls, `0` observed failures, and `48` exact cleanup drops; each subprocess is capped at `25s`.
+- **Full RSpec result:** `58 examples, 0 failures`, exit code `0`.
+- The positive synchronized trace is entry → observer Ruby work completed → acknowledgement accepted → native acknowledgement observed → completion. The negative trace is entry → native timeout → acknowledgement rejected.
+
+## Corrective Pending-Interrupt Repeatability (`RR2-REG-009`)
+
+- **Exact runtime:** Ruby `3.4.13`.
+- **Repetitions:** `24` fresh generations, each with a `15s` process watchdog.
+- **Observed per repetition:** native method entry `1`, owned state initialization `1`, protected call attempt `1`, trampoline execution `0`, exact drop count `1`, original `PendingNativeInterruptError` and message preserved.
+- **Recovery:** subsequent sum `30`; **observed failures:** `0`; **full RSpec exit code:** `0`.

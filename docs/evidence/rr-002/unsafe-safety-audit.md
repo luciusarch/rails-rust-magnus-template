@@ -4,7 +4,7 @@
 - **Zero `unsafe` in domain computation & error modules:** `ext/rust_core/src/compute.rs` and `ext/rust_core/src/error.rs` contain zero `unsafe` blocks and zero `magnus` or `rb-sys` imports.
 - **Production `unsafe` confinement:** All production `unsafe` code is isolated in `ext/rust_core/src/gvl.rs`. No `std::mem::transmute` calls exist anywhere in the crate.
 
-## Complete `unsafe` Inventory (`validated_source_sha: 1cb3c8ac592ffdda30839c8ca06f2116149cf4dc`)
+## Complete `unsafe` Inventory (corrective code commit SHA recorded after commit)
 
 ### Production Build (`default` features)
 
@@ -18,9 +18,9 @@
 
 | Location | Construct | Safety Note |
 |---|---|---|
-| `ext/rust_core/src/test_hooks.rs:154-159` | `unsafe { gvl::call_without_gvl(...) }` in `probe_without_gvl` | Compiled only under `#[cfg(feature = "rr002-test-hooks")]`; closure uses only `Atomic*`, `Mutex`, and `Condvar` (zero Ruby APIs). |
-| `ext/rust_core/src/test_hooks.rs:187-197` | `unsafe { gvl::call_without_gvl(...) }` in `trigger_callback_panic` | Compiled only under `rr002-test-hooks`; triggers ordinary or `AdversarialDropPayload` panic in isolated test subprocesses. |
-| `ext/rust_core/src/test_hooks.rs:211-217` | `unsafe { gvl::call_without_gvl(...) }` in `trigger_panic_after_barrier` | Compiled only under `rr002-test-hooks`; coordinates barrier + panic to exercise Amendment C outcome arbitration under concurrent `Thread#raise`. |
+| `ext/rust_core/src/test_hooks.rs:320-344` | `unsafe { gvl::call_without_gvl(...) }` in `probe_without_gvl` | Compiled only under `#[cfg(feature = "rr002-test-hooks")]`; closure uses only `Atomic*`, `Mutex`, and `Condvar` (zero Ruby APIs). |
+| `ext/rust_core/src/test_hooks.rs:355-380` | `unsafe { gvl::call_without_gvl(...) }` in `trigger_callback_panic` | Compiled only under `rr002-test-hooks`; triggers ordinary or `AdversarialDropPayload` panic in isolated test subprocesses. |
+| `ext/rust_core/src/test_hooks.rs:386-410` | `unsafe { gvl::call_without_gvl(...) }` in `trigger_panic_after_barrier` | Compiled only under `rr002-test-hooks`; raises only after a successful barrier acknowledgement and returns explicit errors for unexpected outcomes. |
 
 ## Protected Call-Chain & Cleanup Verification
 
@@ -32,3 +32,7 @@
    - `CallbackState` drops normally when `call_without_gvl` exits, releasing `F` (including any moved `Vec<i64>`) or `CallbackOutcome::Completed` / `Panicked`.
    - `resolve_execution` preserves the original MRI `Error` and drops any unused Rust completion or panic summary prior to returning `Err(error)` to Magnus.
    - `RR2-REG-003` confirms nested Ruby `begin/rescue/ensure` and `$!` state remain intact across protected invocations.
+
+## Pending-Interrupt Cleanup Instrumentation
+
+The test-hooks build records four independent points: native test method entry, `CallbackState` initialization, entry into the `rb_protect` closure immediately before the `rb_thread_call_without_gvl` call, and actual `trampoline` entry. `RR2-REG-009` observed `[1, 1, 1, 0]` for those counters in each of 24 repetitions, with the captured `DropTracker` incrementing exactly once per cycle. The test also checks the original Ruby exception class/message and a successful subsequent calculation; these counters are test-only and absent from the production build.
