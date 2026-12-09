@@ -134,7 +134,7 @@
     { "name": "brakeman", "exit_code": 0, "tested_sha": "1cb3c8ac592ffdda30839c8ca06f2116149cf4dc" },
     { "name": "rubocop", "exit_code": 0, "tested_sha": "1cb3c8ac592ffdda30839c8ca06f2116149cf4dc" },
     { "name": "hygiene_and_lockfile_drift", "exit_code": 0, "tested_sha": "1cb3c8ac592ffdda30839c8ca06f2116149cf4dc" },
-    { "name": "github_actions_pr_head_ci", "exit_code": null, "tested_sha": null }
+    { "name": "github_actions_pr_head_ci", "exit_code": 0, "tested_sha": "b01757c90b90a395aebbec2d87fb8fd5f8e5a92b" }
   ],
   "acceptance_criteria": [
     { "id": "RR2-AC-01", "status": "PASS" },
@@ -165,7 +165,7 @@
     { "id": "RR2-AC-26", "status": "PASS" },
     { "id": "RR2-AC-27", "status": "PASS" },
     { "id": "RR2-AC-28", "status": "PASS" },
-    { "id": "RR2-AC-29", "status": "BLOCKED" },
+    { "id": "RR2-AC-29", "status": "PASS" },
     { "id": "RR2-AC-30", "status": "PASS" },
     { "id": "RR2-AC-31", "status": "PASS" },
     { "id": "RR2-AC-32", "status": "PASS" },
@@ -175,10 +175,11 @@
     { "id": "RR2-AC-36", "status": "PASS" }
   ],
   "ci_evidence": {
-    "status": "PENDING_CI_RUN",
-    "pr_url": null,
-    "ci_run_url": null,
-    "head_sha": null
+    "status": "PASSED",
+    "pr_url": "https://github.com/luciusarch/rails-rust-magnus-template/pull/6",
+    "ci_run_url": "https://github.com/luciusarch/rails-rust-magnus-template/actions/runs/48368566929",
+    "head_sha": "b01757c90b90a395aebbec2d87fb8fd5f8e5a92b",
+    "conclusion": "success"
   },
   "limitations": [
     "ubf = None defers MRI interrupt delivery (Thread#raise, Thread#kill, Timeout) until CPU-bound native computation finishes.",
@@ -186,5 +187,5 @@
     "Ractor non-main parallel Ruby VM execution is untested and unsupported.",
     "Pathological panic payloads whose Drop panics intentionally leak the secondary Box payload via std::mem::forget to preserve extern C ABI safety."
   ],
-  "overall_status": "PENDING_CI"
+  "overall_status": "PASS"
 }

@@ -8,7 +8,7 @@
 | # | Evidence Artifact | Purpose |
 |---|---|---|
 | 1 | `docs/evidence/rr-002/baseline.md` | Verified starting repository, Ruby/Rust/Rails toolchains, PostgreSQL, and `libvips` baseline |
-| 2 | `docs/evidence/rr-002/requirements.md` | Complete `RR2-AC-01` through `RR2-AC-36` acceptance matrix (`RR2-AC-29` pending CI push) |
+| 2 | `docs/evidence/rr-002/requirements.md` | Complete `RR2-AC-01` through `RR2-AC-36` acceptance matrix (`36 / 36 PASS`) |
 | 3 | `docs/evidence/rr-002/source-audit.md` | Exact-version Ruby `3.4.13`, Magnus `0.8.5`, and `rb-sys 0.9.130` source/signature audit |
 | 4 | `docs/evidence/rr-002/unsafe-safety-audit.md` | Complete `unsafe` inventory, `#![deny(unsafe_op_in_unsafe_fn)]`, and `rb_protect` cleanup proof |
 | 5 | `docs/evidence/rr-002/test-matrix.md` | `45` RR-001 + `56` RR-002 (`101` combined) scenarios vs separate executed test counts |

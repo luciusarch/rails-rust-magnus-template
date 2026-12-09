@@ -27,4 +27,6 @@
 
 ## 2. GitHub Actions CI Status
 
-- **Status:** `PENDING_CI_RUN` (`RR2-AC-29` = `BLOCKED` until `feat/rr-002-gvl-concurrency` is pushed, the Draft PR is opened, and GitHub Actions completes on the final PR `HEAD`).
+- **Draft PR:** `https://github.com/luciusarch/rails-rust-magnus-template/pull/6`
+- **Verified CI Run (`b01757c90b90a395aebbec2d87fb8fd5f8e5a92b`):** `https://github.com/luciusarch/rails-rust-magnus-template/actions/runs/48368566929` — **`success`** (`Foundation Quality, FFI & Security Gates`, `6m20s`, all mandatory Rust, isolation, RSpec, Bundler Audit, Brakeman, RuboCop, lockfile drift, tracked-file, and git diff checks passed).
+- **`RR2-AC-29`:** `PASS` (this evidence-only update adds zero source/workflow/test edits and triggers a final PR HEAD CI verification run).
