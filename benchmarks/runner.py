@@ -199,16 +199,26 @@ def run(args):
     def remaining_timeout():
         return min(args.timeout or 60, budget - (time.monotonic_ns() - start) / 1e9)
 
-    for order, (cell, repetition, discard, warmups, samples) in enumerate(schedule(specification, cells, args.seed), 1):
-        path, metadata = files[cell["size"]]
-        record = worker_record(cell, metadata, path, build_directory, manifest, repetition,
-                               discard, warmups, samples, remaining_timeout(), order)
-        result["records"].append(record)
-        atomic_json(target, result)
+    # Keep each completed worker independently recoverable even if the
+    # parent is interrupted between campaign snapshots.
+    journal = directory / "records"
+    journal.mkdir(exist_ok=True)
+    interrupted = False
+    try:
+        for order, task in enumerate(schedule(specification, cells, args.seed), 1):
+            cell, repetition, discard, warmups, samples = task
+            path, metadata = files[cell["size"]]
+            record = worker_record(cell, metadata, path, build_directory, manifest, repetition,
+                                   discard, warmups, samples, remaining_timeout(), order)
+            atomic_json(journal / (record["process_id"] + ".json"), record)
+            result["records"].append(record)
+    except KeyboardInterrupt:
+        interrupted = True
     result["timing"]["campaign_ns"] = time.monotonic_ns() - start
     confirm_ffi(result["records"] + result["calibration"])
     result["summaries"] = summarize(result["records"])
-    if all(row["status"] == "success" for row in result["records"]) and not exploratory:
+    if (not interrupted and not exploratory and result["timing"]["campaign_ns"] <= budget * 10**9
+            and all(row["status"] == "success" for row in result["records"])):
         result["status"] = "complete"
     atomic_json(target, result)
     validate(result, fixture_dir=fixtures)
@@ -217,7 +227,7 @@ def run(args):
     result["timing"]["report_ns"] = time.monotonic_ns() - report_start
     atomic_json(target, result)
     print(f"{result['status']}: {len(cells)} configurations, {len(result['records'])} workers; {target}")
-    return 0 if result["status"] == "complete" or exploratory and all(
+    return 0 if result["status"] == "complete" or exploratory and not interrupted and all(
         row["status"] == "success" for row in result["records"]) else 1
 
 

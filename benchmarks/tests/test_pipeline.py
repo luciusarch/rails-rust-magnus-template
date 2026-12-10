@@ -146,6 +146,22 @@ class IntegrationTests(unittest.TestCase):
                 row = worker_record(cell, metadata, path, self.control, self.manifest, 0, False, 2, 5, 8, threads)
                 self.assertEqual((row["status"], row["effective_threads"]), ("success", threads))
 
+    def test_matched_caller_totals_outside_campaign(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path, metadata = datasets.fixture(directory, 424242, 100)
+            for callers in (1, 2, 4, 8):
+                pair = []
+                for mode in ("gvl_held", "gvl_released"):
+                    cell = plan.configuration(mode, "concurrent", 100, 2, callers)
+                    row = worker_record(cell, metadata, path, self.control, self.manifest, 0, False, 2, 8, 8, callers)
+                    self.assertEqual((row["status"], row["successful_ops"], row["effective_threads"]), ("success", 8, 2))
+                    self.assertEqual(len(row["warmup_ns"]), 2 * callers)
+                    self.assertGreaterEqual(row["group_wall_ns"], max(row["samples_ns"]))
+                    self.assertAlmostEqual(row["statistics"]["ops_per_second"], 8e9 / row["group_wall_ns"])
+                    pair.append(row)
+                for name in ("build_sha256", "binary_sha256", "result", "new_thread_names"):
+                    self.assertEqual(pair[0][name], pair[1][name])
+
     def test_strict_native_and_ruby_semantics(self):
         worker = Path("benchmarks/tests/ruby_semantics.rb")
         for mode, library in (("ffi", builds.PRODUCTION), ("gvl_held", self.control / "rust_core.so"),
@@ -206,4 +222,13 @@ class ResultTests(unittest.TestCase):
             for file in Path(directory).iterdir():
                 self.assertEqual(file.read_bytes(), (path.parent / file.name).read_bytes())
         reporting.assert_csv(document, path.parent / "benchmark-summary.csv")
+        pts = reporting.points(document)
+        stats = {(row["implementation"], row["measurement_scope"], row["size"], row["requested_threads"], row["concurrent_callers"]):
+                 row["statistics"] for row in document["summaries"]}
+        baseline = stats["rust_rayon", "kernel", 10000, 1, 1]["median_ns"]
+        faster = stats["rust_rayon", "kernel", 10000, 2, 1]["median_ns"]
+        speedup = next(point[3] for point in pts["rayon-speedup"] if "workers 2" in point[1])
+        efficiency = next(point[3] for point in pts["rayon-efficiency"] if "workers 2" in point[1])
+        self.assertEqual(speedup, baseline / faster)
+        self.assertEqual(efficiency, speedup / 2)
         self.assertEqual(json.loads(json.dumps({"result": "9223372030926249001"}))["result"], "9223372030926249001")

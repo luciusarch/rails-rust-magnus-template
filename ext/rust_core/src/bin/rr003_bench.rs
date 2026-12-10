@@ -12,10 +12,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     if count.checked_mul(8) != Some(bytes.len()) {
         return Err("fixture length mismatch".into());
     }
-    let values: Vec<i64> = bytes
-        .chunks_exact(8)
-        .map(|chunk| i64::from_le_bytes(chunk.try_into().unwrap()))
-        .collect();
+    let (chunks, _) = bytes.as_chunks::<8>();
+    let values: Vec<i64> = chunks.iter().copied().map(i64::from_le_bytes).collect();
     let (kernel, threads) = match mode.as_str() {
         "rust_serial" => (
             serial_sum_of_squares as fn(&[i64]) -> Result<i64, rust_core::error::ComputeError>,
