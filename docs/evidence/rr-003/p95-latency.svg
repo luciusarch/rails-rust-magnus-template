@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="1051" viewBox="0 0 1020 1051">
+<rect width="100%" height="100%" fill="#f8fafc"/>
+<g font-family="sans-serif" fill="#12243a">
+<text x="24" y="31" font-size="23">Request p95 (ns)</text>
+<text x="24" y="55" font-size="12">smoke · complete · Debian GNU/Linux 13 (trixie) · a164e8e764ee</text>
+<text x="24" y="78" font-size="16">cold</text>
+<text x="24" y="107" font-size="11">ffi, workers 1, callers 1 · n=10,000 · samples=5</text>
+<rect x="468" y="96" width="238.542" height="12" fill="#227ca0"/>
+<text x="870" y="107" font-size="11">6.0545e+07</text>
+<text x="24" y="126" font-size="11">python_api, workers 1, callers 1 · n=10,000 · samples=5</text>
+<rect x="468" y="115" width="333.274" height="12" fill="#227ca0"/>
+<text x="870" y="126" font-size="11">8.459e+07</text>
+<text x="24" y="145" font-size="11">ruby_api, workers 1, callers 1 · n=10,000 · samples=5</text>
+<rect x="468" y="134" width="390.000" height="12" fill="#227ca0"/>
+<text x="870" y="145" font-size="11">9.8988e+07</text>
+<text x="24" y="164" font-size="11">rust_rayon, workers 1, callers 1 · n=10,000 · samples=5</text>
+<rect x="468" y="153" width="8.568" height="12" fill="#227ca0"/>
+<text x="870" y="164" font-size="11">2.1746e+06</text>
+<text x="24" y="183" font-size="11">rust_serial, workers 1, callers 1 · n=10,000 · samples=5</text>
+<rect x="468" y="172" width="10.993" height="12" fill="#227ca0"/>
+<text x="870" y="183" font-size="11">2.7901e+06</text>
+<text x="24" y="233" font-size="16">concurrent</text>
+<text x="24" y="262" font-size="11">ffi, workers 2, callers 1 · n=10,000 · samples=6</text>
+<rect x="468" y="251" width="9.334" height="12" fill="#227ca0"/>
+<text x="870" y="262" font-size="11">1.0491e+05</text>
+<text x="24" y="281" font-size="11">ffi, workers 2, callers 2 · n=10,000 · samples=6</text>
+<rect x="468" y="270" width="18.829" height="12" fill="#227ca0"/>
+<text x="870" y="281" font-size="11">2.1162e+05</text>
+<text x="24" y="300" font-size="11">gvl_held, workers 2, callers 1 · n=10,000 · samples=6</text>
+<rect x="468" y="289" width="61.110" height="12" fill="#227ca0"/>
+<text x="870" y="300" font-size="11">6.8682e+05</text>
+<text x="24" y="319" font-size="11">gvl_held, workers 2, callers 2 · n=10,000 · samples=6</text>
+<rect x="468" y="308" width="11.823" height="12" fill="#227ca0"/>
+<text x="870" y="319" font-size="11">1.3288e+05</text>
+<text x="24" y="338" font-size="11">gvl_released, workers 2, callers 1 · n=10,000 · samples=6</text>
+<rect x="468" y="327" width="9.952" height="12" fill="#227ca0"/>
+<text x="870" y="338" font-size="11">1.1185e+05</text>
+<text x="24" y="357" font-size="11">gvl_released, workers 2, callers 2 · n=10,000 · samples=6</text>
+<rect x="468" y="346" width="9.688" height="12" fill="#227ca0"/>
+<text x="870" y="357" font-size="11">1.0888e+05</text>
+<text x="24" y="376" font-size="11">ruby_api, workers 1, callers 1 · n=10,000 · samples=6</text>
+<rect x="468" y="365" width="390.000" height="12" fill="#227ca0"/>
+<text x="870" y="376" font-size="11">4.3832e+06</text>
+<text x="24" y="395" font-size="11">ruby_api, workers 1, callers 2 · n=10,000 · samples=6</text>
+<rect x="468" y="384" width="361.656" height="12" fill="#227ca0"/>
+<text x="870" y="395" font-size="11">4.0646e+06</text>
+<text x="24" y="445" font-size="16">ffi</text>
+<text x="24" y="474" font-size="11">ffi, workers 1, callers 1 · n=100 · samples=6</text>
+<rect x="468" y="463" width="27.080" height="12" fill="#227ca0"/>
+<text x="870" y="474" font-size="11">18580</text>
+<text x="24" y="493" font-size="11">ffi, workers 1, callers 1 · n=1,000 · samples=6</text>
+<rect x="468" y="482" width="33.856" height="12" fill="#227ca0"/>
+<text x="870" y="493" font-size="11">23230</text>
+<text x="24" y="512" font-size="11">ffi, workers 1, callers 1 · n=10,000 · samples=6</text>
+<rect x="468" y="501" width="390.000" height="12" fill="#227ca0"/>
+<text x="870" y="512" font-size="11">2.6759e+05</text>
+<text x="24" y="570" font-size="16">api</text>
+<text x="24" y="599" font-size="11">python_api, workers 1, callers 1 · n=100 · samples=6</text>
+<rect x="468" y="588" width="1.369" height="12" fill="#227ca0"/>
+<text x="870" y="599" font-size="11">14036</text>
+<text x="24" y="618" font-size="11">ruby_api, workers 1, callers 1 · n=100 · samples=6</text>
+<rect x="468" y="607" width="37.493" height="12" fill="#227ca0"/>
+<text x="870" y="618" font-size="11">3.844e+05</text>
+<text x="24" y="637" font-size="11">python_api, workers 1, callers 1 · n=1,000 · samples=6</text>
+<rect x="468" y="626" width="14.433" height="12" fill="#227ca0"/>
+<text x="870" y="637" font-size="11">1.4797e+05</text>
+<text x="24" y="656" font-size="11">ruby_api, workers 1, callers 1 · n=1,000 · samples=6</text>
+<rect x="468" y="645" width="100.834" height="12" fill="#227ca0"/>
+<text x="870" y="656" font-size="11">1.0338e+06</text>
+<text x="24" y="675" font-size="11">python_api, workers 1, callers 1 · n=10,000 · samples=6</text>
+<rect x="468" y="664" width="251.220" height="12" fill="#227ca0"/>
+<text x="870" y="675" font-size="11">2.5756e+06</text>
+<text x="24" y="694" font-size="11">ruby_api, workers 1, callers 1 · n=10,000 · samples=6</text>
+<rect x="468" y="683" width="390.000" height="12" fill="#227ca0"/>
+<text x="870" y="694" font-size="11">3.9984e+06</text>
+<text x="24" y="744" font-size="16">kernel</text>
+<text x="24" y="773" font-size="11">python_kernel, workers 1, callers 1 · n=100 · samples=6</text>
+<rect x="468" y="762" width="2.559" height="12" fill="#227ca0"/>
+<text x="870" y="773" font-size="11">6151.5</text>
+<text x="24" y="792" font-size="11">ruby_kernel, workers 1, callers 1 · n=100 · samples=6</text>
+<rect x="468" y="781" width="5.898" height="12" fill="#227ca0"/>
+<text x="870" y="792" font-size="11">14181</text>
+<text x="24" y="811" font-size="11">rust_rayon, workers 1, callers 1 · n=100 · samples=6</text>
+<rect x="468" y="800" width="3.661" height="12" fill="#227ca0"/>
+<text x="870" y="811" font-size="11">8801.2</text>
+<text x="24" y="830" font-size="11">rust_serial, workers 1, callers 1 · n=100 · samples=6</text>
+<rect x="468" y="819" width="0.036" height="12" fill="#227ca0"/>
+<text x="870" y="830" font-size="11">87.5</text>
+<text x="24" y="849" font-size="11">python_kernel, workers 1, callers 1 · n=1,000 · samples=6</text>
+<rect x="468" y="838" width="24.381" height="12" fill="#227ca0"/>
+<text x="870" y="849" font-size="11">58618</text>
+<text x="24" y="868" font-size="11">ruby_kernel, workers 1, callers 1 · n=1,000 · samples=6</text>
+<rect x="468" y="857" width="41.495" height="12" fill="#227ca0"/>
+<text x="870" y="868" font-size="11">99763</text>
+<text x="24" y="887" font-size="11">rust_rayon, workers 1, callers 1 · n=1,000 · samples=6</text>
+<rect x="468" y="876" width="3.215" height="12" fill="#227ca0"/>
+<text x="870" y="887" font-size="11">7728.5</text>
+<text x="24" y="906" font-size="11">rust_serial, workers 1, callers 1 · n=1,000 · samples=6</text>
+<rect x="468" y="895" width="0.207" height="12" fill="#227ca0"/>
+<text x="870" y="906" font-size="11">498.5</text>
+<text x="24" y="925" font-size="11">python_kernel, workers 1, callers 1 · n=10,000 · samples=6</text>
+<rect x="468" y="914" width="294.134" height="12" fill="#227ca0"/>
+<text x="870" y="925" font-size="11">7.0717e+05</text>
+<text x="24" y="944" font-size="11">ruby_kernel, workers 1, callers 1 · n=10,000 · samples=6</text>
+<rect x="468" y="933" width="390.000" height="12" fill="#227ca0"/>
+<text x="870" y="944" font-size="11">9.3765e+05</text>
+<text x="24" y="963" font-size="11">rust_rayon, workers 1, callers 1 · n=10,000 · samples=6</text>
+<rect x="468" y="952" width="26.533" height="12" fill="#227ca0"/>
+<text x="870" y="963" font-size="11">63791</text>
+<text x="24" y="982" font-size="11">rust_rayon, workers 2, callers 1 · n=10,000 · samples=6</text>
+<rect x="468" y="971" width="31.994" height="12" fill="#227ca0"/>
+<text x="870" y="982" font-size="11">76920</text>
+<text x="24" y="1001" font-size="11">rust_serial, workers 1, callers 1 · n=10,000 · samples=6</text>
+<rect x="468" y="990" width="1.900" height="12" fill="#227ca0"/>
+<text x="870" y="1001" font-size="11">4569.2</text>
+</g>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="214" viewBox="0 0 1020 214">
+<rect width="100%" height="100%" fill="#f8fafc"/>
+<g font-family="sans-serif" fill="#12243a">
+<text x="24" y="31" font-size="23">Rayon speedup versus one worker (ratio)</text>
+<text x="24" y="55" font-size="12">smoke · complete · Debian GNU/Linux 13 (trixie) · a164e8e764ee</text>
+<text x="24" y="78" font-size="16">kernel</text>
+<text x="24" y="107" font-size="11">rust_rayon, workers 1, callers 1 · n=100 · samples=6</text>
+<rect x="468" y="96" width="390.000" height="12" fill="#227ca0"/>
+<text x="870" y="107" font-size="11">1</text>
+<text x="24" y="126" font-size="11">rust_rayon, workers 1, callers 1 · n=1,000 · samples=6</text>
+<rect x="468" y="115" width="390.000" height="12" fill="#227ca0"/>
+<text x="870" y="126" font-size="11">1</text>
+<text x="24" y="145" font-size="11">rust_rayon, workers 1, callers 1 · n=10,000 · samples=6</text>
+<rect x="468" y="134" width="390.000" height="12" fill="#227ca0"/>
+<text x="870" y="145" font-size="11">1</text>
+<text x="24" y="164" font-size="11">rust_rayon, workers 2, callers 1 · n=10,000 · samples=6</text>
+<rect x="468" y="153" width="262.699" height="12" fill="#227ca0"/>
+<text x="870" y="164" font-size="11">0.67359</text>
+</g>
+</svg>
