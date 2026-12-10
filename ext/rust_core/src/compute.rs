@@ -36,22 +36,24 @@ pub fn parallel_sum_of_squares(numbers: &[i64]) -> Result<i64, ComputeError> {
         )
 }
 
+/// Checked sequential reference shared by tests and the benchmark binary.
+#[cfg(any(test, feature = "rr003-bench"))]
+pub fn serial_sum_of_squares(numbers: &[i64]) -> Result<i64, ComputeError> {
+    let mut acc = 0_i64;
+    for &n in numbers {
+        let sq = n
+            .checked_mul(n)
+            .ok_or(ComputeError::MultiplicationOverflow { value: n })?;
+        acc = acc
+            .checked_add(sq)
+            .ok_or(ComputeError::AccumulationOverflow { acc, term: sq })?;
+    }
+    Ok(acc)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
-
-    fn serial_sum_of_squares(numbers: &[i64]) -> Result<i64, ComputeError> {
-        let mut acc = 0_i64;
-        for &n in numbers {
-            let sq = n
-                .checked_mul(n)
-                .ok_or(ComputeError::MultiplicationOverflow { value: n })?;
-            acc = acc
-                .checked_add(sq)
-                .ok_or(ComputeError::AccumulationOverflow { acc, term: sq })?;
-        }
-        Ok(acc)
-    }
 
     fn seeded_dataset(seed: u64, len: usize) -> Vec<i64> {
         let mut state = seed;

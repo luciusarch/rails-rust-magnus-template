@@ -17,6 +17,10 @@ pub fn health_check(ruby: &Ruby, input: Value) -> Result<String, Error> {
 /// Uses strict `RArray::from_value` and `Integer::from_value` checks so implicit Ruby
 /// coercion methods (`#to_ary`, `#to_int`, including `Float#to_int`) are never invoked.
 pub fn parallel_sum_of_squares(ruby: &Ruby, input: Value) -> Result<i64, Error> {
+    gvl::run_parallel_sum_of_squares(ruby, snapshot(ruby, input)?)
+}
+
+fn snapshot(ruby: &Ruby, input: Value) -> Result<Vec<i64>, Error> {
     let array = RArray::from_value(input)
         .ok_or_else(|| Error::new(ruby.exception_type_error(), "expected an Array of Integers"))?;
 
@@ -39,5 +43,16 @@ pub fn parallel_sum_of_squares(ruby: &Ruby, input: Value) -> Result<i64, Error> 
         numbers.push(value);
     }
 
-    gvl::run_parallel_sum_of_squares(ruby, numbers)
+    Ok(numbers)
+}
+
+#[cfg(feature = "rr003-bench")]
+pub fn benchmark_held(ruby: &Ruby, input: Value) -> Result<i64, Error> {
+    let numbers = snapshot(ruby, input)?;
+    compute::parallel_sum_of_squares(&numbers).map_err(|error| gvl::arithmetic_error(ruby, error))
+}
+
+#[cfg(feature = "rr003-bench")]
+pub fn benchmark_threads() -> usize {
+    rayon::current_num_threads()
 }

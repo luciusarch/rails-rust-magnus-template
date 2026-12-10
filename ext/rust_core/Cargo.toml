@@ -4,11 +4,16 @@ version = "0.1.0"
 edition = "2021"
 
 [lib]
-crate-type = ["cdylib"]
+crate-type = ["cdylib", "rlib"]
 
 [features]
 default = []
 rr002-test-hooks = []
+rr003-bench = []
+
+[[bin]]
+name = "rr003_bench"
+required-features = ["rr003-bench"]
 
 [dependencies]
 magnus = { version = "0.8", features = ["rb-sys"] }
