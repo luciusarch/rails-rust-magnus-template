@@ -1,0 +1,2305 @@
+{
+  "source_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b",
+  "baseline_sha": "7544b970e03ffdf935d1118f7757ef7cfef3db71",
+  "historical_evidence_trees": {
+    "rr-001": {
+      "baseline": "3261e536d9bffa97c88c6e253bb5410cb6054a7b",
+      "source": "3261e536d9bffa97c88c6e253bb5410cb6054a7b"
+    },
+    "rr-002": {
+      "baseline": "48fb0e4f99df9d1897724b55dcca0ce14f6dae17",
+      "source": "48fb0e4f99df9d1897724b55dcca0ce14f6dae17"
+    }
+  },
+  "execution_mode": "remote Codex Cloud (Debian Linux)",
+  "scenario_totals": {
+    "PASS": 162,
+    "BLOCKED": 2
+  },
+  "acceptance_totals_at_evidence_freeze": {
+    "PASS": 33,
+    "BLOCKED": 7
+  },
+  "scenarios": [
+    {
+      "id": "UT-001",
+      "requirement": "`[1, 2, 3, 4]`",
+      "expected": "`Ok(30)`",
+      "actual": "test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "status": "PASS",
+      "test_location": "`ext/rust_core/src/compute.rs` (`ut_001_computes_basic_positive_slice`)",
+      "evidence": "../rr-001/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "UT-002",
+      "requirement": "Empty slice `[]`",
+      "expected": "`Ok(0)`",
+      "actual": "test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "status": "PASS",
+      "test_location": "`ext/rust_core/src/compute.rs` (`ut_002_empty_slice_returns_zero`)",
+      "evidence": "../rr-001/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "UT-003",
+      "requirement": "`[0, 0, 0]`",
+      "expected": "`Ok(0)`",
+      "actual": "test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "status": "PASS",
+      "test_location": "`ext/rust_core/src/compute.rs` (`ut_003_all_zeros_returns_zero`)",
+      "evidence": "../rr-001/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "UT-004",
+      "requirement": "`[-1, -2, -3]`",
+      "expected": "`Ok(14)`",
+      "actual": "test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "status": "PASS",
+      "test_location": "`ext/rust_core/src/compute.rs` (`ut_004_negative_integers_return_positive_sum_of_squares`)",
+      "evidence": "../rr-001/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "UT-005",
+      "requirement": "`[-3, 4]`",
+      "expected": "`Ok(25)`",
+      "actual": "test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "status": "PASS",
+      "test_location": "`ext/rust_core/src/compute.rs` (`ut_005_mixed_negative_and_positive_integers`)",
+      "evidence": "../rr-001/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "UT-006",
+      "requirement": "`[3_037_000_499]`",
+      "expected": "`Ok(9_223_372_030_926_249_001)`",
+      "actual": "test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "status": "PASS",
+      "test_location": "`ext/rust_core/src/compute.rs` (`ut_006_maximum_valid_single_square_input`)",
+      "evidence": "../rr-001/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "UT-007",
+      "requirement": "`[3_037_000_500]`",
+      "expected": "`Err(MultiplicationOverflow)`",
+      "actual": "test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "status": "PASS",
+      "test_location": "`ext/rust_core/src/compute.rs` (`ut_007_minimum_overflowing_single_square_input`)",
+      "evidence": "../rr-001/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "UT-008",
+      "requirement": "`[i64::MAX]`",
+      "expected": "`Err(MultiplicationOverflow)`",
+      "actual": "test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "status": "PASS",
+      "test_location": "`ext/rust_core/src/compute.rs` (`ut_008_i64_max_multiplication_overflow`)",
+      "evidence": "../rr-001/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "UT-009",
+      "requirement": "`[i64::MIN]`",
+      "expected": "`Err(MultiplicationOverflow)`",
+      "actual": "test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "status": "PASS",
+      "test_location": "`ext/rust_core/src/compute.rs` (`ut_009_i64_min_multiplication_overflow`)",
+      "evidence": "../rr-001/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "UT-010",
+      "requirement": "`[2_147_483_648, 2_147_483_648]`",
+      "expected": "`Err(AccumulationOverflow)`",
+      "actual": "test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "status": "PASS",
+      "test_location": "`ext/rust_core/src/compute.rs` (`ut_010_accumulation_overflow_detected`)",
+      "evidence": "../rr-001/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "UT-011",
+      "requirement": "`(1..=1000)`",
+      "expected": "`Ok(333_833_500)`",
+      "actual": "test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "status": "PASS",
+      "test_location": "`ext/rust_core/src/compute.rs` (`ut_011_one_through_one_thousand`)",
+      "evidence": "../rr-001/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "UT-012",
+      "requirement": "Fixed-seed 4,096-element dataset",
+      "expected": "Parallel equals serial reference",
+      "actual": "test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "status": "PASS",
+      "test_location": "`ext/rust_core/src/compute.rs` (`ut_012_fixed_seed_dataset_matches_serial_reference`)",
+      "evidence": "../rr-001/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "UT-013",
+      "requirement": "Repeated 32x identical computation",
+      "expected": "Deterministic result",
+      "actual": "test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "status": "PASS",
+      "test_location": "`ext/rust_core/src/compute.rs` (`ut_013_repeated_identical_computation_is_deterministic`)",
+      "evidence": "../rr-001/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "UT-014",
+      "requirement": "Panic boundary (`panic=\"unwind\"` + isolated Rayon `catch_unwind` recovery)",
+      "expected": "`cfg!(panic = \"unwind\")`, isolated worker panic caught without abort, subsequent computation `Ok(30)`",
+      "actual": "test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "status": "PASS",
+      "test_location": "`ext/rust_core/src/compute.rs` (`ut_014_panic_boundary_policy_and_rayon_unwind_recovery`) & `docs/ffi-safety.md`",
+      "evidence": "../rr-001/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "IT-001",
+      "requirement": "Native extension loading",
+      "expected": "Success",
+      "actual": "58 examples, 0 failures",
+      "status": "PASS",
+      "test_location": "`spec/rust_core_spec.rb`",
+      "evidence": "../rr-001/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "IT-002",
+      "requirement": "`health_check(\"Abdullah\")`",
+      "expected": "`\"RustCore aktif! Merhaba, Abdullah.\"`",
+      "actual": "58 examples, 0 failures",
+      "status": "PASS",
+      "test_location": "`spec/rust_core_spec.rb`",
+      "evidence": "../rr-001/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "IT-003",
+      "requirement": "`[ 1, 2, 3, 4 ]`",
+      "expected": "`30`",
+      "actual": "58 examples, 0 failures",
+      "status": "PASS",
+      "test_location": "`spec/rust_core_spec.rb`",
+      "evidence": "../rr-001/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "IT-004",
+      "requirement": "Empty array `[]`",
+      "expected": "`0`",
+      "actual": "58 examples, 0 failures",
+      "status": "PASS",
+      "test_location": "`spec/rust_core_spec.rb`",
+      "evidence": "../rr-001/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "IT-005",
+      "requirement": "Negative integers `[ -1, -2, -3 ]`",
+      "expected": "`14`",
+      "actual": "58 examples, 0 failures",
+      "status": "PASS",
+      "test_location": "`spec/rust_core_spec.rb`",
+      "evidence": "../rr-001/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "IT-006",
+      "requirement": "Mixed `[ -3, 4, -5, 0 ]`",
+      "expected": "`50`",
+      "actual": "58 examples, 0 failures",
+      "status": "PASS",
+      "test_location": "`spec/rust_core_spec.rb`",
+      "evidence": "../rr-001/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "IT-007",
+      "requirement": "`\"123\"` instead of Array",
+      "expected": "`TypeError`",
+      "actual": "58 examples, 0 failures",
+      "status": "PASS",
+      "test_location": "`spec/rust_core_spec.rb`",
+      "evidence": "../rr-001/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "IT-008",
+      "requirement": "`nil` instead of Array",
+      "expected": "`TypeError`",
+      "actual": "58 examples, 0 failures",
+      "status": "PASS",
+      "test_location": "`spec/rust_core_spec.rb`",
+      "evidence": "../rr-001/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "IT-009",
+      "requirement": "`123` instead of Array",
+      "expected": "`TypeError`",
+      "actual": "58 examples, 0 failures",
+      "status": "PASS",
+      "test_location": "`spec/rust_core_spec.rb`",
+      "evidence": "../rr-001/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "IT-010",
+      "requirement": "`[ 1, \"2\" ]`",
+      "expected": "`TypeError`",
+      "actual": "58 examples, 0 failures",
+      "status": "PASS",
+      "test_location": "`spec/rust_core_spec.rb`",
+      "evidence": "../rr-001/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "IT-011",
+      "requirement": "`[ 1, 2.5 ]`",
+      "expected": "`TypeError`",
+      "actual": "58 examples, 0 failures",
+      "status": "PASS",
+      "test_location": "`spec/rust_core_spec.rb`",
+      "evidence": "../rr-001/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "IT-012",
+      "requirement": "`[ nil ]`",
+      "expected": "`TypeError`",
+      "actual": "58 examples, 0 failures",
+      "status": "PASS",
+      "test_location": "`spec/rust_core_spec.rb`",
+      "evidence": "../rr-001/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "IT-013",
+      "requirement": "`[ true ]` and `[ false ]`",
+      "expected": "`TypeError`",
+      "actual": "58 examples, 0 failures",
+      "status": "PASS",
+      "test_location": "`spec/rust_core_spec.rb`",
+      "evidence": "../rr-001/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "IT-014",
+      "requirement": "`[ [ 1, 2 ] ]`",
+      "expected": "`TypeError`",
+      "actual": "58 examples, 0 failures",
+      "status": "PASS",
+      "test_location": "`spec/rust_core_spec.rb`",
+      "evidence": "../rr-001/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "IT-015",
+      "requirement": "`[ :symbol ]`",
+      "expected": "`TypeError`",
+      "actual": "58 examples, 0 failures",
+      "status": "PASS",
+      "test_location": "`spec/rust_core_spec.rb`",
+      "evidence": "../rr-001/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "IT-016",
+      "requirement": "`[ 2**63 ]`",
+      "expected": "`RangeError`",
+      "actual": "58 examples, 0 failures",
+      "status": "PASS",
+      "test_location": "`spec/rust_core_spec.rb`",
+      "evidence": "../rr-001/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "IT-017",
+      "requirement": "`[ -(2**63) - 1 ]`",
+      "expected": "`RangeError`",
+      "actual": "58 examples, 0 failures",
+      "status": "PASS",
+      "test_location": "`spec/rust_core_spec.rb`",
+      "evidence": "../rr-001/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "IT-018",
+      "requirement": "`[ 3_037_000_499 ]`",
+      "expected": "`9_223_372_030_926_249_001`",
+      "actual": "58 examples, 0 failures",
+      "status": "PASS",
+      "test_location": "`spec/rust_core_spec.rb`",
+      "evidence": "../rr-001/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "IT-019",
+      "requirement": "`[ 3_037_000_500 ]`",
+      "expected": "`RangeError` with deterministic message",
+      "actual": "58 examples, 0 failures",
+      "status": "PASS",
+      "test_location": "`spec/rust_core_spec.rb`",
+      "evidence": "../rr-001/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "IT-020",
+      "requirement": "`[ 2_147_483_648, 2_147_483_648 ]`",
+      "expected": "`RangeError` with deterministic message",
+      "actual": "58 examples, 0 failures",
+      "status": "PASS",
+      "test_location": "`spec/rust_core_spec.rb`",
+      "evidence": "../rr-001/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "IT-021",
+      "requirement": "`[ 1, 2, 3, 4 ].freeze`",
+      "expected": "`30`",
+      "actual": "58 examples, 0 failures",
+      "status": "PASS",
+      "test_location": "`spec/rust_core_spec.rb`",
+      "evidence": "../rr-001/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "IT-022",
+      "requirement": "Input mutation check",
+      "expected": "Unchanged array & `object_id`",
+      "actual": "58 examples, 0 failures",
+      "status": "PASS",
+      "test_location": "`spec/rust_core_spec.rb`",
+      "evidence": "../rr-001/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "IT-023",
+      "requirement": "Valid call after errors",
+      "expected": "`30`",
+      "actual": "58 examples, 0 failures",
+      "status": "PASS",
+      "test_location": "`spec/rust_core_spec.rb`",
+      "evidence": "../rr-001/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "IT-024",
+      "requirement": "Repeated 20x valid calls",
+      "expected": "Stable `333_833_500`",
+      "actual": "58 examples, 0 failures",
+      "status": "PASS",
+      "test_location": "`spec/rust_core_spec.rb`",
+      "evidence": "../rr-001/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "IT-025",
+      "requirement": "Rails boot & initializer",
+      "expected": "Initialized & `.so` loaded",
+      "actual": "58 examples, 0 failures",
+      "status": "PASS",
+      "test_location": "`spec/rust_core_spec.rb`",
+      "evidence": "../rr-001/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "IT-026",
+      "requirement": "Custom `#to_ary` coercion rejection",
+      "expected": "`TypeError`, `to_ary_calls == 0`, valid follow-up `30`",
+      "actual": "58 examples, 0 failures",
+      "status": "PASS",
+      "test_location": "`spec/rust_core_spec.rb`",
+      "evidence": "../rr-001/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "IT-027",
+      "requirement": "Custom `#to_int` coercion rejection",
+      "expected": "`TypeError`, `to_int_calls == 0`, valid follow-up `30`",
+      "actual": "58 examples, 0 failures",
+      "status": "PASS",
+      "test_location": "`spec/rust_core_spec.rb`",
+      "evidence": "../rr-001/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "IT-028",
+      "requirement": "Combined `#to_ary` + `#to_int` rejection",
+      "expected": "`TypeError`, both call counts `0`, valid follow-up `30`",
+      "actual": "58 examples, 0 failures",
+      "status": "PASS",
+      "test_location": "`spec/rust_core_spec.rb`",
+      "evidence": "../rr-001/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "IT-029",
+      "requirement": "Active Storage `:vips` initialization & `libvips` runtime",
+      "expected": "`:vips` processor, `ActiveStorage::Transformers::Vips`, `Vips::LIBRARY_VERSION` loaded",
+      "actual": "58 examples, 0 failures",
+      "status": "PASS",
+      "test_location": "`spec/active_storage_spec.rb`",
+      "evidence": "../rr-001/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "IT-030",
+      "requirement": "Real synthetic PNG (`16x16` → `8x8`) variant transformation",
+      "expected": "Valid PNG output with `width == 8`, `height == 8`",
+      "actual": "58 examples, 0 failures",
+      "status": "PASS",
+      "test_location": "`spec/active_storage_spec.rb`",
+      "evidence": "../rr-001/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "IT-031",
+      "requirement": "Secure `image_processing` 2.3.x, `ruby-vips ~> 2.0`, clean `bundler-audit.yml`",
+      "expected": "`2.3.0 <= ver < 2.4.0`, `ruby-vips ~> 2.0`, `ignore: []`",
+      "actual": "58 examples, 0 failures; No vulnerabilities found",
+      "status": "PASS",
+      "test_location": "`spec/active_storage_spec.rb`",
+      "evidence": "../rr-001/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR2-UT-001",
+      "requirement": "Initialize callback state (`NotExecuted`)",
+      "expected": "Initialize callback state (`NotExecuted`)",
+      "actual": "test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "status": "PASS",
+      "test_location": "`gvl::tests::rr2_ut_001_initialize_callback_state`",
+      "evidence": "../rr-002/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR2-UT-002",
+      "requirement": "Successful callback completion",
+      "expected": "Successful callback completion",
+      "actual": "test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "status": "PASS",
+      "test_location": "`gvl::tests::rr2_ut_002_successful_callback_completion`",
+      "evidence": "../rr-002/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR2-UT-003",
+      "requirement": "Typed computation error preserved",
+      "expected": "Typed computation error preserved",
+      "actual": "test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "status": "PASS",
+      "test_location": "`gvl::tests::rr2_ut_003_typed_computation_error`",
+      "evidence": "../rr-002/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR2-UT-004",
+      "requirement": "Callback panic containment inside `trampoline`",
+      "expected": "Callback panic containment inside `trampoline`",
+      "actual": "test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "status": "PASS",
+      "test_location": "`gvl::tests::rr2_ut_004_callback_panic_containment`",
+      "evidence": "../rr-002/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR2-UT-005",
+      "requirement": "Recovery after contained panic",
+      "expected": "Recovery after contained panic",
+      "actual": "test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "status": "PASS",
+      "test_location": "`gvl::tests::rr2_ut_005_recovery_after_contained_panic`",
+      "evidence": "../rr-002/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR2-UT-006",
+      "requirement": "Callback not executed (no fabricated result)",
+      "expected": "Callback not executed (no fabricated result)",
+      "actual": "test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "status": "PASS",
+      "test_location": "`gvl::tests::rr2_ut_006_callback_not_executed_null_ptr_and_skip`",
+      "evidence": "../rr-002/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR2-UT-007",
+      "requirement": "Interrupted/incomplete outcome (7-row arbitration)",
+      "expected": "Interrupted/incomplete outcome (7-row arbitration)",
+      "actual": "test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "status": "PASS",
+      "test_location": "`gvl::tests::rr2_ut_007_and_rr2_reg_001_arbitration_matrix_all_rows`",
+      "evidence": "../rr-002/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR2-UT-008",
+      "requirement": "Success-path ownership cleanup (exact drop count)",
+      "expected": "Success-path ownership cleanup (exact drop count)",
+      "actual": "test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "status": "PASS",
+      "test_location": "`gvl::tests::rr2_ut_008_success_path_ownership_cleanup`",
+      "evidence": "../rr-002/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR2-UT-009",
+      "requirement": "Error-path ownership cleanup (exact drop count)",
+      "expected": "Error-path ownership cleanup (exact drop count)",
+      "actual": "test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "status": "PASS",
+      "test_location": "`gvl::tests::rr2_ut_009_error_path_ownership_cleanup`",
+      "evidence": "../rr-002/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR2-UT-010",
+      "requirement": "Panic-path ownership cleanup (incl. adversarial payload drop)",
+      "expected": "Panic-path ownership cleanup (incl. adversarial payload drop)",
+      "actual": "test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "status": "PASS",
+      "test_location": "`gvl::tests::rr2_ut_010_and_rr2_reg_002_panic_and_adversarial_drop_cleanup`",
+      "evidence": "../rr-002/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR2-UT-011",
+      "requirement": "Skipped/interrupted-path cleanup (exact drop count)",
+      "expected": "Skipped/interrupted-path cleanup (exact drop count)",
+      "actual": "test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "status": "PASS",
+      "test_location": "`gvl::tests::rr2_ut_011_skipped_and_interrupted_cleanup`",
+      "evidence": "../rr-002/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR2-UT-012",
+      "requirement": "Rust-owned input isolation (`compute` independent of Ruby)",
+      "expected": "Rust-owned input isolation (`compute` independent of Ruby)",
+      "actual": "test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "status": "PASS",
+      "test_location": "`gvl::tests::rr2_ut_012_rust_owned_input_isolation`",
+      "evidence": "../rr-002/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR2-UT-013",
+      "requirement": "Concurrent pure Rust calls (`8` threads)",
+      "expected": "Concurrent pure Rust calls (`8` threads)",
+      "actual": "test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "status": "PASS",
+      "test_location": "`gvl::tests::rr2_ut_013_concurrent_pure_rust_calls`",
+      "evidence": "../rr-002/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR2-UT-014",
+      "requirement": "Deterministic errors across thread pools (`1, 2, 4, 8`)",
+      "expected": "Deterministic errors across thread pools (`1, 2, 4, 8`)",
+      "actual": "test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "status": "PASS",
+      "test_location": "`gvl::tests::rr2_ut_014_deterministic_errors_across_thread_pools`",
+      "evidence": "../rr-002/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR2-UT-015",
+      "requirement": "Panic unwind configuration (`cfg!(panic = \"unwind\")`)",
+      "expected": "Panic unwind configuration (`cfg!(panic = \"unwind\")`)",
+      "actual": "test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "status": "PASS",
+      "test_location": "`gvl::tests::rr2_ut_015_panic_unwind_configuration`",
+      "evidence": "../rr-002/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR2-UT-016",
+      "requirement": "Bridge state and second-invocation idempotency",
+      "expected": "Bridge state and second-invocation idempotency",
+      "actual": "test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "status": "PASS",
+      "test_location": "`gvl::tests::rr2_ut_016_bridge_state_and_sync_invariants`",
+      "evidence": "../rr-002/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR2-IT-001",
+      "requirement": "Module init, `health_check`, calculation, `[]`, negative/mixed, frozen array",
+      "expected": "Module init, `health_check`, calculation, `[]`, negative/mixed, frozen array",
+      "actual": "58 examples, 0 failures",
+      "status": "PASS",
+      "test_location": "`spec/rust_core_spec.rb` (`IT-001`..`006`, `IT-021`, `IT-025`)",
+      "evidence": "../rr-002/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR2-IT-002",
+      "requirement": "Module init, `health_check`, calculation, `[]`, negative/mixed, frozen array",
+      "expected": "Module init, `health_check`, calculation, `[]`, negative/mixed, frozen array",
+      "actual": "58 examples, 0 failures",
+      "status": "PASS",
+      "test_location": "`spec/rust_core_spec.rb` (`IT-001`..`006`, `IT-021`, `IT-025`)",
+      "evidence": "../rr-002/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR2-IT-003",
+      "requirement": "Module init, `health_check`, calculation, `[]`, negative/mixed, frozen array",
+      "expected": "Module init, `health_check`, calculation, `[]`, negative/mixed, frozen array",
+      "actual": "58 examples, 0 failures",
+      "status": "PASS",
+      "test_location": "`spec/rust_core_spec.rb` (`IT-001`..`006`, `IT-021`, `IT-025`)",
+      "evidence": "../rr-002/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR2-IT-004",
+      "requirement": "Module init, `health_check`, calculation, `[]`, negative/mixed, frozen array",
+      "expected": "Module init, `health_check`, calculation, `[]`, negative/mixed, frozen array",
+      "actual": "58 examples, 0 failures",
+      "status": "PASS",
+      "test_location": "`spec/rust_core_spec.rb` (`IT-001`..`006`, `IT-021`, `IT-025`)",
+      "evidence": "../rr-002/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR2-IT-005",
+      "requirement": "Module init, `health_check`, calculation, `[]`, negative/mixed, frozen array",
+      "expected": "Module init, `health_check`, calculation, `[]`, negative/mixed, frozen array",
+      "actual": "58 examples, 0 failures",
+      "status": "PASS",
+      "test_location": "`spec/rust_core_spec.rb` (`IT-001`..`006`, `IT-021`, `IT-025`)",
+      "evidence": "../rr-002/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR2-IT-006",
+      "requirement": "Module init, `health_check`, calculation, `[]`, negative/mixed, frozen array",
+      "expected": "Module init, `health_check`, calculation, `[]`, negative/mixed, frozen array",
+      "actual": "58 examples, 0 failures",
+      "status": "PASS",
+      "test_location": "`spec/rust_core_spec.rb` (`IT-001`..`006`, `IT-021`, `IT-025`)",
+      "evidence": "../rr-002/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR2-IT-007",
+      "requirement": "Invalid top-level/element `TypeError`, coercion rejection, `RangeError`, overflow",
+      "expected": "Invalid top-level/element `TypeError`, coercion rejection, `RangeError`, overflow",
+      "actual": "58 examples, 0 failures",
+      "status": "PASS",
+      "test_location": "`spec/rust_core_spec.rb` (`IT-007`..`020`, `IT-026`..`028`)",
+      "evidence": "../rr-002/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR2-IT-008",
+      "requirement": "Invalid top-level/element `TypeError`, coercion rejection, `RangeError`, overflow",
+      "expected": "Invalid top-level/element `TypeError`, coercion rejection, `RangeError`, overflow",
+      "actual": "58 examples, 0 failures",
+      "status": "PASS",
+      "test_location": "`spec/rust_core_spec.rb` (`IT-007`..`020`, `IT-026`..`028`)",
+      "evidence": "../rr-002/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR2-IT-009",
+      "requirement": "Invalid top-level/element `TypeError`, coercion rejection, `RangeError`, overflow",
+      "expected": "Invalid top-level/element `TypeError`, coercion rejection, `RangeError`, overflow",
+      "actual": "58 examples, 0 failures",
+      "status": "PASS",
+      "test_location": "`spec/rust_core_spec.rb` (`IT-007`..`020`, `IT-026`..`028`)",
+      "evidence": "../rr-002/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR2-IT-010",
+      "requirement": "Invalid top-level/element `TypeError`, coercion rejection, `RangeError`, overflow",
+      "expected": "Invalid top-level/element `TypeError`, coercion rejection, `RangeError`, overflow",
+      "actual": "58 examples, 0 failures",
+      "status": "PASS",
+      "test_location": "`spec/rust_core_spec.rb` (`IT-007`..`020`, `IT-026`..`028`)",
+      "evidence": "../rr-002/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR2-IT-011",
+      "requirement": "Invalid top-level/element `TypeError`, coercion rejection, `RangeError`, overflow",
+      "expected": "Invalid top-level/element `TypeError`, coercion rejection, `RangeError`, overflow",
+      "actual": "58 examples, 0 failures",
+      "status": "PASS",
+      "test_location": "`spec/rust_core_spec.rb` (`IT-007`..`020`, `IT-026`..`028`)",
+      "evidence": "../rr-002/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR2-IT-012",
+      "requirement": "Invalid top-level/element `TypeError`, coercion rejection, `RangeError`, overflow",
+      "expected": "Invalid top-level/element `TypeError`, coercion rejection, `RangeError`, overflow",
+      "actual": "58 examples, 0 failures",
+      "status": "PASS",
+      "test_location": "`spec/rust_core_spec.rb` (`IT-007`..`020`, `IT-026`..`028`)",
+      "evidence": "../rr-002/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR2-IT-013",
+      "requirement": "Positive in-interval Ruby thread progress while GVL released",
+      "expected": "Positive in-interval Ruby thread progress while GVL released",
+      "actual": "58 examples, 0 failures",
+      "status": "PASS",
+      "test_location": "`spec/concurrency_hooks_spec.rb` (`RR2-IT-013 & RR2-REG-004`)",
+      "evidence": "../rr-002/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR2-IT-014",
+      "requirement": "GVL-held negative control times out without in-interval ack",
+      "expected": "GVL-held negative control times out without in-interval ack",
+      "actual": "58 examples, 0 failures",
+      "status": "PASS",
+      "test_location": "`spec/concurrency_hooks_spec.rb` (`RR2-IT-014`)",
+      "evidence": "../rr-002/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR2-IT-015",
+      "requirement": "Production path concurrency + no `TestHooks` in production build",
+      "expected": "Production path concurrency + no `TestHooks` in production build",
+      "actual": "58 examples, 0 failures",
+      "status": "PASS",
+      "test_location": "`spec/rust_core_spec.rb` (`RR2-IT-015`)",
+      "evidence": "../rr-002/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR2-IT-016",
+      "requirement": "Production post-snapshot mutation, Ruby allocation, `GC.start`, `GC.compact`",
+      "expected": "Production post-snapshot mutation, Ruby allocation, `GC.start`, `GC.compact`",
+      "actual": "58 examples, 0 failures",
+      "status": "PASS",
+      "test_location": "`spec/concurrency_hooks_spec.rb` (`RR2-IT-016..019`)",
+      "evidence": "../rr-002/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR2-IT-017",
+      "requirement": "Production post-snapshot mutation, Ruby allocation, `GC.start`, `GC.compact`",
+      "expected": "Production post-snapshot mutation, Ruby allocation, `GC.start`, `GC.compact`",
+      "actual": "58 examples, 0 failures",
+      "status": "PASS",
+      "test_location": "`spec/concurrency_hooks_spec.rb` (`RR2-IT-016..019`)",
+      "evidence": "../rr-002/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR2-IT-018",
+      "requirement": "Production post-snapshot mutation, Ruby allocation, `GC.start`, `GC.compact`",
+      "expected": "Production post-snapshot mutation, Ruby allocation, `GC.start`, `GC.compact`",
+      "actual": "58 examples, 0 failures",
+      "status": "PASS",
+      "test_location": "`spec/concurrency_hooks_spec.rb` (`RR2-IT-016..019`)",
+      "evidence": "../rr-002/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR2-IT-019",
+      "requirement": "Production post-snapshot mutation, Ruby allocation, `GC.start`, `GC.compact`",
+      "expected": "Production post-snapshot mutation, Ruby allocation, `GC.start`, `GC.compact`",
+      "actual": "58 examples, 0 failures",
+      "status": "PASS",
+      "test_location": "`spec/concurrency_hooks_spec.rb` (`RR2-IT-016..019`)",
+      "evidence": "../rr-002/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR2-IT-020",
+      "requirement": "Interrupt delivered before native method entry is distinguished from callback cleanup",
+      "expected": "Interrupt delivered before native method entry is distinguished from callback cleanup",
+      "actual": "58 examples, 0 failures",
+      "status": "PASS",
+      "test_location": "`spec/panic_interrupt_spec.rb` (`RR2-IT-020`); `RR2-REG-009` proves post-state-init cleanup",
+      "evidence": "../rr-002/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR2-IT-021",
+      "requirement": "`Thread#raise` deferred delivery after native exit & recovery",
+      "expected": "`Thread#raise` deferred delivery after native exit & recovery",
+      "actual": "58 examples, 0 failures",
+      "status": "PASS",
+      "test_location": "`spec/panic_interrupt_spec.rb` (`RR2-IT-021`)",
+      "evidence": "../rr-002/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR2-IT-022",
+      "requirement": "`Thread#kill` cleanup & `Thread.handle_interrupt(:never)` masking",
+      "expected": "`Thread#kill` cleanup & `Thread.handle_interrupt(:never)` masking",
+      "actual": "58 examples, 0 failures",
+      "status": "PASS",
+      "test_location": "`spec/panic_interrupt_spec.rb` (`RR2-IT-022`)",
+      "evidence": "../rr-002/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR2-IT-023",
+      "requirement": "Native panic containment in isolated subprocess -> Ruby `fatal`",
+      "expected": "Native panic containment in isolated subprocess -> Ruby `fatal`",
+      "actual": "58 examples, 0 failures",
+      "status": "PASS",
+      "test_location": "`spec/panic_interrupt_spec.rb` (`RR2-IT-023`)",
+      "evidence": "../rr-002/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR2-IT-024",
+      "requirement": "Subsequent healthy calls + Rails Active Storage variant smoke test",
+      "expected": "Subsequent healthy calls + Rails Active Storage variant smoke test",
+      "actual": "58 examples, 0 failures",
+      "status": "PASS",
+      "test_location": "`spec/rust_core_spec.rb` (`IT-023`, `IT-025`) + `spec/active_storage_spec.rb` (`IT-029`..`031`)",
+      "evidence": "../rr-002/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR2-ST-001",
+      "requirement": "`2, 4, 8, 16` concurrent Ruby callers (`10` iters x `[1..1000]` each)",
+      "expected": "`2, 4, 8, 16` concurrent Ruby callers (`10` iters x `[1..1000]` each)",
+      "actual": "58 examples, 0 failures",
+      "status": "PASS",
+      "test_location": "`spec/concurrency_stress_spec.rb` (`RR2-ST-001`..`004`)",
+      "evidence": "../rr-002/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR2-ST-002",
+      "requirement": "`2, 4, 8, 16` concurrent Ruby callers (`10` iters x `[1..1000]` each)",
+      "expected": "`2, 4, 8, 16` concurrent Ruby callers (`10` iters x `[1..1000]` each)",
+      "actual": "58 examples, 0 failures",
+      "status": "PASS",
+      "test_location": "`spec/concurrency_stress_spec.rb` (`RR2-ST-001`..`004`)",
+      "evidence": "../rr-002/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR2-ST-003",
+      "requirement": "`2, 4, 8, 16` concurrent Ruby callers (`10` iters x `[1..1000]` each)",
+      "expected": "`2, 4, 8, 16` concurrent Ruby callers (`10` iters x `[1..1000]` each)",
+      "actual": "58 examples, 0 failures",
+      "status": "PASS",
+      "test_location": "`spec/concurrency_stress_spec.rb` (`RR2-ST-001`..`004`)",
+      "evidence": "../rr-002/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR2-ST-004",
+      "requirement": "`2, 4, 8, 16` concurrent Ruby callers (`10` iters x `[1..1000]` each)",
+      "expected": "`2, 4, 8, 16` concurrent Ruby callers (`10` iters x `[1..1000]` each)",
+      "actual": "58 examples, 0 failures",
+      "status": "PASS",
+      "test_location": "`spec/concurrency_stress_spec.rb` (`RR2-ST-001`..`004`)",
+      "evidence": "../rr-002/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR2-ST-005",
+      "requirement": "Isolated subprocess `RAYON_NUM_THREADS=1`",
+      "expected": "Isolated subprocess `RAYON_NUM_THREADS=1`",
+      "actual": "58 examples, 0 failures",
+      "status": "PASS",
+      "test_location": "`spec/concurrency_stress_spec.rb` (`RR2-ST-005`)",
+      "evidence": "../rr-002/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR2-ST-006",
+      "requirement": "Separate subprocesses `RAYON_NUM_THREADS=2, 4, 8`",
+      "expected": "Separate subprocesses `RAYON_NUM_THREADS=2, 4, 8`",
+      "actual": "58 examples, 0 failures",
+      "status": "PASS",
+      "test_location": "`spec/concurrency_stress_spec.rb` (`RR2-ST-006`)",
+      "evidence": "../rr-002/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR2-ST-007",
+      "requirement": "Mixed valid, `TypeError`, deterministic `RangeError` (`8` threads x `20` iters)",
+      "expected": "Mixed valid, `TypeError`, deterministic `RangeError` (`8` threads x `20` iters)",
+      "actual": "58 examples, 0 failures",
+      "status": "PASS",
+      "test_location": "`spec/concurrency_stress_spec.rb` (`RR2-ST-007`)",
+      "evidence": "../rr-002/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR2-ST-008",
+      "requirement": "Concurrent `GC.start`, `GC.compact`, allocations + `8` callers",
+      "expected": "Concurrent `GC.start`, `GC.compact`, allocations + `8` callers",
+      "actual": "58 examples, 0 failures",
+      "status": "PASS",
+      "test_location": "`spec/concurrency_stress_spec.rb` (`RR2-ST-008`)",
+      "evidence": "../rr-002/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR2-ST-009",
+      "requirement": "Repeated interrupt (`12` cycles) and recovery under watchdog",
+      "expected": "Repeated interrupt (`12` cycles) and recovery under watchdog",
+      "actual": "58 examples, 0 failures",
+      "status": "PASS",
+      "test_location": "`spec/panic_interrupt_spec.rb` (`RR2-ST-009`)",
+      "evidence": "../rr-002/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR2-ST-010",
+      "requirement": "Bounded seeded high-concurrency soak under OS watchdog (`200` ops)",
+      "expected": "Bounded seeded high-concurrency soak under OS watchdog (`200` ops)",
+      "actual": "58 examples, 0 failures",
+      "status": "PASS",
+      "test_location": "`spec/concurrency_stress_spec.rb` (`RR2-ST-010`)",
+      "evidence": "../rr-002/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR2-REG-001",
+      "requirement": "Simultaneous contained native panic + MRI `Thread#raise` -> MRI wins",
+      "expected": "Simultaneous contained native panic + MRI `Thread#raise` -> MRI wins",
+      "actual": "test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; 58 examples, 0 failures",
+      "status": "PASS",
+      "test_location": "`gvl::tests::rr2_ut_007_and_rr2_reg_001...` + `spec/panic_interrupt_spec.rb`",
+      "evidence": "../rr-002/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR2-REG-002",
+      "requirement": "Panic payload whose `Drop` panics (`AdversarialDropPayload`)",
+      "expected": "Panic payload whose `Drop` panics (`AdversarialDropPayload`)",
+      "actual": "test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s; 58 examples, 0 failures",
+      "status": "PASS",
+      "test_location": "`gvl::tests::rr2_ut_010_and_rr2_reg_002...` + `spec/panic_interrupt_spec.rb`",
+      "evidence": "../rr-002/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR2-REG-003",
+      "requirement": "Nested Ruby `rescue`/`ensure` and `$!` preservation",
+      "expected": "Nested Ruby `rescue`/`ensure` and `$!` preservation",
+      "actual": "58 examples, 0 failures",
+      "status": "PASS",
+      "test_location": "`spec/rust_core_spec.rb` (`RR2-REG-003`)",
+      "evidence": "../rr-002/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR2-REG-004",
+      "requirement": "Observer Ruby work and acknowledgement are recorded in the synchronization protocol",
+      "expected": "Observer Ruby work and acknowledgement are recorded in the synchronization protocol",
+      "actual": "58 examples, 0 failures",
+      "status": "PASS",
+      "test_location": "`spec/concurrency_hooks_spec.rb` (`RR2-IT-013 & RR2-REG-004`)",
+      "evidence": "../rr-002/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR2-REG-005",
+      "requirement": "Generation IDs reject premature and stale cross-generation acks",
+      "expected": "Generation IDs reject premature and stale cross-generation acks",
+      "actual": "58 examples, 0 failures",
+      "status": "PASS",
+      "test_location": "`spec/concurrency_hooks_spec.rb` (`RR2-REG-005`)",
+      "evidence": "../rr-002/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR2-REG-006",
+      "requirement": "Isolated production (`613,776` B) vs test-hooks (`679,952` B) `.so`",
+      "expected": "Isolated production (`613,776` B) vs test-hooks (`679,952` B) `.so`",
+      "actual": "58 examples, 0 failures",
+      "status": "PASS",
+      "test_location": "`spec/concurrency_hooks_spec.rb` (`RR2-REG-006`) + build checks",
+      "evidence": "../rr-002/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR2-REG-007",
+      "requirement": "Coherent generation publication and fresh acknowledgement under 128 repeated observer/producer interleavings",
+      "expected": "Coherent generation publication and fresh acknowledgement under 128 repeated observer/producer interleavings",
+      "actual": "58 examples, 0 failures",
+      "status": "PASS",
+      "test_location": "`spec/concurrency_hooks_spec.rb` (`RR2-REG-007`), process watchdog `25s`",
+      "evidence": "../rr-002/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR2-REG-008",
+      "requirement": "Scheduler-independent positive acknowledgement and negative-control timeout/completion ordering (24 repetitions each)",
+      "expected": "Scheduler-independent positive acknowledgement and negative-control timeout/completion ordering (24 repetitions each)",
+      "actual": "58 examples, 0 failures",
+      "status": "PASS",
+      "test_location": "`spec/concurrency_hooks_spec.rb` (`RR2-REG-008`), protocol sequence traces",
+      "evidence": "../rr-002/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR2-REG-009",
+      "requirement": "Pending Ruby interrupt skips the callback after native state/protected call initialization; exact cleanup and recovery (24 repetitions)",
+      "expected": "Pending Ruby interrupt skips the callback after native state/protected call initialization; exact cleanup and recovery (24 repetitions)",
+      "actual": "58 examples, 0 failures",
+      "status": "PASS",
+      "test_location": "`spec/panic_interrupt_spec.rb` (`RR2-REG-009`), Ruby `3.4.13` event counters",
+      "evidence": "../rr-002/test-matrix.md; validation-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-DT-001",
+      "requirement": "Fixed seed identical bytes",
+      "expected": "Fixed seed identical bytes",
+      "actual": "35.log exit 0",
+      "status": "PASS",
+      "test_location": "benchmarks/tests/test_pipeline.py; DatasetTests.test_fixed_seed_bytes_and_counts",
+      "evidence": "validation-report.md; benchmark-results.json",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-IM-001",
+      "requirement": "Ruby checked kernel exact",
+      "expected": "Ruby checked kernel exact",
+      "actual": "35.log exit 0",
+      "status": "PASS",
+      "test_location": "benchmarks/tests/test_pipeline.py; IntegrationTests.test_all_adapters_decode_and_match_oracle",
+      "evidence": "validation-report.md; benchmark-results.json",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-MS-001",
+      "requirement": "Monotonic durations",
+      "expected": "Monotonic durations",
+      "actual": "36.log exit 0; 37.log exit 0",
+      "status": "PASS",
+      "test_location": "benchmarks/validation.py; raw clock and duration fields",
+      "evidence": "validation-report.md; benchmark-results.json",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-CP-001",
+      "requirement": "Isolated Rayon 1",
+      "expected": "Isolated Rayon 1",
+      "actual": "35.log exit 0",
+      "status": "PASS",
+      "test_location": "benchmarks/tests/test_pipeline.py; IntegrationTests.test_actual_rayon_worker_counts",
+      "evidence": "validation-report.md; benchmark-results.json",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-RP-001",
+      "requirement": "Complete bounded Smoke",
+      "expected": "Complete bounded Smoke",
+      "actual": "36.log exit 0; 37.log exit 0",
+      "status": "PASS",
+      "test_location": "benchmarks/tests/test_pipeline.py; Complete Smoke evidence",
+      "evidence": "validation-report.md; benchmark-results.json",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-QA-001",
+      "requirement": "Prior Rust debug/release regressions",
+      "expected": "Prior Rust debug/release regressions",
+      "actual": "11.log exit 0; 12.log exit 0; 13.log exit 0; 14.log exit 0",
+      "status": "PASS",
+      "test_location": "ext/rust_core/src; historic crosswalk",
+      "evidence": "validation-report.md; benchmark-results.json",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-DT-002",
+      "requirement": "Different seeds distinct/repeatable",
+      "expected": "Different seeds distinct/repeatable",
+      "actual": "35.log exit 0",
+      "status": "PASS",
+      "test_location": "benchmarks/tests/test_pipeline.py; DatasetTests.test_fixed_seed_bytes_and_counts",
+      "evidence": "validation-report.md; benchmark-results.json",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-IM-002",
+      "requirement": "Python checked kernel exact",
+      "expected": "Python checked kernel exact",
+      "actual": "35.log exit 0",
+      "status": "PASS",
+      "test_location": "benchmarks/tests/test_pipeline.py; IntegrationTests.test_all_adapters_decode_and_match_oracle",
+      "evidence": "validation-report.md; benchmark-results.json",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-MS-002",
+      "requirement": "Warm-ups excluded",
+      "expected": "Warm-ups excluded",
+      "actual": "36.log exit 0; 37.log exit 0",
+      "status": "PASS",
+      "test_location": "benchmarks/metrics.py; Smoke measured and warm-up arrays",
+      "evidence": "validation-report.md; benchmark-results.json",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-CP-002",
+      "requirement": "Fresh Rayon 2/4/8",
+      "expected": "Fresh Rayon 2/4/8",
+      "actual": "35.log exit 0",
+      "status": "PASS",
+      "test_location": "benchmarks/tests/test_pipeline.py; IntegrationTests.test_actual_rayon_worker_counts",
+      "evidence": "validation-report.md; benchmark-results.json",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-RP-002",
+      "requirement": "Full Standard coverage",
+      "expected": "Full Standard coverage",
+      "actual": "Exact Standard plan checked; local WSL campaign unavailable",
+      "status": "BLOCKED",
+      "test_location": "benchmarks/tests/test_pipeline.py; MeasurementTests.test_exact_standard_plan_without_running_it; local Standard",
+      "evidence": "validation-report.md; benchmark-results.json",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-QA-002",
+      "requirement": "Prior Rails/RSpec regressions",
+      "expected": "Prior Rails/RSpec regressions",
+      "actual": "20.log exit 0; 21.log exit 0; 22.log exit 0",
+      "status": "PASS",
+      "test_location": "spec/; historic crosswalk",
+      "evidence": "validation-report.md; benchmark-results.json",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-DT-003",
+      "requirement": "Exact counts at each size",
+      "expected": "Exact counts at each size",
+      "actual": "35.log exit 0",
+      "status": "PASS",
+      "test_location": "benchmarks/tests/test_pipeline.py; DatasetTests.test_fixed_seed_bytes_and_counts",
+      "evidence": "validation-report.md; benchmark-results.json",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-IM-003",
+      "requirement": "Sequential Rust checked",
+      "expected": "Sequential Rust checked",
+      "actual": "35.log exit 0",
+      "status": "PASS",
+      "test_location": "benchmarks/tests/test_pipeline.py; IntegrationTests.test_all_adapters_decode_and_match_oracle",
+      "evidence": "validation-report.md; benchmark-results.json",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-MS-003",
+      "requirement": "Independent process IDs",
+      "expected": "Independent process IDs",
+      "actual": "39.log exit 0",
+      "status": "PASS",
+      "test_location": "benchmarks/tests/test_pipeline.py; ResultTests.test_schema_negatives_and_reproducible_reports",
+      "evidence": "validation-report.md; benchmark-results.json",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-CP-003",
+      "requirement": "Caller totals 1/2/4/8",
+      "expected": "Caller totals 1/2/4/8",
+      "actual": "35.log exit 0; caller totals tested as portable adapter checks outside a Standard campaign",
+      "status": "PASS",
+      "test_location": "benchmarks/tests/test_pipeline.py; IntegrationTests.test_matched_caller_totals_outside_campaign",
+      "evidence": "validation-report.md; benchmark-results.json",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-RP-003",
+      "requirement": "Invalid CLI rejected",
+      "expected": "Invalid CLI rejected",
+      "actual": "35.log exit 0",
+      "status": "PASS",
+      "test_location": "benchmarks/tests/test_pipeline.py; MeasurementTests.test_invalid_cli",
+      "evidence": "validation-report.md; benchmark-results.json",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-QA-003",
+      "requirement": "Native GVL regression",
+      "expected": "Native GVL regression",
+      "actual": "22.log exit 0",
+      "status": "PASS",
+      "test_location": "spec/concurrency_hooks_spec.rb; spec/panic_interrupt_spec.rb",
+      "evidence": "validation-report.md; benchmark-results.json",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-DT-004",
+      "requirement": "All adapters decode golden bytes",
+      "expected": "All adapters decode golden bytes",
+      "actual": "35.log exit 0",
+      "status": "PASS",
+      "test_location": "benchmarks/tests/test_pipeline.py; IntegrationTests.test_all_adapters_decode_and_match_oracle",
+      "evidence": "validation-report.md; benchmark-results.json",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-IM-004",
+      "requirement": "Actual production Rayon kernel",
+      "expected": "Actual production Rayon kernel",
+      "actual": "35.log exit 0",
+      "status": "PASS",
+      "test_location": "benchmarks/tests/test_pipeline.py; IntegrationTests.test_all_adapters_decode_and_match_oracle",
+      "evidence": "validation-report.md; benchmark-results.json",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-MS-004",
+      "requirement": "Known median",
+      "expected": "Known median",
+      "actual": "35.log exit 0",
+      "status": "PASS",
+      "test_location": "benchmarks/tests/test_pipeline.py; MeasurementTests.test_statistics_and_group_wall",
+      "evidence": "validation-report.md; benchmark-results.json",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-CP-004",
+      "requirement": "Matched held/released parity",
+      "expected": "Matched held/released parity",
+      "actual": "36.log exit 0; 41.log exit 0",
+      "status": "PASS",
+      "test_location": "benchmarks/tests/test_pipeline.py; benchmark-results.json; control build hash and paired configuration",
+      "evidence": "validation-report.md; benchmark-results.json",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-RP-004",
+      "requirement": "Timeout/kill/reap",
+      "expected": "Timeout/kill/reap",
+      "actual": "35.log exit 0",
+      "status": "PASS",
+      "test_location": "benchmarks/tests/test_pipeline.py; MeasurementTests.test_timeout_reaps_and_captures_bounded_stderr",
+      "evidence": "validation-report.md; benchmark-results.json",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-QA-004",
+      "requirement": "Input immutability",
+      "expected": "Input immutability",
+      "actual": "35.log exit 0",
+      "status": "PASS",
+      "test_location": "benchmarks/tests/test_pipeline.py; Ruby and Python immutable fixture tests",
+      "evidence": "validation-report.md; benchmark-results.json",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-DT-005",
+      "requirement": "Digest verified; corruption rejected",
+      "expected": "Digest verified; corruption rejected",
+      "actual": "35.log exit 0",
+      "status": "PASS",
+      "test_location": "benchmarks/tests/test_pipeline.py; DatasetTests.test_digest_oracle_and_truncation",
+      "evidence": "validation-report.md; benchmark-results.json",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-IM-005",
+      "requirement": "Ordinary FFI exact",
+      "expected": "Ordinary FFI exact",
+      "actual": "35.log exit 0",
+      "status": "PASS",
+      "test_location": "benchmarks/tests/test_pipeline.py; IntegrationTests.test_all_adapters_decode_and_match_oracle",
+      "evidence": "validation-report.md; benchmark-results.json",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-MS-005",
+      "requirement": "Known interpolated p95",
+      "expected": "Known interpolated p95",
+      "actual": "35.log exit 0",
+      "status": "PASS",
+      "test_location": "benchmarks/tests/test_pipeline.py; MeasurementTests.test_statistics_and_group_wall",
+      "evidence": "validation-report.md; benchmark-results.json",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-CP-005",
+      "requirement": "Actual per-call latency",
+      "expected": "Actual per-call latency",
+      "actual": "36.log exit 0; 37.log exit 0",
+      "status": "PASS",
+      "test_location": "benchmarks/ruby/concurrency.rb; benchmark-results.json",
+      "evidence": "validation-report.md; benchmark-results.json",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-RP-005",
+      "requirement": "Wrong oracle result excluded",
+      "expected": "Wrong oracle result excluded",
+      "actual": "35.log exit 0",
+      "status": "PASS",
+      "test_location": "benchmarks/tests/test_pipeline.py; IntegrationTests.test_wrong_oracle_and_fixture_length_fail",
+      "evidence": "validation-report.md; benchmark-results.json",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-QA-005",
+      "requirement": "Accurate toolchain/environment",
+      "expected": "Accurate toolchain/environment",
+      "actual": "01.log exit 0; 02.log exit 0; 03.log exit 0; 04.log exit 0; 05.log exit 0; 06.log exit 0; 07.log exit 0; 33.log exit 0",
+      "status": "PASS",
+      "test_location": "benchmarks/tests/test_pipeline.py; Script capabilities and locked environment",
+      "evidence": "validation-report.md; benchmark-results.json",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-DT-006",
+      "requirement": "Known-answer fixture exact",
+      "expected": "Known-answer fixture exact",
+      "actual": "35.log exit 0",
+      "status": "PASS",
+      "test_location": "benchmarks/tests/test_pipeline.py; IntegrationTests.test_all_adapters_decode_and_match_oracle",
+      "evidence": "validation-report.md; benchmark-results.json",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-IM-006",
+      "requirement": "Small cross-language equivalence",
+      "expected": "Small cross-language equivalence",
+      "actual": "35.log exit 0",
+      "status": "PASS",
+      "test_location": "benchmarks/tests/test_pipeline.py; IntegrationTests.test_all_adapters_decode_and_match_oracle",
+      "evidence": "validation-report.md; benchmark-results.json",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-MS-006",
+      "requirement": "Known mean/min/max",
+      "expected": "Known mean/min/max",
+      "actual": "35.log exit 0",
+      "status": "PASS",
+      "test_location": "benchmarks/tests/test_pipeline.py; MeasurementTests.test_statistics_and_group_wall",
+      "evidence": "validation-report.md; benchmark-results.json",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-CP-006",
+      "requirement": "Group wall denominator",
+      "expected": "Group wall denominator",
+      "actual": "35.log exit 0; 37.log exit 0",
+      "status": "PASS",
+      "test_location": "benchmarks/tests/test_pipeline.py; MeasurementTests.test_statistics_and_group_wall; benchmark-results.json",
+      "evidence": "validation-report.md; benchmark-results.json",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-RP-006",
+      "requirement": "Schema and semantic negatives",
+      "expected": "Schema and semantic negatives",
+      "actual": "39.log exit 0",
+      "status": "PASS",
+      "test_location": "benchmarks/tests/test_pipeline.py; ResultTests.test_schema_negatives_and_reproducible_reports",
+      "evidence": "validation-report.md; benchmark-results.json",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-QA-006",
+      "requirement": "Source/build SHA and binary hash",
+      "expected": "Source/build SHA and binary hash",
+      "actual": "34.log exit 0; 36.log exit 0; 37.log exit 0",
+      "status": "PASS",
+      "test_location": "benchmarks/tests/test_pipeline.py; Build manifest; production and control digest joins",
+      "evidence": "validation-report.md; benchmark-results.json",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-DT-007",
+      "requirement": "Empty and zeros return zero",
+      "expected": "Empty and zeros return zero",
+      "actual": "35.log exit 0",
+      "status": "PASS",
+      "test_location": "benchmarks/tests/test_pipeline.py; IntegrationTests.test_all_adapters_decode_and_match_oracle",
+      "evidence": "validation-report.md; benchmark-results.json",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-IM-007",
+      "requirement": "Large cross-language equivalence",
+      "expected": "Large cross-language equivalence",
+      "actual": "35.log exit 0",
+      "status": "PASS",
+      "test_location": "benchmarks/tests/test_pipeline.py; IntegrationTests.test_all_adapters_decode_and_match_oracle",
+      "evidence": "validation-report.md; benchmark-results.json",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-MS-007",
+      "requirement": "Known SD/CV",
+      "expected": "Known SD/CV",
+      "actual": "35.log exit 0",
+      "status": "PASS",
+      "test_location": "benchmarks/tests/test_pipeline.py; MeasurementTests.test_statistics_and_group_wall",
+      "evidence": "validation-report.md; benchmark-results.json",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-CP-007",
+      "requirement": "RSS backend and byte conversion",
+      "expected": "RSS backend and byte conversion",
+      "actual": "35.log exit 0; 41.log exit 0",
+      "status": "PASS",
+      "test_location": "benchmarks/tests/test_pipeline.py; MeasurementTests.test_timeout_reaps_and_captures_bounded_stderr; memory-cpu-report.md",
+      "evidence": "validation-report.md; benchmark-results.json",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-RP-007",
+      "requirement": "Exact large integers round-trip",
+      "expected": "Exact large integers round-trip",
+      "actual": "39.log exit 0",
+      "status": "PASS",
+      "test_location": "benchmarks/tests/test_pipeline.py; ResultTests.test_schema_negatives_and_reproducible_reports",
+      "evidence": "validation-report.md; benchmark-results.json",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-QA-007",
+      "requirement": "Scope separation",
+      "expected": "Scope separation",
+      "actual": "39.log exit 0",
+      "status": "PASS",
+      "test_location": "benchmarks/result.schema.json; incompatible scope rejection",
+      "evidence": "validation-report.md; benchmark-results.json",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-DT-008",
+      "requirement": "Signed mix identical",
+      "expected": "Signed mix identical",
+      "actual": "35.log exit 0",
+      "status": "PASS",
+      "test_location": "benchmarks/tests/test_pipeline.py; IntegrationTests.test_all_adapters_decode_and_match_oracle",
+      "evidence": "validation-report.md; benchmark-results.json",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-IM-008",
+      "requirement": "Strict types/range/precedence",
+      "expected": "Strict types/range/precedence",
+      "actual": "35.log exit 0",
+      "status": "PASS",
+      "test_location": "benchmarks/tests/test_pipeline.py; DatasetTests.test_python_precedence_and_immutability; IntegrationTests.test_strict_native_and_ruby_semantics",
+      "evidence": "validation-report.md; benchmark-results.json",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-MS-008",
+      "requirement": "Throughput units and weighting",
+      "expected": "Throughput units and weighting",
+      "actual": "35.log exit 0",
+      "status": "PASS",
+      "test_location": "benchmarks/tests/test_pipeline.py; MeasurementTests.test_statistics_and_group_wall",
+      "evidence": "validation-report.md; benchmark-results.json",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-CP-008",
+      "requirement": "User/system CPU",
+      "expected": "User/system CPU",
+      "actual": "35.log exit 0; 41.log exit 0",
+      "status": "PASS",
+      "test_location": "benchmarks/tests/test_pipeline.py; MeasurementTests.test_timeout_reaps_and_captures_bounded_stderr; memory-cpu-report.md",
+      "evidence": "validation-report.md; benchmark-results.json",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-RP-008",
+      "requirement": "CSV agrees with JSON",
+      "expected": "CSV agrees with JSON",
+      "actual": "39.log exit 0",
+      "status": "PASS",
+      "test_location": "benchmarks/tests/test_pipeline.py; ResultTests.test_schema_negatives_and_reproducible_reports",
+      "evidence": "validation-report.md; benchmark-results.json",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-QA-008",
+      "requirement": "Security/dependency gates",
+      "expected": "Security/dependency gates",
+      "actual": "23.log exit 0; 24.log exit 0; 25.log exit 0",
+      "status": "PASS",
+      "test_location": "benchmarks/tests/test_pipeline.py; Security gates",
+      "evidence": "validation-report.md; benchmark-results.json",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-DT-009",
+      "requirement": "Both overflow classes",
+      "expected": "Both overflow classes",
+      "actual": "35.log exit 0",
+      "status": "PASS",
+      "test_location": "benchmarks/tests/test_pipeline.py; IntegrationTests.test_rust_overflow_classes; ruby_semantics.rb",
+      "evidence": "validation-report.md; benchmark-results.json",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-IM-009",
+      "requirement": "Checked overflow, stable public error",
+      "expected": "Checked overflow, stable public error",
+      "actual": "35.log exit 0",
+      "status": "PASS",
+      "test_location": "benchmarks/tests/test_pipeline.py; DatasetTests.test_python_precedence_and_immutability; IntegrationTests.test_strict_native_and_ruby_semantics",
+      "evidence": "validation-report.md; benchmark-results.json",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-MS-009",
+      "requirement": "Speedup/efficiency baselines",
+      "expected": "Speedup/efficiency baselines",
+      "actual": "37.log exit 0; 41.log exit 0",
+      "status": "PASS",
+      "test_location": "benchmarks/reporting.py; rayon-speedup.svg; rayon-efficiency.svg",
+      "evidence": "validation-report.md; benchmark-results.json",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-CP-009",
+      "requirement": "Fresh lifetime RSS",
+      "expected": "Fresh lifetime RSS",
+      "actual": "35.log exit 0; 41.log exit 0",
+      "status": "PASS",
+      "test_location": "benchmarks/tests/test_pipeline.py; MeasurementTests.test_timeout_reaps_and_captures_bounded_stderr; memory-cpu-report.md",
+      "evidence": "validation-report.md; benchmark-results.json",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-RP-009",
+      "requirement": "Markdown/SVG derived from rows",
+      "expected": "Markdown/SVG derived from rows",
+      "actual": "39.log exit 0",
+      "status": "PASS",
+      "test_location": "benchmarks/tests/test_pipeline.py; ResultTests.test_schema_negatives_and_reproducible_reports",
+      "evidence": "validation-report.md; benchmark-results.json",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-QA-009",
+      "requirement": "No generated binaries/bulk fixtures",
+      "expected": "No generated binaries/bulk fixtures",
+      "actual": "26.log exit 0; 27.log exit 0; 30.log exit 0; 40.log exit 0",
+      "status": "PASS",
+      "test_location": "benchmarks/tests/test_pipeline.py; Tracked files and locked dependencies",
+      "evidence": "validation-report.md; benchmark-results.json",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-DT-010",
+      "requirement": "Malformation/truncation rejected",
+      "expected": "Malformation/truncation rejected",
+      "actual": "35.log exit 0",
+      "status": "PASS",
+      "test_location": "benchmarks/tests/test_pipeline.py; DatasetTests.test_digest_oracle_and_truncation; IntegrationTests.test_wrong_oracle_and_fixture_length_fail",
+      "evidence": "validation-report.md; benchmark-results.json",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-IM-010",
+      "requirement": "No hooks in ordinary binary",
+      "expected": "No hooks in ordinary binary",
+      "actual": "17.log exit 0; 29.log exit 0; 35.log exit 0",
+      "status": "PASS",
+      "test_location": "benchmarks/ruby/native_ffi.rb; production hook checks",
+      "evidence": "validation-report.md; benchmark-results.json",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-MS-010",
+      "requirement": "Invalid/insufficient samples",
+      "expected": "Invalid/insufficient samples",
+      "actual": "35.log exit 0",
+      "status": "PASS",
+      "test_location": "benchmarks/tests/test_pipeline.py; MeasurementTests.test_statistics_and_group_wall",
+      "evidence": "validation-report.md; benchmark-results.json",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-CP-010",
+      "requirement": "GC/profiler capability inventory",
+      "expected": "GC/profiler capability inventory",
+      "actual": "33.log exit 0; 37.log exit 0",
+      "status": "PASS",
+      "test_location": "environment.json; raw GC and profiler capability inventory",
+      "evidence": "validation-report.md; benchmark-results.json",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-RP-010",
+      "requirement": "Report without rerunning",
+      "expected": "Report without rerunning",
+      "actual": "39.log exit 0",
+      "status": "PASS",
+      "test_location": "benchmarks/tests/test_pipeline.py; ResultTests.test_schema_negatives_and_reproducible_reports",
+      "evidence": "validation-report.md; benchmark-results.json",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-QA-010",
+      "requirement": "Final HEAD mandatory CI",
+      "expected": "Final HEAD mandatory CI",
+      "actual": "Final remote HEAD CI status belongs to the delivery report",
+      "status": "BLOCKED",
+      "test_location": "benchmarks/tests/test_pipeline.py; Final draft PR HEAD checks",
+      "evidence": "validation-report.md; benchmark-results.json",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "RR3-AC-01",
+      "requirement": "Preserve RR-002",
+      "status": "PASS",
+      "proof": "baseline.md; prior evidence tree IDs",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-AC-02",
+      "requirement": "Pinned toolchains and dependencies",
+      "status": "PASS",
+      "proof": "environment.json",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-AC-03",
+      "requirement": "CPython verified",
+      "status": "PASS",
+      "proof": "environment.json; local 3.12.3 remains a WSL requirement",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-AC-04",
+      "requirement": "Freeze methodology before measurement",
+      "status": "PASS",
+      "proof": "source SHA in benchmark-results.json",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-AC-05",
+      "requirement": "Deterministic fixtures",
+      "status": "PASS",
+      "proof": "DT-001–003",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-AC-06",
+      "requirement": "Canonical identity",
+      "status": "PASS",
+      "proof": "DT-004/005; dataset-manifest.json",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-AC-07",
+      "requirement": "Independent oracle",
+      "status": "PASS",
+      "proof": "DT-006/009; correctness-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-AC-08",
+      "requirement": "Semantic equivalence",
+      "status": "PASS",
+      "proof": "IM-008/009; correctness-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-AC-09",
+      "requirement": "Pure Ruby",
+      "status": "PASS",
+      "proof": "IM-001",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-AC-10",
+      "requirement": "Pure Python",
+      "status": "PASS",
+      "proof": "IM-002",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-AC-11",
+      "requirement": "Sequential Rust",
+      "status": "PASS",
+      "proof": "IM-003",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-AC-12",
+      "requirement": "Production Rayon Standard kernel rows",
+      "status": "BLOCKED",
+      "proof": "Local WSL Standard unavailable; Smoke confirms kernel path",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-AC-13",
+      "requirement": "Hashed ordinary FFI",
+      "status": "PASS",
+      "proof": "IM-005/010; benchmark-results.json",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-AC-14",
+      "requirement": "Distinct timing scopes",
+      "status": "PASS",
+      "proof": "QA-007",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-AC-15",
+      "requirement": "Exclude warm-ups",
+      "status": "PASS",
+      "proof": "MS-002",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-AC-16",
+      "requirement": "Monotonic clocks and optimizer safeguards",
+      "status": "PASS",
+      "proof": "MS-001; source code",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-AC-17",
+      "requirement": "Independent processes",
+      "status": "PASS",
+      "proof": "MS-003; PID lineage",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-AC-18",
+      "requirement": "Descriptive statistics",
+      "status": "PASS",
+      "proof": "MS-004–007/010",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-AC-19",
+      "requirement": "Correct throughput",
+      "status": "PASS",
+      "proof": "MS-008; CP-006",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-AC-20",
+      "requirement": "Speedup and efficiency",
+      "status": "PASS",
+      "proof": "MS-009; scoped charts",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-AC-21",
+      "requirement": "Actual Rayon scaling in Standard",
+      "status": "BLOCKED",
+      "proof": "CP-001/002 portable checks passed; local WSL rows missing",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-AC-22",
+      "requirement": "Ruby concurrency",
+      "status": "PASS",
+      "proof": "CP-003/005/006",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-AC-23",
+      "requirement": "Matched GVL experiment",
+      "status": "PASS",
+      "proof": "CP-004; concurrency-report.md, Smoke scope",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-AC-24",
+      "requirement": "Peak RSS",
+      "status": "PASS",
+      "proof": "CP-007/009; memory-cpu-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-AC-25",
+      "requirement": "CPU and GC",
+      "status": "PASS",
+      "proof": "CP-008/010",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-AC-26",
+      "requirement": "Supported dedicated profiles",
+      "status": "BLOCKED",
+      "proof": "Local WSL profiling unavailable",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-AC-27",
+      "requirement": "Schema semantics",
+      "status": "PASS",
+      "proof": "RP-006/007",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-AC-28",
+      "requirement": "CSV consistency",
+      "status": "PASS",
+      "proof": "RP-008",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-AC-29",
+      "requirement": "Eight regenerated chart subjects and report",
+      "status": "PASS",
+      "proof": "RP-009/010; evidence-manifest.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-AC-30",
+      "requirement": "Complete Smoke",
+      "status": "PASS",
+      "proof": "RP-001",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-AC-31",
+      "requirement": "Complete Standard on WSL",
+      "status": "BLOCKED",
+      "proof": "RP-002; no local campaign evidence",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-AC-32",
+      "requirement": "Timeout/invalid input/wrong result handling",
+      "status": "PASS",
+      "proof": "DT-010; RP-003–005",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-AC-33",
+      "requirement": "Production and control isolation",
+      "status": "PASS",
+      "proof": "IM-010, distinct hashes; correctness-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-AC-34",
+      "requirement": "Map and rerun 104 historical scenarios",
+      "status": "PASS",
+      "proof": "test-matrix.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-AC-35",
+      "requirement": "Populate and verify 60 new scenarios",
+      "status": "BLOCKED",
+      "proof": "WSL RP-002 and final CI QA-010 still pending at evidence freeze",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-AC-36",
+      "requirement": "Security and quality",
+      "status": "PASS",
+      "proof": "security-report.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-AC-37",
+      "requirement": "Documentation and ADRs",
+      "status": "PASS",
+      "proof": "README, five updated guides, new methodology/results/profiling/tuning and ADRs 0008–0010",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-AC-38",
+      "requirement": "Revision-specific raw evidence",
+      "status": "PASS",
+      "proof": "QA-006; evidence-manifest.md",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-AC-39",
+      "requirement": "Final draft PR HEAD CI",
+      "status": "BLOCKED",
+      "proof": "Verified after evidence commit; see delivery report",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    },
+    {
+      "id": "RR3-AC-40",
+      "requirement": "Preserve main and history and push feature only",
+      "status": "BLOCKED",
+      "proof": "History verified; feature push verified after evidence commit",
+      "tested_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b"
+    }
+  ],
+  "commands": [
+    {
+      "command": "ruby --version",
+      "exit_code": 0,
+      "source_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b",
+      "evidence_path": "validation-report.md#01log",
+      "log_sha256": "73569f5e21037cfcbd27cd0a2e3406223cfbd1cbd50c66b9c33b130622dc1991",
+      "actual": "ruby 3.4.13 (2026-11-19 revision 48857d6f2e) +PRISM [x86_64-linux]"
+    },
+    {
+      "command": "bundle --version",
+      "exit_code": 0,
+      "source_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b",
+      "evidence_path": "validation-report.md#02log",
+      "log_sha256": "c8b6d7eee0f9b7cb68c21aaed40c90476b72c8f4b843d0686591cdbb13724034",
+      "actual": "4.0.6"
+    },
+    {
+      "command": "bundle check",
+      "exit_code": 0,
+      "source_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b",
+      "evidence_path": "validation-report.md#03log",
+      "log_sha256": "c98ac32c9fa6b9d4ab4578017b8e217afd7989cb947cd3bdf5b80e07e7cab391",
+      "actual": "The Gemfile's dependencies are satisfied"
+    },
+    {
+      "command": "rustc --version",
+      "exit_code": 0,
+      "source_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b",
+      "evidence_path": "validation-report.md#04log",
+      "log_sha256": "4df38f0787bb5f9394510b32099dc8eb20b95c34ba517335aca0a1e9afd65eaf",
+      "actual": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+    },
+    {
+      "command": "cargo --version",
+      "exit_code": 0,
+      "source_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b",
+      "evidence_path": "validation-report.md#05log",
+      "log_sha256": "ebd7bb0145f6e359952d668b58f92ead8ac3544ae7f40bb44a417c951f6c4889",
+      "actual": "cargo 1.100.1 (3acc79c0c 2026-11-05)"
+    },
+    {
+      "command": "python3 -VV",
+      "exit_code": 0,
+      "source_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b",
+      "evidence_path": "validation-report.md#06log",
+      "log_sha256": "1136b347106711865de4555f802cbe2530f9f9a0802157234e7d833ee0465278",
+      "actual": "Python 3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]"
+    },
+    {
+      "command": "docker exec rails-rust-cloud-pg16 pg_isready -h /socket -U postgres",
+      "exit_code": 0,
+      "source_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b",
+      "evidence_path": "validation-report.md#07log",
+      "log_sha256": "1c3c48f8c784369b977ccfaf9214969a2d3a9ce9e73426a6dfa3986e1083662b",
+      "actual": "/socket:5432 - accepting connections"
+    },
+    {
+      "command": "cargo fmt --manifest-path ext/rust_core/Cargo.toml -- --check",
+      "exit_code": 0,
+      "source_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b",
+      "evidence_path": "validation-report.md#08log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "actual": "Completed without output"
+    },
+    {
+      "command": "cargo clippy --manifest-path ext/rust_core/Cargo.toml --locked --all-targets -- -D warnings",
+      "exit_code": 0,
+      "source_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b",
+      "evidence_path": "validation-report.md#09log",
+      "log_sha256": "a13905646e2aed93ec6ea9ed6ac91490a4e01f91af0215c3965279a910612149",
+      "actual": "    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.02s"
+    },
+    {
+      "command": "cargo clippy --manifest-path ext/rust_core/Cargo.toml --locked --all-targets --features rr002-test-hooks -- -D warnings",
+      "exit_code": 0,
+      "source_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b",
+      "evidence_path": "validation-report.md#10log",
+      "log_sha256": "736e2582f563605dd272e5fb977840b0c0767377d27b6940c440caf75eec7157",
+      "actual": "    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.03s"
+    },
+    {
+      "command": "cargo test --manifest-path ext/rust_core/Cargo.toml --locked",
+      "exit_code": 0,
+      "source_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b",
+      "evidence_path": "validation-report.md#11log",
+      "log_sha256": "38e8f582016db463cb3a53fc73dcb0a178759fb8691959630f1dad545f55fb5d",
+      "actual": "test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+    },
+    {
+      "command": "cargo test --manifest-path ext/rust_core/Cargo.toml --locked --features rr002-test-hooks",
+      "exit_code": 0,
+      "source_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b",
+      "evidence_path": "validation-report.md#12log",
+      "log_sha256": "7a68bd64e74e136b4b4090a716317c12d93c2a232d17e9d372fb8cd772055e9e",
+      "actual": "test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+    },
+    {
+      "command": "cargo test --manifest-path ext/rust_core/Cargo.toml --locked --release",
+      "exit_code": 0,
+      "source_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b",
+      "evidence_path": "validation-report.md#13log",
+      "log_sha256": "62048c44bab899e9247abcad5e9a6e150eddf97e03cda60ad2e08dbefb4407e9",
+      "actual": "test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+    },
+    {
+      "command": "cargo test --manifest-path ext/rust_core/Cargo.toml --locked --release --features rr002-test-hooks",
+      "exit_code": 0,
+      "source_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b",
+      "evidence_path": "validation-report.md#14log",
+      "log_sha256": "e01dd45ffd14bef1eef7bb2d2072988ba94c73d7e8ea3c727fe021643d16b197",
+      "actual": "test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s / test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+    },
+    {
+      "command": "bundle exec rake clobber compile",
+      "exit_code": 0,
+      "source_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b",
+      "evidence_path": "validation-report.md#15log",
+      "log_sha256": "b47523abc490949123299f7dccc64661ca70e3a21262150520512ef069f11753",
+      "actual": "cargo rustc  --manifest-path ../../../../ext/rust_core/Cargo.toml --target-dir target --lib --profile release -- -C linker=gcc -L native=<cloud-tools>/ruby/lib -C link-arg=-lm -l pthread"
+    },
+    {
+      "command": "test -f lib/rust_core/rust_core.so",
+      "exit_code": 0,
+      "source_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b",
+      "evidence_path": "validation-report.md#16log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "actual": "Completed without output"
+    },
+    {
+      "command": "bundle exec ruby -Ilib -rrust_core/rust_core -e 'raise \"TestHooks leaked\" if RustCore.const_defined?(:TestHooks)'",
+      "exit_code": 0,
+      "source_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b",
+      "evidence_path": "validation-report.md#17log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "actual": "Completed without output"
+    },
+    {
+      "command": "bundle exec ruby script/build_rr002_test_hooks.rb",
+      "exit_code": 0,
+      "source_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b",
+      "evidence_path": "validation-report.md#18log",
+      "log_sha256": "0d42106a8d6c024d508854b1ea3c6d59336e994844fa040e30188a8b1bdbdde5",
+      "actual": "    Finished `release` profile [optimized] target(s) in 13.26s / Built isolated rr002-test-hooks extension at <checkout>/tmp/rr002_test_hooks/rust_core.so (680576 bytes)"
+    },
+    {
+      "command": "test -f tmp/rr002_test_hooks/rust_core.so",
+      "exit_code": 0,
+      "source_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b",
+      "evidence_path": "validation-report.md#19log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "actual": "Completed without output"
+    },
+    {
+      "command": "RAILS_ENV=test bundle exec rails db:prepare",
+      "exit_code": 0,
+      "source_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b",
+      "evidence_path": "validation-report.md#20log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "actual": "Completed without output"
+    },
+    {
+      "command": "RAILS_ENV=test bundle exec rails zeitwerk:check",
+      "exit_code": 0,
+      "source_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b",
+      "evidence_path": "validation-report.md#21log",
+      "log_sha256": "b72900d20b063373acc32103fa91dc57beae4caa9edc2adc0b023fa4d6b3e541",
+      "actual": "All is good!"
+    },
+    {
+      "command": "RAILS_ENV=test bundle exec rspec --format documentation",
+      "exit_code": 0,
+      "source_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b",
+      "evidence_path": "validation-report.md#22log",
+      "log_sha256": "3ae3e345c1ca1aa32670793a2248b2b79fa2197becf607dcb253022021254daa",
+      "actual": "58 examples, 0 failures"
+    },
+    {
+      "command": "bundle exec bundler-audit check --update",
+      "exit_code": 0,
+      "source_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b",
+      "evidence_path": "validation-report.md#23log",
+      "log_sha256": "e756a72d054320b95b413d99e371fb18419dadeb91d72632a0e0d9578da4552f",
+      "actual": "No vulnerabilities found"
+    },
+    {
+      "command": "bundle exec brakeman --no-pager --exit-on-warn --exit-on-error",
+      "exit_code": 0,
+      "source_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b",
+      "evidence_path": "validation-report.md#24log",
+      "log_sha256": "1a4efa12ba0b9d507e770226fa225eedd7aef94c178678f1baf8d4d1468282bf",
+      "actual": "No warnings found / "
+    },
+    {
+      "command": "bundle exec rubocop",
+      "exit_code": 0,
+      "source_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b",
+      "evidence_path": "validation-report.md#25log",
+      "log_sha256": "f23ad7bf2e53fff279de847508539c02d8e51607b451863d4ae6d054ade076f7",
+      "actual": "40 files inspected, no offenses detected"
+    },
+    {
+      "command": "git diff --exit-code Gemfile.lock ext/rust_core/Cargo.lock",
+      "exit_code": 0,
+      "source_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b",
+      "evidence_path": "validation-report.md#26log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "actual": "Completed without output"
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0,
+      "source_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b",
+      "evidence_path": "validation-report.md#27log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "actual": "Completed without output"
+    },
+    {
+      "command": "git diff --check origin/main...HEAD",
+      "exit_code": 0,
+      "source_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b",
+      "evidence_path": "validation-report.md#28log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "actual": "Completed without output"
+    },
+    {
+      "command": "bundle exec ruby -Ilib -rrust_core/rust_core -e 'abort if RustCore.const_defined?(:BenchmarkHooks)'",
+      "exit_code": 0,
+      "source_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b",
+      "evidence_path": "validation-report.md#29log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "actual": "Completed without output"
+    },
+    {
+      "command": "if git ls-files | grep -E '\\.env|\\.key|\\.so|\\.dll|\\.bundle|target/|tmp/|lib/rust_core|\\.i64$|\\.cprofile$'; then exit 1; fi",
+      "exit_code": 0,
+      "source_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b",
+      "evidence_path": "validation-report.md#30log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "actual": "Completed without output"
+    },
+    {
+      "command": "cargo build --manifest-path ext/rust_core/Cargo.toml --locked --release --features rr003-bench --bin rr003_bench",
+      "exit_code": 0,
+      "source_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b",
+      "evidence_path": "validation-report.md#31log",
+      "log_sha256": "ae10f36699b8ba70a1c09812bafe8fd1e7682bd2b9abecf7f6eab0aeb5ed191a",
+      "actual": "   Compiling rust_core v0.1.0 (<checkout>/ext/rust_core) /     Finished `release` profile [optimized] target(s) in 0.32s"
+    },
+    {
+      "command": "cargo clippy --manifest-path ext/rust_core/Cargo.toml --locked --all-targets --features rr003-bench -- -D warnings",
+      "exit_code": 0,
+      "source_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b",
+      "evidence_path": "validation-report.md#32log",
+      "log_sha256": "961ed3de031a1df322461f8c2f52b25711912dd1b422fb53d618834ce456232e",
+      "actual": "    Checking rust_core v0.1.0 (<checkout>/ext/rust_core) /     Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.08s"
+    },
+    {
+      "command": "script/run_benchmarks capabilities",
+      "exit_code": 0,
+      "source_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b",
+      "evidence_path": "validation-report.md#33log",
+      "log_sha256": "4b97c8b00543046b8336f5e7508a02d8c6ed44dce7e6b97076b66eed8a0314c1",
+      "actual": "\"backend\": \"Linux wait4\","
+    },
+    {
+      "command": "script/run_benchmarks build-control --output-dir tmp/rr003/control",
+      "exit_code": 0,
+      "source_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b",
+      "evidence_path": "validation-report.md#34log",
+      "log_sha256": "273276b54a815598ea4a99abfe0c791fc63b3af92ce58933b192a136d4f9e32b",
+      "actual": "cargo rustc  --manifest-path ../../../../ext/rust_core/Cargo.toml --target-dir target --lib --profile release -- -C linker=gcc -L native=<cloud-tools>/ruby/lib -C link-arg=-lm -l pthread"
+    },
+    {
+      "command": "python3 -m unittest discover -s benchmarks/tests -v",
+      "exit_code": 0,
+      "source_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b",
+      "evidence_path": "validation-report.md#35log",
+      "log_sha256": "d18ec0fe4fc3e48948959c11d0faeec94af9eda7f8cc176b2935a79c6856716a",
+      "actual": "Ran 14 tests in 6.229s / OK (skipped=1)"
+    },
+    {
+      "command": "script/run_benchmarks run --profile smoke --output-dir tmp/rr003/smoke",
+      "exit_code": 0,
+      "source_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b",
+      "evidence_path": "validation-report.md#36log",
+      "log_sha256": "439a68d2285f902b0576a019e62a9a2ddc9104c87d9904c68511e7054a18ea82",
+      "actual": "complete: 35 configurations, 60 workers; <checkout>/tmp/rr003/smoke/benchmark-results.json"
+    },
+    {
+      "command": "script/run_benchmarks validate --input tmp/rr003/smoke/benchmark-results.json",
+      "exit_code": 0,
+      "source_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b",
+      "evidence_path": "validation-report.md#37log",
+      "log_sha256": "2690fbddd4561d8b96a83adbaeba19ee378cbe02b120f3b743b92378383ef824",
+      "actual": "validated complete smoke evidence"
+    },
+    {
+      "command": "script/run_benchmarks report --input tmp/rr003/smoke/benchmark-results.json --output-dir tmp/rr003/regenerated",
+      "exit_code": 0,
+      "source_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b",
+      "evidence_path": "validation-report.md#38log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "actual": "Completed without output"
+    },
+    {
+      "command": "RR003_TEST_RESULTS=tmp/rr003/smoke/benchmark-results.json python3 -m unittest discover -s benchmarks/tests -v",
+      "exit_code": 0,
+      "source_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b",
+      "evidence_path": "validation-report.md#39log",
+      "log_sha256": "2ba1cd6cd2d1d92b53a8835bdf67e47d1b98bc98f6ce6956e022a5cc796daa18",
+      "actual": "Ran 14 tests in 6.258s / OK"
+    },
+    {
+      "command": "git status --porcelain",
+      "exit_code": 0,
+      "source_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b",
+      "evidence_path": "validation-report.md#40log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "actual": "Completed without output"
+    },
+    {
+      "command": "PYTHONPATH=benchmarks python3 - <<'PY'\nimport json\nimport os\nimport subprocess\nfrom pathlib import Path\nfrom processes import launch\nfrom builds import worker\nfrom plan import configuration\n\nroot = Path(\"tmp/rr003\")\nraw = json.loads((root / \"smoke/benchmark-results.json\").read_text())\ndata = next(row for row in raw[\"datasets\"] if row[\"size\"] == 10000)\nfixture = root / \"smoke/fixtures\" / (data[\"id\"] + \".i64\")\ncell = configuration(\"rust_serial\", \"kernel\", 10000, 1, 1)\n_, argv = worker(root / \"control\", cell, fixture, data[\"reference_result\"], 0, 1)\nresult = launch(argv, os.environ.copy(), 5)\nprint(\"wait4 rss_bytes={} user_ns={} system_ns={}\".format(\n    result[\"peak_rss_bytes\"], result[\"user_cpu_ns\"], result[\"system_cpu_ns\"]))\nassert result[\"exit_code\"] == 0 and result[\"peak_rss_bytes\"] > 0\ngnu = Path(\"<cloud-tools>/rr003-tools/usr/bin/time\")\nsubprocess.run([str(gnu), \"-f\", \"GNU time independent rss_KiB=%M user_s=%U system_s=%S\", *argv], check=True)\nprint(\"Accounting runs are independent. Python parent pre-exec RSS and GNU time precision can differ.\")\nPY",
+      "exit_code": 0,
+      "source_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b",
+      "evidence_path": "validation-report.md#41log",
+      "log_sha256": "b7b816f75fac1054a9e5ade66f9dc3ed2ea9d831aadcaa94088e691ff02abf76",
+      "actual": "GNU time independent rss_KiB=1296 user_s=0.00 system_s=0.00 / wait4 rss_bytes=11735040 user_ns=2009000 system_ns=0"
+    },
+    {
+      "command": "script/run_benchmarks run --profile standard --output-dir tmp/rr003/standard",
+      "exit_code": null,
+      "source_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b",
+      "evidence_path": "known-limitations.md",
+      "actual": "Blocked: genuine local Ubuntu WSL unavailable"
+    },
+    {
+      "command": "script/run_benchmarks validate --input tmp/rr003/standard/benchmark-results.json",
+      "exit_code": null,
+      "source_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b",
+      "evidence_path": "known-limitations.md",
+      "actual": "Blocked: genuine local Ubuntu WSL unavailable"
+    },
+    {
+      "command": "script/run_benchmarks report --input tmp/rr003/standard/benchmark-results.json --output-dir tmp/rr003/report",
+      "exit_code": null,
+      "source_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b",
+      "evidence_path": "known-limitations.md",
+      "actual": "Blocked: genuine local Ubuntu WSL unavailable"
+    },
+    {
+      "command": "script/run_profiling --size 100000 --seed 424242 --output-dir tmp/rr003/profiling",
+      "exit_code": null,
+      "source_sha": "a164e8e764ee72acd94089e5d0e526e1fe93511b",
+      "evidence_path": "known-limitations.md",
+      "actual": "Blocked: genuine local Ubuntu WSL unavailable"
+    }
+  ]
+}

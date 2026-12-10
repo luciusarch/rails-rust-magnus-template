@@ -60,3 +60,11 @@ bundle exec brakeman --no-pager --exit-on-warn --exit-on-error
 bundle exec rubocop
 git diff --check
 ```
+
+## RR-003 portable benchmark checks
+
+The dedicated CI job builds isolated artifacts, runs Python standard-library
+tests and verifies the Smoke evidence and report round-trip. Existing
+foundation gates continue to cover the production and RR-002 test-hook
+extensions, Rails and security checks. See [benchmark commands](../benchmarks/README.md)
+and the [local regression and Standard commands](development-setup.md#rr-003-local-wsl-acceptance).

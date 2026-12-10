@@ -44,3 +44,10 @@ This makes the event sequence, rather than Ruby thread scheduling after a native
   - **Ruby Ractors:** Not verified or claimed (`GVL` cache and Rayon global pool semantics across non-main Ractors are untested).
   - **Immediate mid-computation native cancellation:** Deferred until bounded native completion (`ubf = None`).
   - **Performance/scaling claims:** Linear speedup claims and benchmark tuning are explicitly deferred to `RR-003`.
+
+## Measuring the release bridge
+
+RR-003's controlled experiment uses separate processes and matched fixtures,
+callers and verified Rayon pools. The ready gate defines group throughput.
+Request latencies remain individual observations. See the
+[measurement boundaries and interpretation](benchmark-methodology.md).

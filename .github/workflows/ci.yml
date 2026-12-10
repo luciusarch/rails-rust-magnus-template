@@ -144,3 +144,76 @@ jobs:
           else
             git diff-tree --check HEAD
           fi
+
+  benchmark-smoke:
+    name: RR-003 benchmark Smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      BUNDLE_FROZEN: "true"
+      PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          bundler-cache: true
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: "1.100.1"
+          components: clippy
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install build prerequisite and record tested revision
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libclang-dev libvips42t64
+          ruby --version
+          bundle --version
+          bundle check
+          rustc --version
+          cargo --version
+          python3 -VV
+          printf 'Checkout SHA %s\nPR head SHA %s\n' "$(git rev-parse HEAD)" "$PR_HEAD_SHA"
+      - name: Build isolated artifacts and verify adapter equivalence
+        run: |
+          script/run_benchmarks build-control --output-dir tmp/rr003/control
+          cargo clippy --manifest-path ext/rust_core/Cargo.toml --locked --all-targets --features rr003-bench -- -D warnings
+          python3 -m unittest discover -s benchmarks/tests -v
+      - name: Run Smoke campaign
+        run: |
+          if ! campaign=$(script/run_benchmarks run --profile smoke --output-dir tmp/rr003/smoke 2>&1); then
+            printf '%s\n' "$campaign"
+            detail=$(printf '%s\n' "$campaign" | tail -n 1)
+            detail=${detail//%/%25}
+            detail=${detail//$'\r'/%0D}
+            printf '::error title=RR-003 Smoke campaign failed::%s\n' "$detail"
+            exit 1
+          fi
+          printf '%s\n' "$campaign"
+      - name: Validate and reproduce Smoke reports
+        run: |
+          script/run_benchmarks validate --input tmp/rr003/smoke/benchmark-results.json
+          script/run_benchmarks report --input tmp/rr003/smoke/benchmark-results.json --output-dir tmp/rr003/regenerated
+          diff tmp/rr003/smoke/benchmark-summary.csv tmp/rr003/regenerated/benchmark-summary.csv
+          diff tmp/rr003/smoke/benchmark-report.md tmp/rr003/regenerated/benchmark-report.md
+          for chart in tmp/rr003/regenerated/*.svg; do diff "$chart" "tmp/rr003/smoke/${chart##*/}"; done
+          RR003_TEST_RESULTS=tmp/rr003/smoke/benchmark-results.json python3 -m unittest discover -s benchmarks/tests -v
+          git diff --exit-code
+          git diff --check
+          if git ls-files | grep -E '\.env|\.key|\.so|\.dll|\.bundle|target/|tmp/|lib/rust_core|\.i64$|\.cprofile$'; then
+            echo "Forbidden sensitive or generated file tracked in Git"
+            exit 1
+          fi
+      - name: Upload compact benchmark evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rr003-smoke
+          if-no-files-found: ignore
+          retention-days: 7
+          path: |
+            tmp/rr003/smoke/*.json
+            tmp/rr003/smoke/*.csv
+            tmp/rr003/smoke/*.md
+            tmp/rr003/smoke/*.svg

@@ -259,6 +259,10 @@ where
     resolve_execution(state.into_outcome(), protect_outcome)
 }
 
+pub(crate) fn arithmetic_error(ruby: &Ruby, error: crate::error::ComputeError) -> Error {
+    Error::new(ruby.exception_range_error(), error.public_message())
+}
+
 /// Domain-specific audited GVL-release entry point for `RustCore.parallel_sum_of_squares`.
 pub(crate) fn run_parallel_sum_of_squares(ruby: &Ruby, numbers: Vec<i64>) -> Result<i64, Error> {
     // SAFETY: Called directly from `ffi::parallel_sum_of_squares` on a GVL-held MRI thread;
@@ -274,10 +278,7 @@ pub(crate) fn run_parallel_sum_of_squares(ruby: &Ruby, numbers: Vec<i64>) -> Res
 
     match execution {
         GvlExecution::Completed(Ok(sum)) => Ok(sum),
-        GvlExecution::Completed(Err(err)) => Err(Error::new(
-            ruby.exception_range_error(),
-            err.public_message(),
-        )),
+        GvlExecution::Completed(Err(err)) => Err(arithmetic_error(ruby, err)),
         GvlExecution::Interrupted { error, .. } => Err(error),
         GvlExecution::NotExecuted => Err(Error::new(
             ruby.exception_runtime_error(),

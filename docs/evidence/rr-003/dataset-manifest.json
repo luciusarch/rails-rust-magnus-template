@@ -1,0 +1,44 @@
+[
+  {
+    "id": "v1-424242-100",
+    "generator_version": "1",
+    "seed": "424242",
+    "size": 100,
+    "bounds": [
+      -1000,
+      1000
+    ],
+    "encoding": "headerless little-endian signed i64 (two's complement)",
+    "sha256": "f97d0a5158a9e08381503924e077d037c503d4a4e0eaa1c602f9e5e7d59a6f68",
+    "reference_result": "27482504",
+    "edge": null
+  },
+  {
+    "id": "v1-424242-1000",
+    "generator_version": "1",
+    "seed": "424242",
+    "size": 1000,
+    "bounds": [
+      -1000,
+      1000
+    ],
+    "encoding": "headerless little-endian signed i64 (two's complement)",
+    "sha256": "f67d0059d9da141d394ab0aa7dad4f732293ccd2c7905d60be1c96f5fa597160",
+    "reference_result": "316289026",
+    "edge": null
+  },
+  {
+    "id": "v1-424242-10000",
+    "generator_version": "1",
+    "seed": "424242",
+    "size": 10000,
+    "bounds": [
+      -1000,
+      1000
+    ],
+    "encoding": "headerless little-endian signed i64 (two's complement)",
+    "sha256": "85410497c736852a0c901cd775676bd6186221d0994e20d0d93257fdee2f146c",
+    "reference_result": "3337497096",
+    "edge": null
+  }
+]

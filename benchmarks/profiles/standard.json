@@ -1,0 +1,1 @@
+{"sizes":[100,1000,10000,100000,1000000],"scaling_sizes":[10000,1000000],"scaling_workers":[2,4,8],"concurrent_sizes":[10000,1000000],"callers":[1,2,4,8],"repetitions":3,"warmups":5,"samples":10,"concurrent_samples":40,"cold_warmups":5,"cold_samples":30,"budget_seconds":900}
