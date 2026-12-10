@@ -284,3 +284,11 @@ GitHub Actions (`.github/workflows/ci.yml`) enforces all mandatory quality, secu
 - **Pathological panic-payload disposal:** If a custom panic payload's `Drop` itself panics inside `extern "C"`, the secondary payload is intentionally leaked via `std::mem::forget` to prevent a double-panic unwind across C ABI.
 - **No benchmark suite or performance claims:** Throughput/latency comparisons between Ruby and Rust are intentionally omitted until `RR-003` builds reproducible benchmarks.
 - **No production container/deployment hardening:** Docker/Kamal production orchestration belongs to `RR-004`.
+
+## Reproducible performance experiments
+
+RR-003 adds a checked Ruby/Python/Rust benchmark suite and an isolated GVL
+comparison. Run the [benchmark quickstart](benchmarks/README.md) for Smoke.
+Review the [methodology](docs/benchmark-methodology.md) and
+[local acceptance steps](docs/development-setup.md#rr-003-local-wsl-acceptance)
+before interpreting Standard results.

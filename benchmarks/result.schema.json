@@ -1,0 +1,1380 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RR-003 benchmark results v1.0.0",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "enum": [
+        "1.0.0"
+      ]
+    },
+    "run_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f-]{36}$"
+    },
+    "timestamp_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "source_sha": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "git_dirty": {
+      "type": "boolean"
+    },
+    "profile": {
+      "enum": [
+        "smoke",
+        "standard"
+      ]
+    },
+    "seed": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)$"
+    },
+    "exploratory": {
+      "type": "boolean"
+    },
+    "status": {
+      "enum": [
+        "complete",
+        "partial"
+      ]
+    },
+    "environment": {
+      "type": "object",
+      "properties": {
+        "os": {
+          "type": "string"
+        },
+        "kernel": {
+          "type": "string"
+        },
+        "architecture": {
+          "type": "string"
+        },
+        "cpu_model": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "logical_cpus": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "available_cpus": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "affinity": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "memory_bytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "memory_available_bytes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "memory_snapshot": {
+          "type": "object"
+        },
+        "cgroup_v2_ancestors": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "load_average": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "ruby_version": {
+          "type": "string"
+        },
+        "ruby_build": {
+          "type": "string"
+        },
+        "bundler_version": {
+          "type": "string"
+        },
+        "python_version": {
+          "type": "string"
+        },
+        "python_build": {
+          "type": "string"
+        },
+        "python_implementation": {
+          "type": "string"
+        },
+        "rust_version": {
+          "type": "string"
+        },
+        "rust_build": {
+          "type": "string"
+        },
+        "cargo_version": {
+          "type": "string"
+        },
+        "compiler_flags": {
+          "type": "object"
+        },
+        "jit_state": {
+          "type": "object"
+        },
+        "gc": {
+          "type": "object"
+        },
+        "clocks": {
+          "type": "object"
+        },
+        "resources": {
+          "type": "object"
+        },
+        "wsl": {
+          "type": "boolean"
+        },
+        "profilers": {
+          "type": "object"
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "os",
+        "kernel",
+        "architecture",
+        "cpu_model",
+        "logical_cpus",
+        "available_cpus",
+        "affinity",
+        "memory_bytes",
+        "memory_available_bytes",
+        "memory_snapshot",
+        "cgroup_v2_ancestors",
+        "load_average",
+        "ruby_version",
+        "ruby_build",
+        "bundler_version",
+        "python_version",
+        "python_build",
+        "python_implementation",
+        "rust_version",
+        "rust_build",
+        "cargo_version",
+        "compiler_flags",
+        "jit_state",
+        "gc",
+        "clocks",
+        "resources",
+        "wsl",
+        "profilers",
+        "limitations"
+      ],
+      "additionalProperties": false
+    },
+    "builds": {
+      "type": "object",
+      "properties": {
+        "source_sha": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "git_dirty": {
+          "type": "boolean"
+        },
+        "artifacts": {
+          "type": "object",
+          "properties": {
+            "ruby": {
+              "type": "object",
+              "properties": {
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "artifact": {
+                  "type": "string"
+                },
+                "features": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "rr003-bench"
+                    ]
+                  }
+                },
+                "profile": {
+                  "enum": [
+                    "release",
+                    "interpreted"
+                  ]
+                }
+              },
+              "required": [
+                "sha256",
+                "artifact",
+                "features",
+                "profile"
+              ],
+              "additionalProperties": false
+            },
+            "python": {
+              "type": "object",
+              "properties": {
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "artifact": {
+                  "type": "string"
+                },
+                "features": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "rr003-bench"
+                    ]
+                  }
+                },
+                "profile": {
+                  "enum": [
+                    "release",
+                    "interpreted"
+                  ]
+                }
+              },
+              "required": [
+                "sha256",
+                "artifact",
+                "features",
+                "profile"
+              ],
+              "additionalProperties": false
+            },
+            "rust": {
+              "type": "object",
+              "properties": {
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "artifact": {
+                  "type": "string"
+                },
+                "features": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "rr003-bench"
+                    ]
+                  }
+                },
+                "profile": {
+                  "enum": [
+                    "release",
+                    "interpreted"
+                  ]
+                }
+              },
+              "required": [
+                "sha256",
+                "artifact",
+                "features",
+                "profile"
+              ],
+              "additionalProperties": false
+            },
+            "production": {
+              "type": "object",
+              "properties": {
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "artifact": {
+                  "type": "string"
+                },
+                "features": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "rr003-bench"
+                    ]
+                  }
+                },
+                "profile": {
+                  "enum": [
+                    "release",
+                    "interpreted"
+                  ]
+                }
+              },
+              "required": [
+                "sha256",
+                "artifact",
+                "features",
+                "profile"
+              ],
+              "additionalProperties": false
+            },
+            "control": {
+              "type": "object",
+              "properties": {
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "artifact": {
+                  "type": "string"
+                },
+                "features": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "rr003-bench"
+                    ]
+                  }
+                },
+                "profile": {
+                  "enum": [
+                    "release",
+                    "interpreted"
+                  ]
+                }
+              },
+              "required": [
+                "sha256",
+                "artifact",
+                "features",
+                "profile"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "ruby",
+            "python",
+            "rust",
+            "production",
+            "control"
+          ],
+          "additionalProperties": false
+        },
+        "commands": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "build_wall_ns": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "source_sha",
+        "git_dirty",
+        "artifacts",
+        "commands",
+        "build_wall_ns"
+      ],
+      "additionalProperties": false
+    },
+    "datasets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "generator_version": {
+            "enum": [
+              "1"
+            ]
+          },
+          "seed": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(0|[1-9][0-9]*)$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "bounds": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "encoding": {
+            "enum": [
+              "headerless little-endian signed i64 (two's complement)"
+            ]
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "reference_result": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]*|multiplication|accumulation)$"
+          },
+          "edge": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "generator_version",
+          "seed",
+          "size",
+          "bounds",
+          "encoding",
+          "sha256",
+          "reference_result",
+          "edge"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/record"
+      }
+    },
+    "calibration": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/record"
+      }
+    },
+    "plan": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "implementation": {
+            "enum": [
+              "ruby_kernel",
+              "python_kernel",
+              "rust_serial",
+              "rust_rayon",
+              "ruby_api",
+              "python_api",
+              "ffi",
+              "gvl_held",
+              "gvl_released"
+            ]
+          },
+          "measurement_scope": {
+            "enum": [
+              "kernel",
+              "api",
+              "ffi",
+              "concurrent",
+              "cold"
+            ]
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "requested_threads": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "concurrent_callers": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "implementation",
+          "measurement_scope",
+          "size",
+          "requested_threads",
+          "concurrent_callers"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "limits": {
+      "type": "object",
+      "properties": {
+        "sizes": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          }
+        },
+        "scaling_sizes": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          }
+        },
+        "scaling_workers": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          }
+        },
+        "concurrent_sizes": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          }
+        },
+        "callers": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          }
+        },
+        "repetitions": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "warmups": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "samples": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "concurrent_samples": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "cold_warmups": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "cold_samples": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "budget_seconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "sizes",
+        "scaling_sizes",
+        "scaling_workers",
+        "concurrent_sizes",
+        "callers",
+        "repetitions",
+        "warmups",
+        "samples",
+        "concurrent_samples",
+        "cold_warmups",
+        "cold_samples",
+        "budget_seconds"
+      ],
+      "additionalProperties": false
+    },
+    "timing": {
+      "type": "object",
+      "properties": {
+        "setup_ns": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "campaign_ns": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "report_ns": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "subprocess_timeout_seconds": {
+          "type": "number",
+          "minimum": 0
+        },
+        "capacity_reserve_bytes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "setup_ns",
+        "campaign_ns",
+        "report_ns",
+        "subprocess_timeout_seconds",
+        "capacity_reserve_bytes"
+      ],
+      "additionalProperties": false
+    },
+    "summaries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "implementation": {
+            "enum": [
+              "ruby_kernel",
+              "python_kernel",
+              "rust_serial",
+              "rust_rayon",
+              "ruby_api",
+              "python_api",
+              "ffi",
+              "gvl_held",
+              "gvl_released"
+            ]
+          },
+          "measurement_scope": {
+            "enum": [
+              "kernel",
+              "api",
+              "ffi",
+              "concurrent",
+              "cold"
+            ]
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "requested_threads": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "concurrent_callers": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "processes": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "failed_processes": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "statistics": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/statistics"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "process_medians_ns": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "process_median_range_ns": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "peak_rss_bytes": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "user_cpu_ns": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "system_cpu_ns": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "implementation",
+          "measurement_scope",
+          "size",
+          "requested_threads",
+          "concurrent_callers",
+          "processes",
+          "failed_processes",
+          "statistics",
+          "process_medians_ns",
+          "process_median_range_ns",
+          "peak_rss_bytes",
+          "user_cpu_ns",
+          "system_cpu_ns"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "run_id",
+    "timestamp_utc",
+    "source_sha",
+    "git_dirty",
+    "profile",
+    "seed",
+    "exploratory",
+    "status",
+    "environment",
+    "builds",
+    "datasets",
+    "records",
+    "calibration",
+    "plan",
+    "limits",
+    "timing",
+    "summaries"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "statistics": {
+      "type": "object",
+      "properties": {
+        "count": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "min_ns": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "max_ns": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "mean_ns": {
+          "type": "number",
+          "minimum": 0
+        },
+        "median_ns": {
+          "type": "number",
+          "minimum": 0
+        },
+        "p95_ns": {
+          "type": "number",
+          "minimum": 0
+        },
+        "sd_ns": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "cv": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "unstable": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "ops_per_second": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "elements_per_second": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "count",
+        "min_ns",
+        "max_ns",
+        "mean_ns",
+        "median_ns",
+        "p95_ns",
+        "sd_ns",
+        "cv",
+        "unstable",
+        "ops_per_second",
+        "elements_per_second",
+        "limitations"
+      ],
+      "additionalProperties": false
+    },
+    "record": {
+      "type": "object",
+      "properties": {
+        "implementation": {
+          "enum": [
+            "ruby_kernel",
+            "python_kernel",
+            "rust_serial",
+            "rust_rayon",
+            "ruby_api",
+            "python_api",
+            "ffi",
+            "gvl_held",
+            "gvl_released"
+          ]
+        },
+        "measurement_scope": {
+          "enum": [
+            "kernel",
+            "api",
+            "ffi",
+            "concurrent",
+            "cold"
+          ]
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "requested_threads": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "concurrent_callers": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "dataset_id": {
+          "type": "string"
+        },
+        "process_id": {
+          "type": "string"
+        },
+        "process_repetition": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "discard": {
+          "type": "boolean"
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "warmup_count": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "planned_calls": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "warmup_ns": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "samples_ns": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "operations_per_sample": {
+          "enum": [
+            1
+          ]
+        },
+        "successful_ops": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "group_wall_ns": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "statistics": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/statistics"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "correctness": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "result": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]*)$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "gc": {
+          "anyOf": [
+            {
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "effective_threads": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "worker_verification": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "new_thread_names": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "status": {
+          "enum": [
+            "success",
+            "error",
+            "timeout",
+            "unsupported",
+            "not-run"
+          ]
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "error": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "pid": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "process_group_id": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "process_wall_ns": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "exit_code": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "signal": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "termination": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "SIGTERM",
+              "SIGKILL"
+            ]
+          }
+        },
+        "peak_rss_bytes": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "user_cpu_ns": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "system_cpu_ns": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "stderr": {
+          "type": "string"
+        },
+        "output_truncated": {
+          "type": "boolean"
+        },
+        "binary_sha256": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "instrumentation_scope": {
+          "type": "string"
+        },
+        "group_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "build_id": {
+          "enum": [
+            "ruby",
+            "python",
+            "rust",
+            "production",
+            "control"
+          ]
+        },
+        "build_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "adapter_call_ns": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "implementation",
+        "measurement_scope",
+        "size",
+        "requested_threads",
+        "concurrent_callers",
+        "dataset_id",
+        "process_id",
+        "process_repetition",
+        "discard",
+        "order",
+        "warmup_count",
+        "planned_calls",
+        "warmup_ns",
+        "samples_ns",
+        "operations_per_sample",
+        "successful_ops",
+        "group_wall_ns",
+        "statistics",
+        "correctness",
+        "result",
+        "gc",
+        "effective_threads",
+        "worker_verification",
+        "new_thread_names",
+        "status",
+        "limitations",
+        "error",
+        "pid",
+        "process_group_id",
+        "process_wall_ns",
+        "exit_code",
+        "signal",
+        "termination",
+        "peak_rss_bytes",
+        "user_cpu_ns",
+        "system_cpu_ns",
+        "stderr",
+        "output_truncated",
+        "binary_sha256",
+        "instrumentation_scope",
+        "group_id",
+        "build_id",
+        "build_sha256"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

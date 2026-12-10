@@ -57,3 +57,10 @@ Source files under `ext/rust_core/src/` are separated into focused modules with 
 - **Deferred Interrupts (`ubf = None`):** Interrupts raised during active CPU-bound computation are delivered after the bounded native calculation finishes and the GVL is reacquired (no immediate mid-computation cancellation SLA).
 - **No Unmeasured Performance Claims:** Benchmarking and throughput/crossover measurements belong to `RR-003`.
 - **Single-Ractor MRI Scope:** Ruby Ractor execution is untested and not claimed in `RR-002`.
+
+## RR-003 benchmark artifacts
+
+The ordinary extension retains its public surface. The default-off
+`rr003-bench` feature provides a standalone Rust kernel worker and an
+independently built comparison library. The held and released adapters share
+production validation and arithmetic. See [ADR 0010](adr/0010-concurrency-and-performance-measurement-policy.md).
