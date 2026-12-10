@@ -180,9 +180,19 @@ jobs:
           script/run_benchmarks build-control --output-dir tmp/rr003/control
           cargo clippy --manifest-path ext/rust_core/Cargo.toml --locked --all-targets --features rr003-bench -- -D warnings
           python3 -m unittest discover -s benchmarks/tests -v
-      - name: Run, validate and reproduce Smoke reports
+      - name: Run Smoke campaign
         run: |
-          script/run_benchmarks run --profile smoke --output-dir tmp/rr003/smoke
+          if ! campaign=$(script/run_benchmarks run --profile smoke --output-dir tmp/rr003/smoke 2>&1); then
+            printf '%s\n' "$campaign"
+            detail=$(printf '%s\n' "$campaign" | tail -n 1)
+            detail=${detail//%/%25}
+            detail=${detail//$'\r'/%0D}
+            printf '::error title=RR-003 Smoke campaign failed::%s\n' "$detail"
+            exit 1
+          fi
+          printf '%s\n' "$campaign"
+      - name: Validate and reproduce Smoke reports
+        run: |
           script/run_benchmarks validate --input tmp/rr003/smoke/benchmark-results.json
           script/run_benchmarks report --input tmp/rr003/smoke/benchmark-results.json --output-dir tmp/rr003/regenerated
           diff tmp/rr003/smoke/benchmark-summary.csv tmp/rr003/regenerated/benchmark-summary.csv
