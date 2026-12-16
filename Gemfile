@@ -63,7 +63,7 @@ end
 
 # Rust FFI derleme ve paketleme altyapısı
 gem "rb_sys", "~> 0.9"
-gem "rake-compiler", "~> 1.2"
+gem "rake-compiler", "~> 1.3"
 
 group :development, :test do
   gem "rspec-rails"
